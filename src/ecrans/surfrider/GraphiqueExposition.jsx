@@ -17,6 +17,7 @@ const MARGE = { haut: 22, droite: 8, bas: 26, gauche: 56 }
 const BARRE_MAX = 24
 const ARRONDI = 4
 const LARGEUR_ETIQUETTE = 34
+const LARGEUR_MIN = 240
 
 /** Colonne à bout arrondi, carrée sur la ligne de base. */
 function cheminBarre(x, y, largeur, hauteur) {
@@ -30,7 +31,8 @@ export default function GraphiqueExposition({ statistiques }) {
   const id = useId()
   const [cleSpot, setCleSpot] = useState('')
   const [survol, setSurvol] = useState(null)
-  const [conteneur, largeur] = useLargeur(320)
+  const [conteneur, largeurMesuree] = useLargeur(320)
+  const largeur = Math.max(largeurMesuree, LARGEUR_MIN)
   const serie = useMemo(() => serieMensuelle(statistiques, cleSpot || null), [statistiques, cleSpot])
 
   const graduationsY = graduations(Math.max(...serie.map(({ minutes }) => minutes)))

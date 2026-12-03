@@ -9,7 +9,9 @@ export function useLargeur(parDefaut) {
     const element = ref.current
     if (!element || typeof ResizeObserver === 'undefined') return undefined
     const observateur = new ResizeObserver(([entree]) => {
-      setLargeur(Math.round(entree.contentRect.width) || parDefaut)
+      // Un élément masqué (pendant un chargement, par exemple) mesure 0 : on garde la mesure précédente.
+      const mesure = Math.round(entree.contentRect.width)
+      if (mesure > 0) setLargeur(mesure)
     })
     observateur.observe(element)
     return () => observateur.disconnect()

@@ -51,7 +51,15 @@ describe('GraphiqueExposition', () => {
     const { container } = render(<GraphiqueExposition statistiques={STATISTIQUES} />)
 
     act(() => rappel([{ contentRect: { width: 600 } }]))
-
     expect(container.querySelector('svg')).toHaveAttribute('width', '600')
+
+    act(() => rappel([{ contentRect: { width: 0 } }]))
+    expect(container.querySelector('svg')).toHaveAttribute('width', '600')
+
+    act(() => rappel([{ contentRect: { width: 60 } }]))
+    expect(container.querySelector('svg')).toHaveAttribute('width', '240')
+    for (const cible of container.querySelectorAll('.graphique-cible')) {
+      expect(Number(cible.getAttribute('width'))).toBeGreaterThan(0)
+    }
   })
 })
