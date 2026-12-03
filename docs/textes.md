@@ -124,6 +124,16 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `validation.choix` | Choix non reconnu. |
 | `validation.coordonnee` | Coordonnée invalide. |
 
+## Messages du serveur
+
+Renvoyés par les routes `/api` dans le champ `erreur`.
+
+| Clé | Texte |
+|---|---|
+| `http.invalide` | Certains champs sont invalides. |
+| `http.methode` | Méthode non prise en charge. |
+| `http.interne` | Erreur du serveur. Réessaie dans un instant. |
+
 ## Conditions, Espace Surfrider, Mon matériel, Mon carnet
 
 À compléter au début de chaque écran (étapes 2 à 5 du plan).
