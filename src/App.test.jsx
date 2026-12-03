@@ -1,20 +1,12 @@
-import '@testing-library/jest-dom/vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
-import App from './App'
+import { render, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import '@testing-library/jest-dom'; // C'est cette ligne qui corrige ton erreur
+import App from './App';
 
 describe('App', () => {
-  it('renders the heading and increments the counter on click', () => {
-    render(<App />)
-
-    expect(
-      screen.getByRole('heading', { name: /get started/i })
-    ).toBeInTheDocument()
-
-    const button = screen.getByRole('button', { name: /count is 0/i })
-    expect(button).toBeInTheDocument()
-
-    fireEvent.click(button)
-    expect(button).toHaveTextContent('Count is 1')
-  })
-})
+  it('affiche le titre et le lien', () => {
+    render(<App />);
+    expect(screen.getByText(/Woovy - Session de surf/i)).toBeInTheDocument();
+    expect(screen.getByRole('link')).toHaveAttribute('href', 'https://open-meteo.com/');
+  });
+});
