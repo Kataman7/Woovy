@@ -158,11 +158,13 @@ Renvoyés par les routes `/api` dans le champ `erreur`.
 | `surfrider.mois` | Mois |
 | `surfrider.temps` | Temps d'exposition |
 | `surfrider.signalements` | Signalements de pollution |
-| `surfrider.aucun_signalement` | Aucune pollution signalée sur la période. |
+| `surfrider.signalements_aide` | Les 50 plus récents, toutes périodes confondues. |
+| `surfrider.aucun_signalement` | Aucune pollution signalée pour l'instant. |
 | `surfrider.export` | Exporter toutes les sessions (CSV) |
 | `surfrider.export_aide` | Toutes les sessions depuis le début, dans un fichier lisible par un tableur. |
 
-Textes composés par le code : « 1 session », « 3 sessions » ; un temps s'écrit
+La période s'affiche ainsi : « Douze derniers mois : du 1 janvier 2026 au
+4 décembre 2026 ». Textes composés par le code : « 1 session », « 3 sessions » ; un temps s'écrit
 « 45 min » sous une heure, « 3 h 05 » au-delà.
 
 ## Conditions, Mon matériel, Mon carnet
