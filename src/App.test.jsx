@@ -1,19 +1,20 @@
-import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 import App from './App'
 
-afterEach(cleanup)
-
 describe('App', () => {
-  it('affiche le titre et incrémente le compteur au clic', () => {
+  it('renders the heading and increments the counter on click', () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
-      'Get started',
-    )
+    expect(
+      screen.getByRole('heading', { name: /get started/i })
+    ).toBeInTheDocument()
 
-    const bouton = screen.getByRole('button', { name: /count is 0/i })
-    fireEvent.click(bouton)
-    expect(bouton.textContent).toBe('Count is 1')
+    const button = screen.getByRole('button', { name: /count is 0/i })
+    expect(button).toBeInTheDocument()
+
+    fireEvent.click(button)
+    expect(button).toHaveTextContent('Count is 1')
   })
 })
