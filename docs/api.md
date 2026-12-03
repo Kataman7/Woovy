@@ -1,0 +1,203 @@
+# Contrat d'API
+
+Le front (`src/`) appelle uniquement des routes `/api/...`. Chaque route est une
+fonction Vercel de `api/`. Ce document est la frontière entre le front et le
+back : on le modifie avant de changer le code.
+
+## Conventions
+
+- Corps et réponses en JSON (`Content-Type: application/json; charset=utf-8`),
+  sauf l'export CSV.
+- Noms de champs en français, en `snake_case`, identiques aux colonnes de la base
+  (voir [base-de-donnees.md](base-de-donnees.md)).
+- Dates `AAAA-MM-JJ`, heures `HH:MM` (heure locale du spot), durées en minutes.
+- Pas d'authentification : un surfeur est reconnu par son pseudo.
+- Les clés (Supabase, Claude) ne sont lues que dans `api/`.
+
+### Erreurs
+
+Toutes les routes répondent de la même façon en cas d'erreur :
+
+```json
+{ "erreur": "Certains champs sont invalides.", "champs": { "heure_fin": "Heure attendue au format HH:MM." } }
+```
+
+`champs` n'est présent que pour une erreur de validation (400).
+
+| Code | Sens |
+|---|---|
+| 400 | Paramètre ou corps invalide |
+| 405 | Méthode non prise en charge (en-tête `Allow` renseigné) |
+| 500 | Erreur de la base ou erreur inattendue |
+| 502 | Un service externe (Open-Meteo) n'a pas répondu correctement |
+
+### Forme des fonctions
+
+Chaque fichier de `api/` exporte un gestionnaire au standard web :
+
+```js
+export default {
+  async fetch(request) {
+    return Response.json({ ok: true })
+  },
+}
+```
+
+Les fichiers et dossiers de `api/` dont le nom commence par `_` (par exemple
+`api/_lib/`) ne deviennent pas des routes. Les tests (`*.test.js`) sont écartés du
+déploiement par `.vercelignore`.
+
+## Objet `session`
+
+```json
+{
+  "id": "0b0f6c1e-4c53-4c0e-9d49-0d3f5a2f7a10",
+  "cree_le": "2026-12-03T22:41:07.512Z",
+  "pseudo": "lea_40",
+  "ville": "Hossegor",
+  "spot": "La Gravière",
+  "latitude": 43.67,
+  "longitude": -1.44,
+  "date_session": "2026-12-03",
+  "heure_debut": "08:15",
+  "heure_fin": "09:45",
+  "duree_minutes": 90,
+  "activite": "surf",
+  "baigneurs": 4,
+  "pratiquants_nautiques": 12,
+  "bateaux_peche": 0,
+  "bateaux_loisir": 1,
+  "bateaux_voile": 0,
+  "produits": ["creme_solaire", "autre"],
+  "produit_autre": "wax",
+  "pollutions": ["dechets"],
+  "observations": "Beaucoup de plastique sur la laisse de mer."
+}
+```
+
+| Champ | Obligatoire | Règle |
+|---|---|---|
+| `pseudo` | oui | 2 à 30 caractères, enregistré en minuscules |
+| `ville`, `spot` | oui | 1 à 80 caractères |
+| `latitude`, `longitude` | non | nombres ou `null` ; renseignés quand le spot est connu |
+| `date_session` | oui | pas dans le futur |
+| `heure_debut`, `heure_fin` | oui | une fin avant le début signifie un passage de minuit |
+| `duree_minutes` | calculé | 1 à 1439 ; jamais lu dans la requête |
+| `activite` | non (`surf`) | `surf`, `kitesurf`, `bodyboard`, `paddle`, `planche_a_voile`, `nage`, `autre` |
+| `baigneurs`, `pratiquants_nautiques` | non (0) | entier de 0 à 9999 |
+| `bateaux_peche`, `bateaux_loisir`, `bateaux_voile` | non (0) | entier de 0 à 999 |
+| `produits` | non (`[]`) | `creme_solaire`, `parfum_deodorant`, `creme_hydratante`, `maquillage`, `essence`, `cigarette`, `engrais_pesticides`, `peintures`, `autre` |
+| `produit_autre` | si `autre` est coché | 1 à 80 caractères, sinon `null` |
+| `pollutions` | non (`[]`) | `dechets`, `hydrocarbures`, `mousse`, `eau_coloree`, `odeur`, `algues` |
+| `observations` | non | 500 caractères au plus, sinon `null` |
+
+Ces règles sont codées une seule fois, dans `partage/session.js`, et servent au
+formulaire comme à l'API.
+
+## Routes
+
+### `POST /api/sessions` : enregistrer une session
+
+Corps : un objet `session` sans `id`, `cree_le` ni `duree_minutes`.
+
+- `201` : `{ "session": { … } }`, la session complète telle qu'enregistrée.
+- `400` : erreur de validation avec `champs`.
+
+### `GET /api/sessions?pseudo=lea_40&limite=50` : carnet d'un surfeur
+
+- `pseudo` obligatoire ; `limite` facultative (1 à 200, 50 par défaut).
+- `200` : `{ "sessions": [ { … } ] }`, de la plus récente à la plus ancienne.
+
+### `GET /api/statistiques?du=2026-01-01&au=2026-12-03&ville=Hossegor`
+
+Tous les filtres sont facultatifs. Sans dates : les douze derniers mois.
+
+```json
+{
+  "periode": { "du": "2026-01-01", "au": "2026-12-03" },
+  "total_sessions": 128,
+  "surfeurs": 23,
+  "duree_totale_minutes": 11520,
+  "duree_moyenne_minutes": 90,
+  "par_mois": [{ "mois": "2026-11", "sessions": 14, "minutes": 1260 }],
+  "par_spot": [
+    { "ville": "Hossegor", "spot": "La Gravière", "latitude": 43.67, "longitude": -1.44, "sessions": 9, "minutes": 800 }
+  ],
+  "produits": [{ "code": "creme_solaire", "sessions": 61 }],
+  "pollutions": [{ "code": "dechets", "sessions": 17 }],
+  "frequentation_moyenne": {
+    "baigneurs": 12.4,
+    "pratiquants_nautiques": 8.1,
+    "bateaux_peche": 0.3,
+    "bateaux_loisir": 0.9,
+    "bateaux_voile": 0.5
+  }
+}
+```
+
+`par_mois` est trié par mois croissant ; `par_spot`, `produits` et `pollutions`
+par nombre de sessions décroissant. Sans session : compteurs à 0 et listes vides.
+
+### `GET /api/export?du=&au=&ville=` : export CSV
+
+Mêmes filtres que les statistiques.
+
+- `200`, `Content-Type: text/csv; charset=utf-8`,
+  `Content-Disposition: attachment; filename="sessions-surfrider.csv"`.
+- Une ligne d'en-tête puis une ligne par session, colonnes dans l'ordre de l'objet
+  `session`. Séparateur `;`, BOM UTF-8 (ouverture directe dans un tableur),
+  listes jointes par `|`.
+- Une cellule qui commence par `=`, `+`, `-` ou `@` est précédée d'une apostrophe
+  pour qu'un tableur ne l'exécute pas comme une formule.
+
+### `GET /api/conditions?latitude=43.66&longitude=-1.44`
+
+`latitude` et `longitude` sont obligatoires. La fonction interroge en parallèle
+l'API marine et l'API météo d'Open-Meteo, et fusionne les deux réponses heure
+par heure. Réponse mise en cache 15 minutes (`Cache-Control: s-maxage=900`).
+
+```json
+{
+  "position": { "latitude": 43.625, "longitude": -1.458 },
+  "actuel": {
+    "heure": "2026-12-03T23:30",
+    "vagues_m": 1.5,
+    "vagues_direction": 300,
+    "vagues_periode_s": 11.2,
+    "houle_m": 1.5,
+    "houle_direction": 300,
+    "houle_periode_s": 9.4,
+    "eau_c": 14.7,
+    "niveau_mer_m": 0.5,
+    "air_c": 7.8,
+    "vent_noeuds": 5.5,
+    "vent_direction": 96,
+    "rafales_noeuds": 7.4,
+    "code_meteo": 0
+  },
+  "heures": [{ "heure": "2026-12-04T00:00", "vagues_m": 1.6 }],
+  "source": { "nom": "Weather data by Open-Meteo.com", "url": "https://open-meteo.com/" }
+}
+```
+
+- `heures` : 48 entrées, avec les mêmes clés que `actuel`. Une valeur absente
+  chez Open-Meteo vaut `null`.
+- Directions en degrés, d'où viennent la houle et le vent (0 = nord).
+- `niveau_mer_m` est une estimation de la marée, pas un annuaire officiel.
+- `502` si Open-Meteo est en erreur.
+
+### `POST /api/conseil` : conseil adapté au niveau (page produit)
+
+Corps : `{ "produit_id": "chaussettes-rando", "niveau": "debutant" }`, avec
+`niveau` égal à `debutant` ou `expert`.
+
+- `200` : `{ "texte": "…", "source": "ia", "en_cache": false }`.
+  - `source` vaut `ia` (API Claude) ou `regles` (moteur de règles).
+  - `en_cache` vaut `true` quand le texte vient de la table `conseils_ia`.
+- `400` : produit inconnu ou niveau invalide.
+
+Déroulé : lecture du cache par produit et par niveau ; sinon, si
+`ANTHROPIC_API_KEY` existe, appel à l'API Claude (modèle `claude-haiku-5-5`,
+`max_tokens` 400, texte d'entrée construit côté serveur depuis le catalogue et
+limité à 1000 caractères), puis enregistrement en base. Sans clé ou en cas
+d'erreur, le moteur de règles répond ; sa réponse n'est pas enregistrée.
