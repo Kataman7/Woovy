@@ -145,3 +145,109 @@ main:focus {
   font-weight: 700;
   border-top-color: var(--couleur-primaire);
 }
+
+.intro {
+  margin: 0 0 var(--espace);
+  color: var(--couleur-texte-discret);
+}
+
+.formulaire {
+  display: grid;
+  gap: var(--espace);
+}
+
+.rangee {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.champ {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.champ label {
+  font-weight: 600;
+}
+
+.champ input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--couleur-texte);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-texte-discret);
+  border-radius: var(--rayon);
+}
+
+.champ input[aria-invalid='true'] {
+  border: 2px solid var(--couleur-erreur);
+}
+
+.champ-aide,
+.champ-erreur {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.champ-aide {
+  color: var(--couleur-texte-discret);
+}
+
+.champ-erreur {
+  color: var(--couleur-erreur);
+  font-weight: 600;
+}
+
+.duree {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.duree output {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.message {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--rayon);
+  background: var(--couleur-surface);
+  font-weight: 600;
+}
+
+.message-erreur {
+  color: var(--couleur-erreur);
+  border: 2px solid var(--couleur-erreur);
+}
+
+.message-succes {
+  margin-bottom: var(--espace);
+  color: var(--couleur-succes);
+  border: 2px solid var(--couleur-succes);
+}
+
+.bouton {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--couleur-sur-primaire);
+  background: var(--couleur-primaire);
+  border: 0;
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+.bouton:disabled {
+  background: var(--couleur-texte-discret);
+  cursor: progress;
+}
