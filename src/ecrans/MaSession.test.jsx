@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import MaSession from './MaSession.jsx'
 
@@ -156,5 +156,113 @@ describe('Ma session', () => {
     const suggestions = [...container.querySelectorAll(`#${CSS.escape(spot.getAttribute('list'))} option`)]
 
     expect(suggestions.map((option) => option.value)).toEqual(['La Gravière', 'La Nord'])
+  })
+})
+
+describe('Ma session : fréquentation, produits et milieu', () => {
+  const cliquer = (nom) => fireEvent.click(screen.getByRole('button', { name: nom }))
+  const cocher = (nom) => fireEvent.click(screen.getByRole('checkbox', { name: nom }))
+
+  it('affiche tous les champs de la fiche Surfrider', () => {
+    render(<MaSession />)
+
+    const frequentation = within(screen.getByRole('group', { name: 'Fréquentation du spot' }))
+    for (const compteur of ['Baigneurs', 'Pratiquants d’activités nautiques', 'De pêche', 'De loisir', 'À voiles']) {
+      expect(frequentation.getByLabelText(compteur)).toHaveValue(0)
+    }
+    expect(frequentation.getByRole('group', { name: 'Bateaux' })).toBeInTheDocument()
+
+    const produits = within(screen.getByRole('group', { name: 'Produits utilisés dans la journée' }))
+    expect(produits.getAllByRole('checkbox').map((caseACocher) => caseACocher.parentElement.textContent)).toEqual([
+      'Crème solaire',
+      'Parfum / Déodorant',
+      'Crème hydratante',
+      'Maquillage',
+      'Essence',
+      'Cigarette',
+      'Engrais / pesticides',
+      'Peintures',
+      'Autre',
+    ])
+  })
+
+  it('règle un compteur avec les boutons et la saisie, sans passer sous zéro', () => {
+    render(<MaSession />)
+    const baigneurs = screen.getByLabelText('Baigneurs')
+
+    expect(screen.getByRole('button', { name: 'Diminuer : Baigneurs' })).toBeDisabled()
+    cliquer('Augmenter : Baigneurs')
+    cliquer('Augmenter : Baigneurs')
+    cliquer('Diminuer : Baigneurs')
+    expect(baigneurs).toHaveValue(1)
+
+    fireEvent.change(baigneurs, { target: { value: '25' } })
+    expect(baigneurs).toHaveValue(25)
+
+    fireEvent.change(baigneurs, { target: { value: '99999' } })
+    expect(baigneurs).toHaveValue(9999)
+    expect(screen.getByRole('button', { name: 'Augmenter : Baigneurs' })).toBeDisabled()
+  })
+
+  it('demande de préciser le produit « Autre » seulement quand il est coché', () => {
+    render(<MaSession />)
+    expect(screen.queryByLabelText('Précise le produit')).not.toBeInTheDocument()
+
+    cocher('Autre')
+    expect(screen.getByLabelText('Précise le produit')).toBeInTheDocument()
+
+    remplirIdentite()
+    enregistrer()
+    expect(screen.getByLabelText('Précise le produit')).toHaveAccessibleDescription('Ce champ est obligatoire.')
+    expect(faux).not.toHaveBeenCalled()
+
+    cocher('Autre')
+    expect(screen.queryByLabelText('Précise le produit')).not.toBeInTheDocument()
+  })
+
+  it('replie les observations sur le milieu par défaut', () => {
+    render(<MaSession />)
+
+    const repli = screen.getByText('Observations sur le milieu').closest('details')
+
+    expect(repli).not.toHaveAttribute('open')
+    expect(within(repli).getByRole('group', { name: 'Pollution visible' })).toBeInTheDocument()
+    expect(within(repli).getByRole('group', { name: 'Symptômes après la session' })).toBeInTheDocument()
+    expect(within(repli).getByLabelText('Activité')).toHaveValue('surf')
+  })
+
+  it('envoie la fréquentation, les produits et les observations', async () => {
+    faux.mockResolvedValue(reponseJson({ session: { pseudo: 'lea_40', ville: 'Hossegor', spot: 'La Nord' } }, 201))
+    render(<MaSession />)
+    remplirIdentite()
+
+    cliquer('Augmenter : Baigneurs')
+    cliquer('Augmenter : De pêche')
+    cliquer('Augmenter : De pêche')
+    cocher('Crème solaire')
+    cocher('Autre')
+    saisir('Précise le produit', 'wax')
+    saisir('Activité', 'bodyboard')
+    cocher('Déchets')
+    cocher('Mousse')
+    cocher('Mousse')
+    cocher('Otite')
+    saisir('Remarques', 'Plastique sur la laisse de mer.')
+    enregistrer()
+
+    await screen.findByText(MERCI)
+    expect(JSON.parse(faux.mock.calls[0][1].body)).toMatchObject({
+      activite: 'bodyboard',
+      baigneurs: 1,
+      pratiquants_nautiques: 0,
+      bateaux_peche: 2,
+      bateaux_loisir: 0,
+      bateaux_voile: 0,
+      produits: ['creme_solaire', 'autre'],
+      produit_autre: 'wax',
+      pollutions: ['dechets'],
+      symptomes: ['otite'],
+      observations: 'Plastique sur la laisse de mer.',
+    })
   })
 })

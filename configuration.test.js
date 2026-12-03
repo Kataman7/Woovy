@@ -36,4 +36,9 @@ describe('configuration Vitest', () => {
   it('charge les matchers jest-dom avant les tests', () => {
     expect(viteConfig.test.setupFiles).toEqual(['./src/preparation-tests.js'])
   })
+
+  it('ne lance pas les tests des worktrees rangés dans .claude/', () => {
+    expect(viteConfig.test.exclude).toContain('.claude/**')
+    expect(viteConfig.test.exclude).toContain('**/node_modules/**')
+  })
 })

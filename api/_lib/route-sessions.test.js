@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import fonction from '../sessions.js'
-import { enregistrerSession } from './depot-sessions.js'
+import { enregistrerSession, listerSessions } from './depot-sessions.js'
 import { obtenirClient } from './supabase.js'
 
 vi.mock('./supabase.js', () => ({ obtenirClient: vi.fn(() => 'client-de-test') }))
-vi.mock('./depot-sessions.js', () => ({ enregistrerSession: vi.fn() }))
+vi.mock('./depot-sessions.js', () => ({ enregistrerSession: vi.fn(), listerSessions: vi.fn() }))
 
 const saisie = {
   pseudo: 'Lea_40',
@@ -88,6 +88,42 @@ describe('POST /api/sessions', () => {
     const reponse = await fonction.fetch(new Request('https://woovy.test/api/sessions', { method: 'DELETE' }))
 
     expect(reponse.status).toBe(405)
-    expect(reponse.headers.get('Allow')).toBe('POST')
+    expect(reponse.headers.get('Allow')).toBe('GET, POST')
+  })
+})
+
+describe('GET /api/sessions', () => {
+  const lire = (recherche) => fonction.fetch(new Request(`https://woovy.test/api/sessions${recherche}`))
+
+  it('renvoie le carnet du pseudo, 50 sessions au plus par défaut', async () => {
+    listerSessions.mockResolvedValue([{ id: '2' }, { id: '1' }])
+
+    const reponse = await lire('?pseudo=%20Lea_40%20')
+
+    expect(reponse.status).toBe(200)
+    await expect(reponse.json()).resolves.toEqual({ sessions: [{ id: '2' }, { id: '1' }] })
+    expect(listerSessions).toHaveBeenCalledWith('client-de-test', { pseudo: 'lea_40', limite: 50 })
+  })
+
+  it('respecte la limite demandée', async () => {
+    listerSessions.mockResolvedValue([])
+
+    await lire('?pseudo=lea&limite=5')
+
+    expect(listerSessions).toHaveBeenCalledWith('client-de-test', { pseudo: 'lea', limite: 5 })
+  })
+
+  it.each([
+    ['', { pseudo: 'Ce champ est obligatoire.' }],
+    ['?pseudo=a', { pseudo: 'Le pseudo doit compter entre 2 et 30 caractères.' }],
+    ['?pseudo=lea&limite=0', { limite: 'Nombre entier positif attendu.' }],
+    ['?pseudo=lea&limite=201', { limite: 'Nombre entier positif attendu.' }],
+    ['?pseudo=lea&limite=dix', { limite: 'Nombre entier positif attendu.' }],
+  ])('répond 400 pour « %s »', async (recherche, champs) => {
+    const reponse = await lire(recherche)
+
+    expect(reponse.status).toBe(400)
+    await expect(reponse.json()).resolves.toEqual({ erreur: 'Certains champs sont invalides.', champs })
+    expect(listerSessions).not.toHaveBeenCalled()
   })
 })
