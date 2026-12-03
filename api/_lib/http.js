@@ -6,6 +6,10 @@ export const MESSAGES_HTTP = {
   interne: 'Erreur du serveur. Réessaie dans un instant.',
 }
 
+// Données agrégées : une minute de cache sur le CDN suffit à absorber les visites
+// répétées, sans trop retarder une session qui vient d'être enregistrée.
+export const CACHE_COURT = { 'Cache-Control': 'public, s-maxage=60' }
+
 export function repondreJson(corps, statut = 200, entetes = {}) {
   return Response.json(corps, { status: statut, headers: entetes })
 }
