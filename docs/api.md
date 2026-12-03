@@ -150,7 +150,8 @@ mois d'il y a onze mois avant `au`). `ville` est comparée telle quelle.
   par mois croissant. `par_spot_mois` croise spot et mois, trié par ville, spot
   puis mois croissant.
 - `par_spot`, `produits` et `pollutions` sont triés par nombre de sessions
-  décroissant, puis par minutes décroissantes. `latitude` et `longitude` d'un spot
+  décroissant (puis, pour `par_spot`, par minutes décroissantes) ; à égalité, par
+  ordre alphabétique. `latitude` et `longitude` d'un spot
   sont celles de sa première session qui en a, sinon `null`.
 - `duree_moyenne_minutes` est arrondie à la minute, les moyennes de fréquentation
   au dixième. Sans session : compteurs à 0 et listes vides.
