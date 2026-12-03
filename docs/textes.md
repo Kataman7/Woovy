@@ -13,6 +13,7 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `appli.erreur` | Une erreur est survenue. Réessaie dans un instant. |
 | `appli.reessayer` | Réessayer |
 | `appli.aller_au_contenu` | Aller au contenu |
+| `appli.bientot` | Cet écran arrive bientôt. |
 
 ## Navigation
 
