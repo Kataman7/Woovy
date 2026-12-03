@@ -1,5 +1,84 @@
-import EcranAVenir from '../composants/EcranAVenir.jsx'
+import { calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
+import Champ from '../composants/Champ.jsx'
+import { spotsDe, villesConnues } from '../donnees/spots.js'
+import { TEXTES } from '../textes.js'
+import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
+
+const T = TEXTES.session
 
 export default function MaSession() {
-  return <EcranAVenir ecran="session" />
+  const { valeurs, erreurs, etat, message, modifier, envoyer, recommencer } = useFormulaireSession()
+
+  if (etat === 'succes') {
+    return (
+      <section aria-labelledby="titre-ecran">
+        <h1 id="titre-ecran">{T.titre}</h1>
+        <p role="status" className="message message-succes">
+          {T.succes}
+        </p>
+        <button type="button" className="bouton" onClick={recommencer}>
+          {T.nouvelle}
+        </button>
+      </section>
+    )
+  }
+
+  const champ = (nom, proprietes) => ({
+    name: nom,
+    value: valeurs[nom],
+    erreur: erreurs[nom],
+    onChange: (evenement) => modifier(nom, evenement.target.value),
+    ...proprietes,
+  })
+  const duree = calculerDureeMinutes(valeurs.heure_debut, valeurs.heure_fin)
+  const envoiEnCours = etat === 'envoi'
+
+  function soumettre(evenement) {
+    evenement.preventDefault()
+    envoyer()
+  }
+
+  return (
+    <section aria-labelledby="titre-ecran">
+      <h1 id="titre-ecran">{T.titre}</h1>
+      <p className="intro">{T.intro}</p>
+
+      <form className="formulaire" noValidate onSubmit={soumettre}>
+        <Champ
+          libelle={T.pseudo}
+          aide={T.pseudo_aide}
+          {...champ('pseudo', { type: 'text', autoComplete: 'nickname', autoCapitalize: 'none', maxLength: 30, required: true })}
+        />
+        <div className="rangee">
+          <Champ
+            libelle={T.ville}
+            suggestions={villesConnues()}
+            {...champ('ville', { type: 'text', maxLength: 80, required: true })}
+          />
+          <Champ
+            libelle={T.spot}
+            suggestions={spotsDe(valeurs.ville)}
+            {...champ('spot', { type: 'text', maxLength: 80, required: true })}
+          />
+        </div>
+        <Champ libelle={T.date} {...champ('date_session', { type: 'date', required: true })} />
+        <div className="rangee">
+          <Champ libelle={T.heure_debut} {...champ('heure_debut', { type: 'time', required: true })} />
+          <Champ libelle={T.heure_fin} {...champ('heure_fin', { type: 'time', required: true })} />
+        </div>
+        <p className="duree">
+          {T.duree} : <output>{duree ? formaterDuree(duree) : '--:--'}</output>
+        </p>
+
+        {message && (
+          <p role="alert" className="message message-erreur">
+            {message}
+          </p>
+        )}
+        <button type="submit" className="bouton" disabled={envoiEnCours}>
+          {envoiEnCours ? T.envoi : T.enregistrer}
+        </button>
+      </form>
+    </section>
+  )
 }
