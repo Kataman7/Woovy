@@ -54,6 +54,7 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `session.produit_autre` | Précise le produit |
 | `session.milieu` | Observations sur le milieu |
 | `session.pollutions` | Pollution visible |
+| `session.symptomes` | Symptômes après la session |
 | `session.observations` | Remarques |
 | `session.enregistrer` | Enregistrer ma session |
 | `session.envoi` | Enregistrement… |
@@ -97,6 +98,15 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `eau_coloree` | Eau colorée |
 | `odeur` | Mauvaise odeur |
 | `algues` | Algues en excès |
+
+### Symptômes
+
+| Code | Texte |
+|---|---|
+| `otite` | Otite |
+| `gastro` | Gastro-entérite |
+| `irritation_peau` | Irritation de la peau |
+| `irritation_yeux` | Irritation des yeux |
 
 ### Messages de validation
 

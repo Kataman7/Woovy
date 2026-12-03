@@ -30,6 +30,7 @@ create table sessions (
   produits text[] not null default '{}',
   produit_autre text check (char_length(produit_autre) <= 80),
   pollutions text[] not null default '{}',
+  symptomes text[] not null default '{}',
   observations text check (char_length(observations) <= 500)
 );
 
@@ -66,9 +67,10 @@ alter table conseils_ia enable row level security;
 | Produits utilisés dans la journée | `produits`, `produit_autre` |
 
 Ajouts de l'équipe, pour les « observations sur le milieu » demandées par le
-sujet : `activite`, `pollutions`, `observations`.
+sujet : `activite`, `pollutions`, `symptomes` (otites, gastro-entérites et
+irritations citées dans le contexte du sujet), `observations`.
 
-Les valeurs permises pour `activite`, `produits` et `pollutions` sont
+Les valeurs permises pour `activite`, `produits`, `pollutions` et `symptomes` sont
 définies dans `partage/session.js` (voir [api.md](api.md)) : une nouvelle valeur
 ne demande aucune migration.
 

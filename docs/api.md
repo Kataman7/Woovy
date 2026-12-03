@@ -71,6 +71,7 @@ déploiement par `.vercelignore`.
   "produits": ["creme_solaire", "autre"],
   "produit_autre": "wax",
   "pollutions": ["dechets"],
+  "symptomes": ["otite"],
   "observations": "Beaucoup de plastique sur la laisse de mer."
 }
 ```
@@ -80,7 +81,7 @@ déploiement par `.vercelignore`.
 | `pseudo` | oui | 2 à 30 caractères, enregistré en minuscules |
 | `ville`, `spot` | oui | 1 à 80 caractères |
 | `latitude`, `longitude` | non | nombres ou `null` ; renseignés quand le spot est connu |
-| `date_session` | oui | pas dans le futur |
+| `date_session` | oui | pas après la date du jour à Paris (fuseau `Europe/Paris`) |
 | `heure_debut`, `heure_fin` | oui | une fin avant le début signifie un passage de minuit |
 | `duree_minutes` | calculé | 1 à 1439 ; jamais lu dans la requête |
 | `activite` | non (`surf`) | `surf`, `kitesurf`, `bodyboard`, `paddle`, `planche_a_voile`, `nage`, `autre` |
@@ -89,6 +90,7 @@ déploiement par `.vercelignore`.
 | `produits` | non (`[]`) | `creme_solaire`, `parfum_deodorant`, `creme_hydratante`, `maquillage`, `essence`, `cigarette`, `engrais_pesticides`, `peintures`, `autre` |
 | `produit_autre` | si `autre` est coché | 1 à 80 caractères, sinon `null` |
 | `pollutions` | non (`[]`) | `dechets`, `hydrocarbures`, `mousse`, `eau_coloree`, `odeur`, `algues` |
+| `symptomes` | non (`[]`) | `otite`, `gastro`, `irritation_peau`, `irritation_yeux` |
 | `observations` | non | 500 caractères au plus, sinon `null` |
 
 Ces règles sont codées une seule fois, dans `partage/session.js`, et servent au
