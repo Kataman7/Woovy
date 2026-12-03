@@ -111,6 +111,7 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `validation.duree` | L'heure de fin doit être différente de l'heure de début. |
 | `validation.entier` | Nombre entier positif attendu. |
 | `validation.choix` | Choix non reconnu. |
+| `validation.coordonnee` | Coordonnée invalide. |
 
 ## Conditions, Espace Surfrider, Mon matériel, Mon carnet
 
