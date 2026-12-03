@@ -11,7 +11,7 @@ export default defineConfig({
     setupFiles: ['./src/preparation-tests.js'],
     coverage: {
       // Tout le code compte, même les fichiers qu'aucun test n'importe.
-      include: ['src/**/*.{js,jsx}', 'api/**/*.js', 'partage/**/*.js'],
+      include: ['src/**/*.{js,jsx}', 'api/**/*.js', 'partage/**/*.js', '*.config.js'],
       reporter: ['text', 'lcov'],
     },
   },
