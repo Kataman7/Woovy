@@ -35,7 +35,8 @@ export default function MaSession() {
 
   function soumettre(evenement) {
     evenement.preventDefault()
-    envoyer()
+    // envoyer() gère lui-même ses erreurs : rien à attendre ici.
+    void envoyer()
   }
 
   return (
