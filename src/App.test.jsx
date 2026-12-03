@@ -1,19 +1,70 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
-import App from './App'
+import { act, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import App from './App.jsx'
+
+async function allerA(hash) {
+  await act(async () => {
+    globalThis.location.hash = hash
+    globalThis.dispatchEvent(new HashChangeEvent('hashchange'))
+  })
+}
+
+afterEach(() => {
+  globalThis.location.hash = ''
+})
 
 describe('App', () => {
-  it('renders the heading and increments the counter on click', () => {
+  it('ouvre « Ma session » par défaut', async () => {
     render(<App />)
 
-    expect(
-      screen.getByRole('heading', { name: /get started/i })
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Ma session' })).toBeInTheDocument()
+  })
 
-    const button = screen.getByRole('button', { name: /count is 0/i })
-    expect(button).toBeInTheDocument()
+  it('propose les quatre onglets et signale l’onglet courant', async () => {
+    render(<App />)
+    await screen.findByRole('heading', { level: 1 })
 
-    fireEvent.click(button)
-    expect(button).toHaveTextContent('Count is 1')
+    const barre = screen.getByRole('navigation', { name: 'Navigation principale' })
+    const liens = within(barre).getAllByRole('link')
+
+    expect(liens.map((lien) => lien.textContent)).toEqual([
+      'Conditions',
+      'Ma session',
+      'Mon carnet',
+      'Espace Surfrider',
+    ])
+    expect(within(barre).getByRole('link', { name: 'Ma session' })).toHaveAttribute('aria-current', 'page')
+    expect(within(barre).getByRole('link', { name: 'Conditions' })).not.toHaveAttribute('aria-current')
+  })
+
+  it.each([
+    ['#/conditions', 'Conditions'],
+    ['#/carnet', 'Mon carnet'],
+    ['#/surfrider', 'Espace Surfrider'],
+    ['#/materiel', 'Mon matériel'],
+  ])('affiche l’écran de %s', async (hash, titre) => {
+    render(<App />)
+
+    await allerA(hash)
+
+    expect(await screen.findByRole('heading', { level: 1, name: titre })).toBeInTheDocument()
+  })
+
+  it('relie l’en-tête à la page « Mon matériel »', async () => {
+    render(<App />)
+    const lien = screen.getByRole('link', { name: 'Mon matériel' })
+    expect(lien).toHaveAttribute('href', '#/materiel')
+
+    await allerA('#/materiel')
+
+    expect(lien).toHaveAttribute('aria-current', 'page')
+    await screen.findByRole('heading', { level: 1, name: 'Mon matériel' })
+  })
+
+  it('offre un lien d’évitement vers le contenu', () => {
+    render(<App />)
+
+    expect(screen.getByRole('link', { name: 'Aller au contenu' })).toHaveAttribute('href', '#contenu')
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'contenu')
   })
 })

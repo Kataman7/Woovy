@@ -1,0 +1,147 @@
+/* Thème Woovy. Toutes les couleurs de l'appli viennent de ces variables. */
+:root {
+  --couleur-fond: #f4f8fa;
+  --couleur-surface: #ffffff;
+  --couleur-texte: #0d2233;
+  --couleur-texte-discret: #44586a;
+  --couleur-primaire: #0b4f6c;
+  --couleur-primaire-fonce: #083a50;
+  --couleur-sur-primaire: #ffffff;
+  --couleur-accent: #f2a541;
+  --couleur-bordure: #c9d6de;
+  --couleur-erreur: #a4161a;
+  --couleur-succes: #1b6b3a;
+  --couleur-focus: #b3541e;
+
+  --police: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --rayon: 0.75rem;
+  --espace: 1rem;
+  --hauteur-onglets: 3.75rem;
+  --largeur-max: 40rem;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--couleur-primaire);
+}
+
+:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0 0 var(--espace);
+}
+
+.lien-evitement {
+  position: absolute;
+  left: var(--espace);
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--couleur-surface);
+  border-radius: var(--rayon);
+  z-index: 2;
+}
+
+.lien-evitement:focus {
+  top: 0.5rem;
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace);
+  padding: 0.75rem var(--espace);
+  background: var(--couleur-primaire);
+  color: var(--couleur-sur-primaire);
+}
+
+.entete-nom {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.entete a {
+  color: var(--couleur-sur-primaire);
+  padding: 0.5rem 0;
+}
+
+.entete a[aria-current='page'] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: var(--espace) var(--espace) calc(var(--hauteur-onglets) + 2 * var(--espace));
+}
+
+main:focus {
+  outline: none;
+}
+
+.onglets {
+  position: fixed;
+  inset: auto 0 0;
+  background: var(--couleur-surface);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.onglets ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.onglets a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hauteur-onglets);
+  padding: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--couleur-texte-discret);
+  border-top: 3px solid transparent;
+}
+
+.onglets a[aria-current='page'] {
+  color: var(--couleur-primaire-fonce);
+  font-weight: 700;
+  border-top-color: var(--couleur-primaire);
+}
