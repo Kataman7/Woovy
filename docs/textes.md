@@ -134,7 +134,40 @@ Renvoyés par les routes `/api` dans le champ `erreur`.
 | `http.methode` | Méthode non prise en charge. |
 | `http.interne` | Erreur du serveur. Réessaie dans un instant. |
 
-## Conditions, Espace Surfrider, Mon matériel, Mon carnet
+## Espace Surfrider
+
+| Clé | Texte |
+|---|---|
+| `surfrider.titre` | Espace Surfrider |
+| `surfrider.intro` | Les sessions des surfeurs, réunies pour Surfrider : où et quand on passe du temps dans l'eau, et ce qui y a été signalé. |
+| `surfrider.periode` | Douze derniers mois |
+| `surfrider.chiffres` | En chiffres |
+| `surfrider.sessions` | Sessions |
+| `surfrider.surfeurs` | Surfeurs |
+| `surfrider.exposition_totale` | Temps d'exposition cumulé |
+| `surfrider.aucune_session` | Aucune session enregistrée sur la période. |
+| `surfrider.carte` | Carte des spots |
+| `surfrider.carte_aide` | Plus le cercle est grand, plus le temps d'exposition cumulé sur le spot est long. |
+| `surfrider.carte_libelle` | Carte des spots fréquentés |
+| `surfrider.carte_chargement` | Chargement de la carte… |
+| `surfrider.sans_position` | Spots sans position connue : |
+| `surfrider.exposition` | Temps d'exposition par mois |
+| `surfrider.choix_spot` | Spot |
+| `surfrider.tous_spots` | Tous les spots |
+| `surfrider.tableau` | Voir les données en tableau |
+| `surfrider.mois` | Mois |
+| `surfrider.temps` | Temps d'exposition |
+| `surfrider.signalements` | Signalements de pollution |
+| `surfrider.signalements_aide` | Les 50 plus récents, toutes périodes confondues. |
+| `surfrider.aucun_signalement` | Aucune pollution signalée pour l'instant. |
+| `surfrider.export` | Exporter toutes les sessions (CSV) |
+| `surfrider.export_aide` | Toutes les sessions depuis le début, dans un fichier lisible par un tableur. |
+
+La période s'affiche ainsi : « Douze derniers mois : du 1 janvier 2026 au
+4 décembre 2026 ». Textes composés par le code : « 1 session », « 3 sessions » ; un temps s'écrit
+« 45 min » sous une heure, « 3 h 05 » au-delà.
+
+## Conditions, Mon matériel, Mon carnet
 
 À compléter au début de chaque écran (étapes 2 à 5 du plan).
 

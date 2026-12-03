@@ -1,0 +1,117 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest'
+import { calculerStatistiques } from './statistiques.js'
+
+const PERIODE = { du: '2026-01-01', au: '2026-12-04', ville: null }
+
+function session(champs) {
+  return {
+    pseudo: 'lea',
+    ville: 'Hossegor',
+    spot: 'La Gravière',
+    latitude: 43.672,
+    longitude: -1.444,
+    date_session: '2026-11-20',
+    duree_minutes: 60,
+    produits: [],
+    pollutions: [],
+    baigneurs: 0,
+    pratiquants_nautiques: 0,
+    bateaux_peche: 0,
+    bateaux_loisir: 0,
+    bateaux_voile: 0,
+    ...champs,
+  }
+}
+
+describe('calculerStatistiques', () => {
+  it('renvoie des compteurs à 0 et des listes vides sans session', () => {
+    expect(calculerStatistiques([], PERIODE)).toEqual({
+      periode: { du: '2026-01-01', au: '2026-12-04' },
+      total_sessions: 0,
+      surfeurs: 0,
+      duree_totale_minutes: 0,
+      duree_moyenne_minutes: 0,
+      par_mois: [],
+      par_spot: [],
+      par_spot_mois: [],
+      produits: [],
+      pollutions: [],
+      frequentation_moyenne: {
+        baigneurs: 0,
+        pratiquants_nautiques: 0,
+        bateaux_peche: 0,
+        bateaux_loisir: 0,
+        bateaux_voile: 0,
+      },
+    })
+  })
+
+  it('cumule le temps d’exposition par mois, par spot, et par spot et par mois', () => {
+    const resultat = calculerStatistiques(
+      [
+        session({ date_session: '2026-10-02', duree_minutes: 30 }),
+        session({ date_session: '2026-11-20', duree_minutes: 90, pseudo: 'tom' }),
+        session({ date_session: '2026-11-21', duree_minutes: 45, ville: 'Anglet', spot: 'Les Cavaliers', latitude: null, longitude: null }),
+        session({ date_session: '2026-11-22', duree_minutes: 15, ville: 'Anglet', spot: 'Les Cavaliers', latitude: 43.526, longitude: -1.53 }),
+      ],
+      PERIODE,
+    )
+
+    expect(resultat).toMatchObject({
+      total_sessions: 4,
+      surfeurs: 2,
+      duree_totale_minutes: 180,
+      duree_moyenne_minutes: 45,
+    })
+    expect(resultat.par_mois).toEqual([
+      { mois: '2026-10', sessions: 1, minutes: 30 },
+      { mois: '2026-11', sessions: 3, minutes: 150 },
+    ])
+    expect(resultat.par_spot).toEqual([
+      { ville: 'Hossegor', spot: 'La Gravière', latitude: 43.672, longitude: -1.444, sessions: 2, minutes: 120 },
+      { ville: 'Anglet', spot: 'Les Cavaliers', latitude: 43.526, longitude: -1.53, sessions: 2, minutes: 60 },
+    ])
+    expect(resultat.par_spot_mois).toEqual([
+      { ville: 'Anglet', spot: 'Les Cavaliers', mois: '2026-11', sessions: 2, minutes: 60 },
+      { ville: 'Hossegor', spot: 'La Gravière', mois: '2026-10', sessions: 1, minutes: 30 },
+      { ville: 'Hossegor', spot: 'La Gravière', mois: '2026-11', sessions: 1, minutes: 90 },
+    ])
+  })
+
+  it('laisse la position d’un spot à null quand aucune session ne la donne', () => {
+    const [spot] = calculerStatistiques([session({ latitude: null, longitude: null })], PERIODE).par_spot
+
+    expect(spot).toMatchObject({ latitude: null, longitude: null })
+  })
+
+  it('trie les spots à égalité par ordre alphabétique', () => {
+    const noms = calculerStatistiques(
+      [session({ ville: 'Biarritz', spot: 'Grande Plage' }), session({ ville: 'Anglet', spot: 'Les Cavaliers' })],
+      PERIODE,
+    ).par_spot.map(({ ville }) => ville)
+
+    expect(noms).toEqual(['Anglet', 'Biarritz'])
+  })
+
+  it('compte les produits et les pollutions, et fait les moyennes de fréquentation', () => {
+    const resultat = calculerStatistiques(
+      [
+        session({ produits: ['creme_solaire', 'cigarette'], pollutions: ['dechets'], baigneurs: 10, bateaux_voile: 1 }),
+        session({ produits: ['creme_solaire'], pollutions: ['mousse', 'dechets'], baigneurs: 3 }),
+        session({ baigneurs: 2 }),
+      ],
+      PERIODE,
+    )
+
+    expect(resultat.produits).toEqual([
+      { code: 'creme_solaire', sessions: 2 },
+      { code: 'cigarette', sessions: 1 },
+    ])
+    expect(resultat.pollutions).toEqual([
+      { code: 'dechets', sessions: 2 },
+      { code: 'mousse', sessions: 1 },
+    ])
+    expect(resultat.frequentation_moyenne).toMatchObject({ baigneurs: 5, bateaux_voile: 0.3 })
+  })
+})
