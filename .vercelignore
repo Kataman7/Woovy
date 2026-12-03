@@ -1,0 +1,6 @@
+# Les tests ne sont pas des fonctions Vercel.
+**/*.test.js
+**/*.test.jsx
+coverage
+defi
+doc_projet

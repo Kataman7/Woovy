@@ -1,0 +1,27 @@
+name: "Vérification des pull requests"
+
+# Contrôle chaque branche avant sa fusion dans main : la chaîne Toyota, elle,
+# ne s'exécute qu'après la fusion. Ce fichier ne la remplace pas.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Tests et couverture (80 % minimum)
+        run: npm test -- --coverage --coverage.thresholds.lines=80 --coverage.thresholds.statements=80
+      - run: npm run build
+      - run: npm audit --audit-level=high

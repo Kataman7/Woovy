@@ -8,8 +8,12 @@ export default defineConfig([
   globalIgnores(['dist', 'coverage']),
   {
     files: ['**/*.{js,jsx}'],
+    extends: [js.configs.recommended],
+  },
+  {
+    // Front : React dans le navigateur.
+    files: ['src/**/*.{js,jsx}'],
     extends: [
-      js.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
@@ -17,5 +21,19 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+  },
+  {
+    // Back : fonctions Vercel et fichiers de configuration, exécutés par Node.
+    files: ['api/**/*.js', '*.config.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    // Code partagé entre le front et le back : seulement ce qui existe des deux côtés.
+    files: ['partage/**/*.js'],
+    languageOptions: { globals: globals['shared-node-browser'] },
+  },
+  {
+    files: ['**/*.test.{js,jsx}'],
+    languageOptions: { globals: globals.vitest },
   },
 ])
