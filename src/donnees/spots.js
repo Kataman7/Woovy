@@ -28,9 +28,12 @@ const normaliser = (texte) =>
     .normalize('NFD')
     .replaceAll(/[̀-ͯ]/g, '')
 
+// Calculée une seule fois : le formulaire la relit à chaque frappe.
+const VILLES = [...new Set(SPOTS.map(({ ville }) => ville))]
+
 /** Villes connues, sans doublon, dans l'ordre de la liste. */
 export function villesConnues() {
-  return [...new Set(SPOTS.map(({ ville }) => ville))]
+  return VILLES
 }
 
 /** Spots d'une ville (tous les spots si la ville est inconnue ou vide). */
