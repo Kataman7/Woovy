@@ -9,6 +9,7 @@ import {
   calculerDureeMinutes,
   dateDuJourParis,
   formaterDuree,
+  validerFiltreCarnet,
   validerSession,
 } from './session.js'
 
@@ -268,5 +269,27 @@ describe('validerSession : pas de date dans le futur, à l’heure de Paris', ()
       date_session: MESSAGES.date_future,
     })
     expect(validerSession({ ...minimale, date_session: '2020-06-01' }).valide).toBe(true)
+  })
+})
+
+describe('validerFiltreCarnet', () => {
+  it('nettoie le pseudo et applique la limite par défaut', () => {
+    expect(validerFiltreCarnet({ pseudo: ' Lea ' })).toEqual({
+      valide: true,
+      filtre: { pseudo: 'lea', limite: 50 },
+      erreurs: {},
+    })
+  })
+
+  it('accepte une limite donnée en texte', () => {
+    expect(validerFiltreCarnet({ pseudo: 'lea', limite: '200' }).filtre).toEqual({ pseudo: 'lea', limite: 200 })
+  })
+
+  it('cumule les erreurs du pseudo et de la limite', () => {
+    expect(validerFiltreCarnet({ limite: '2.5' })).toEqual({
+      valide: false,
+      filtre: null,
+      erreurs: { pseudo: MESSAGES.requis, limite: MESSAGES.entier },
+    })
   })
 })
