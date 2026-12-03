@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - name: Tests et couverture (80 % minimum)
         run: npm test -- --coverage --coverage.thresholds.lines=80 --coverage.thresholds.statements=80
