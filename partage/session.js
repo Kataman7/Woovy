@@ -120,7 +120,8 @@ function coordonnee(champ, borne) {
   }
 }
 
-function estUneVraieDate(texte) {
+/** « 2026-02-30 » est au bon format mais n'existe pas : seule une vraie date passe. */
+export function estUneVraieDate(texte) {
   if (!FORMAT_DATE.test(texte)) return false
   const date = new Date(`${texte}T00:00:00Z`)
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(texte)
