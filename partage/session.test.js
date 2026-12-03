@@ -5,7 +5,9 @@ import {
   MESSAGES,
   POLLUTIONS,
   PRODUITS,
+  SYMPTOMES,
   calculerDureeMinutes,
+  dateDuJourParis,
   formaterDuree,
   validerSession,
 } from './session.js'
@@ -19,7 +21,11 @@ const minimale = {
   heure_fin: '09:45',
 }
 
-const erreursDe = (modifs, options) => validerSession({ ...minimale, ...modifs }, options).erreurs
+// Le 3 décembre 2026 à midi, heure de Paris.
+const maintenant = new Date('2026-12-03T11:00:00Z')
+
+const valider = (brut, options = { maintenant }) => validerSession(brut, options)
+const erreursDe = (modifs, options) => valider({ ...minimale, ...modifs }, options).erreurs
 
 describe('listes du sujet', () => {
   it('reprend les neuf produits de la fiche Surfrider', () => {
@@ -49,6 +55,10 @@ describe('listes du sujet', () => {
   it('propose le surf en premier et des pollutions visibles', () => {
     expect(ACTIVITES[0]).toBe('surf')
     expect(POLLUTIONS).toContain('dechets')
+  })
+
+  it('propose les symptômes suivis après une session', () => {
+    expect(SYMPTOMES).toEqual(['otite', 'gastro', 'irritation_peau', 'irritation_yeux'])
   })
 })
 
@@ -88,7 +98,7 @@ describe('formaterDuree', () => {
 
 describe('validerSession : session valide', () => {
   it('complète une session minimale avec les valeurs par défaut', () => {
-    expect(validerSession(minimale)).toEqual({
+    expect(valider(minimale)).toEqual({
       valide: true,
       erreurs: {},
       session: {
@@ -110,13 +120,14 @@ describe('validerSession : session valide', () => {
         produits: [],
         produit_autre: null,
         pollutions: [],
+        symptomes: [],
         observations: null,
       },
     })
   })
 
   it('garde tous les champs renseignés et nettoie les textes', () => {
-    const { valide, session } = validerSession({
+    const { valide, session } = valider({
       ...minimale,
       ville: '  Biarritz ',
       latitude: 43.48,
@@ -127,6 +138,7 @@ describe('validerSession : session valide', () => {
       produits: ['creme_solaire', 'autre', 'creme_solaire'],
       produit_autre: ' wax ',
       pollutions: ['dechets', 'mousse'],
+      symptomes: ['otite', 'irritation_yeux', 'otite'],
       observations: ' Plastique sur la plage. ',
     })
 
@@ -141,23 +153,21 @@ describe('validerSession : session valide', () => {
       produits: ['creme_solaire', 'autre'],
       produit_autre: 'wax',
       pollutions: ['dechets', 'mousse'],
+      symptomes: ['otite', 'irritation_yeux'],
       observations: 'Plastique sur la plage.',
     })
   })
 
   it('ignore la durée envoyée et la recalcule', () => {
-    const { session } = validerSession({ ...minimale, duree_minutes: 5 })
+    const { session } = valider({ ...minimale, duree_minutes: 5 })
     expect(session.duree_minutes).toBe(90)
   })
 
   it('oublie le produit « autre » quand la case n’est pas cochée', () => {
-    const { session } = validerSession({ ...minimale, produits: ['essence'], produit_autre: 'wax' })
+    const { session } = valider({ ...minimale, produits: ['essence'], produit_autre: 'wax' })
     expect(session.produit_autre).toBeNull()
   })
 
-  it('accepte la date du jour quand une date maximale est donnée', () => {
-    expect(erreursDe({}, { dateMax: '2026-12-03' })).toEqual({})
-  })
 })
 
 describe('validerSession : erreurs', () => {
@@ -198,17 +208,14 @@ describe('validerSession : erreurs', () => {
     [{ produits: 'essence' }, 'produits', MESSAGES.choix],
     [{ produits: ['wax'] }, 'produits', MESSAGES.choix],
     [{ pollutions: ['inconnue'] }, 'pollutions', MESSAGES.choix],
+    [{ symptomes: ['rhume'] }, 'symptomes', MESSAGES.choix],
+    [{ symptomes: 'otite' }, 'symptomes', MESSAGES.choix],
+    [{ date_session: '2026-12-04' }, 'date_session', MESSAGES.date_future],
     [{ produits: ['autre'] }, 'produit_autre', MESSAGES.requis],
     [{ produits: ['autre'], produit_autre: 'p'.repeat(81) }, 'produit_autre', MESSAGES.texte_long],
     [{ observations: 'o'.repeat(501) }, 'observations', MESSAGES.texte_long],
   ])('signale %o sur le champ %s', (modifs, champ, message) => {
     expect(erreursDe(modifs)).toEqual({ [champ]: message })
-  })
-
-  it('refuse une date après la date maximale', () => {
-    expect(erreursDe({ date_session: '2026-12-04' }, { dateMax: '2026-12-03' })).toEqual({
-      date_session: MESSAGES.date_future,
-    })
   })
 
   it('cumule les erreurs de plusieurs champs', () => {
@@ -217,5 +224,49 @@ describe('validerSession : erreurs', () => {
       heure_debut: MESSAGES.requis,
       baigneurs: MESSAGES.entier,
     })
+  })
+})
+
+describe('dateDuJourParis', () => {
+  it.each([
+    ['2026-12-03T22:59:59Z', '2026-12-03', 'une seconde avant minuit en hiver'],
+    ['2026-12-03T23:00:00Z', '2026-12-04', 'minuit pile en hiver (UTC+1)'],
+    ['2026-07-14T21:59:59Z', '2026-07-14', "une seconde avant minuit en été"],
+    ['2026-07-14T22:00:00Z', '2026-07-15', "minuit pile en été (UTC+2)"],
+    ['2026-12-31T23:30:00Z', '2027-01-01', 'le passage à la nouvelle année'],
+  ])('à %s il est le %s à Paris : %s', (instant, attendu) => {
+    expect(dateDuJourParis(new Date(instant))).toBe(attendu)
+  })
+
+  it("utilise l'heure courante par défaut", () => {
+    expect(dateDuJourParis()).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+})
+
+describe('validerSession : pas de date dans le futur, à l’heure de Paris', () => {
+  const session4Decembre = { ...minimale, date_session: '2026-12-04' }
+
+  it('refuse le 4 décembre à 23:59 le 3 à Paris', () => {
+    const avantMinuit = new Date('2026-12-03T22:59:00Z')
+    expect(validerSession(session4Decembre, { maintenant: avantMinuit }).erreurs).toEqual({
+      date_session: MESSAGES.date_future,
+    })
+  })
+
+  it('accepte le 4 décembre à 00:00 le 4 à Paris, alors qu’il est encore le 3 en UTC', () => {
+    const minuit = new Date('2026-12-03T23:00:00Z')
+    expect(validerSession(session4Decembre, { maintenant: minuit }).valide).toBe(true)
+  })
+
+  it('accepte la date du jour et les dates passées', () => {
+    expect(erreursDe({ date_session: '2026-12-03' })).toEqual({})
+    expect(erreursDe({ date_session: '2020-06-01' })).toEqual({})
+  })
+
+  it("compare à l'heure courante quand aucun instant n'est donné", () => {
+    expect(validerSession({ ...minimale, date_session: '2999-01-01' }).erreurs).toEqual({
+      date_session: MESSAGES.date_future,
+    })
+    expect(validerSession({ ...minimale, date_session: '2020-06-01' }).valide).toBe(true)
   })
 })

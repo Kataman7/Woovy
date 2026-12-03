@@ -32,6 +32,8 @@ export const POLLUTIONS = [
   'algues',
 ]
 
+export const SYMPTOMES = ['otite', 'gastro', 'irritation_peau', 'irritation_yeux']
+
 // Compteurs de fréquentation et leur valeur maximale.
 export const COMPTEURS = {
   baigneurs: 9999,
@@ -54,6 +56,7 @@ export const MESSAGES = {
   coordonnee: 'Coordonnée invalide.',
 }
 
+const FUSEAU = 'Europe/Paris'
 const MINUTES_PAR_JOUR = 1440
 const FORMAT_HEURE = /^([01]\d|2[0-3]):([0-5]\d)$/
 const FORMAT_DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -123,11 +126,25 @@ function estUneVraieDate(texte) {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(texte)
 }
 
-function dateSession(brut, { dateMax }) {
+/** Date du jour à Paris (AAAA-MM-JJ), quel que soit le fuseau de la machine. */
+export function dateDuJourParis(maintenant = new Date()) {
+  const format = new Intl.DateTimeFormat('fr-FR', {
+    timeZone: FUSEAU,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  })
+  const morceaux = Object.fromEntries(
+    format.formatToParts(maintenant).map(({ type, value }) => [type, value]),
+  )
+  return `${morceaux.year}-${morceaux.month}-${morceaux.day}`
+}
+
+function dateSession(brut, { maintenant }) {
   const texte = enTexte(brut.date_session)
   if (texte === '') return refus(MESSAGES.requis)
   if (!estUneVraieDate(texte)) return refus(MESSAGES.date)
-  return dateMax && texte > dateMax ? refus(MESSAGES.date_future) : ok(texte)
+  return texte > dateDuJourParis(maintenant) ? refus(MESSAGES.date_future) : ok(texte)
 }
 
 function heure(champ) {
@@ -185,13 +202,15 @@ const REGLES = {
   produits: listeDeChoix('produits', PRODUITS),
   produit_autre: produitAutre,
   pollutions: listeDeChoix('pollutions', POLLUTIONS),
+  symptomes: listeDeChoix('symptomes', SYMPTOMES),
   observations: texteFacultatif('observations', 500),
 }
 
 /**
  * Valide et nettoie une session saisie.
  * @param {object} brut données du formulaire ou corps de la requête
- * @param {{ dateMax?: string }} options dateMax : dernier jour accepté (AAAA-MM-JJ)
+ * @param {{ maintenant?: Date }} options maintenant : instant de référence pour
+ *   refuser une date future (date du jour à Europe/Paris), l'heure courante par défaut
  * @returns {{ valide: boolean, session: object|null, erreurs: Record<string, string> }}
  */
 export function validerSession(brut, options = {}) {
