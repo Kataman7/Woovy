@@ -105,6 +105,24 @@ function texteFacultatif(champ, longueurMax) {
   }
 }
 
+export const LIMITE_CARNET = { defaut: 50, max: 200 }
+
+/**
+ * Valide les paramètres de lecture d'un carnet (GET /api/sessions).
+ * @returns {{ valide: boolean, filtre: { pseudo: string, limite: number }|null, erreurs: Record<string, string> }}
+ */
+export function validerFiltreCarnet(brut) {
+  const erreurs = {}
+  const resultatPseudo = pseudo(brut)
+  if (resultatPseudo.erreur) erreurs.pseudo = resultatPseudo.erreur
+
+  const limite = estVide(brut.limite) ? LIMITE_CARNET.defaut : Number(brut.limite)
+  if (!Number.isInteger(limite) || limite < 1 || limite > LIMITE_CARNET.max) erreurs.limite = MESSAGES.entier
+
+  const valide = Object.keys(erreurs).length === 0
+  return { valide, filtre: valide ? { pseudo: resultatPseudo.valeur, limite } : null, erreurs }
+}
+
 function pseudo(brut) {
   const texte = enTexte(brut.pseudo).toLowerCase()
   if (texte === '') return refus(MESSAGES.requis)
