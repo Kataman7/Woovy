@@ -126,18 +126,24 @@ function estUneVraieDate(texte) {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(texte)
 }
 
+const FORMAT_DATE_PARIS = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: FUSEAU,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+
 /** Date du jour à Paris (AAAA-MM-JJ), quel que soit le fuseau de la machine. */
 export function dateDuJourParis(maintenant = new Date()) {
-  const format = new Intl.DateTimeFormat('fr-FR', {
-    timeZone: FUSEAU,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  })
-  const morceaux = Object.fromEntries(
-    format.formatToParts(maintenant).map(({ type, value }) => [type, value]),
-  )
-  return `${morceaux.year}-${morceaux.month}-${morceaux.day}`
+  let annee = ''
+  let mois = ''
+  let jour = ''
+  for (const { type, value } of FORMAT_DATE_PARIS.formatToParts(maintenant)) {
+    if (type === 'year') annee = value
+    else if (type === 'month') mois = value
+    else if (type === 'day') jour = value
+  }
+  return `${annee}-${mois}-${jour}`
 }
 
 function dateSession(brut, { maintenant }) {
@@ -166,25 +172,29 @@ function compteur(champ) {
 }
 
 function choix(champ, permis, parDefaut) {
+  const autorises = new Set(permis)
   return (brut) => {
     const valeur = brut[champ]
     if (estVide(valeur)) return ok(parDefaut)
-    return permis.includes(valeur) ? ok(valeur) : refus(MESSAGES.choix)
+    return autorises.has(valeur) ? ok(valeur) : refus(MESSAGES.choix)
   }
 }
 
 function listeDeChoix(champ, permis) {
+  const autorises = new Set(permis)
   return (brut) => {
     const valeur = brut[champ]
     if (estVide(valeur)) return ok([])
-    const valide = Array.isArray(valeur) && valeur.every((code) => permis.includes(code))
+    const valide = Array.isArray(valeur) && valeur.every((code) => autorises.has(code))
     return valide ? ok([...new Set(valeur)]) : refus(MESSAGES.choix)
   }
 }
 
+const VALIDER_PRODUIT_AUTRE = texteObligatoire('produit_autre', 80)
+
 function produitAutre(brut) {
   const autreCoche = Array.isArray(brut.produits) && brut.produits.includes('autre')
-  return autreCoche ? texteObligatoire('produit_autre', 80)(brut) : ok(null)
+  return autreCoche ? VALIDER_PRODUIT_AUTRE(brut) : ok(null)
 }
 
 // Une règle par champ, dans l'ordre des colonnes de la base.
