@@ -1,7 +1,10 @@
-import { calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
+import { PRODUITS, calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
+import CasesACocher from '../composants/CasesACocher.jsx'
 import Champ from '../composants/Champ.jsx'
 import { spotsDe, villesConnues } from '../donnees/spots.js'
 import { TEXTES } from '../textes.js'
+import Frequentation from './ma-session/Frequentation.jsx'
+import Milieu from './ma-session/Milieu.jsx'
 import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
 
 const T = TEXTES.session
@@ -70,6 +73,19 @@ export default function MaSession() {
         <p className="duree">
           {T.duree} : <output>{duree ? formaterDuree(duree) : '--:--'}</output>
         </p>
+
+        <Frequentation valeurs={valeurs} modifier={modifier} />
+        <CasesACocher
+          legende={T.produits}
+          codes={PRODUITS}
+          libelles={TEXTES.produits}
+          cochees={valeurs.produits}
+          onChange={(liste) => modifier('produits', liste)}
+        />
+        {valeurs.produits.includes('autre') && (
+          <Champ libelle={T.produit_autre} {...champ('produit_autre', { type: 'text', maxLength: 80, required: true })} />
+        )}
+        <Milieu valeurs={valeurs} erreurs={erreurs} modifier={modifier} />
 
         {message && (
           <p role="alert" className="message message-erreur">

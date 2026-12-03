@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
-import { avecCoordonnees, ecrireMemoire, lireMemoire, valeursInitiales } from './formulaire.js'
+import {
+  avecCoordonnees,
+  basculer,
+  bornerCompteur,
+  ecrireMemoire,
+  lireMemoire,
+  valeursInitiales,
+} from './formulaire.js'
 
 const fauxStockage = (contenu = {}) => ({
   getItem: vi.fn((cle) => contenu[cle] ?? null),
@@ -90,5 +97,29 @@ describe('avecCoordonnees', () => {
 
   it('laisse les coordonnées vides pour un spot inconnu', () => {
     expect(avecCoordonnees({ ville: 'Ailleurs', spot: 'Secret' })).toMatchObject({ latitude: null, longitude: null })
+  })
+})
+
+describe('bornerCompteur', () => {
+  it.each([
+    ['7', 7],
+    [12, 12],
+    ['', 0],
+    ['abc', 0],
+    [-3, 0],
+    ['2.9', 2],
+    [10000, 9999],
+  ])('ramène %s à %i', (saisie, attendu) => {
+    expect(bornerCompteur(saisie, 9999)).toBe(attendu)
+  })
+})
+
+describe('basculer', () => {
+  it('ajoute un code absent et retire un code présent, sans toucher à la liste', () => {
+    const liste = ['dechets']
+
+    expect(basculer(liste, 'mousse')).toEqual(['dechets', 'mousse'])
+    expect(basculer(liste, 'dechets')).toEqual([])
+    expect(liste).toEqual(['dechets'])
   })
 })

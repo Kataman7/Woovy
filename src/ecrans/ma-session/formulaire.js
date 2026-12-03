@@ -61,3 +61,15 @@ export function avecCoordonnees(valeurs) {
     longitude: connu ? connu.longitude : null,
   }
 }
+
+/** Ramène la saisie d'un compteur à un entier entre 0 et son maximum. */
+export function bornerCompteur(saisie, max) {
+  const nombre = Math.trunc(Number(saisie))
+  if (!Number.isFinite(nombre) || nombre < 0) return 0
+  return Math.min(nombre, max)
+}
+
+/** Coche ou décoche un code dans une liste, sans la modifier. */
+export function basculer(liste, code) {
+  return liste.includes(code) ? liste.filter((present) => present !== code) : [...liste, code]
+}
