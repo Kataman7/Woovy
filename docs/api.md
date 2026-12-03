@@ -112,7 +112,12 @@ Corps : un objet `session` sans `id`, `cree_le` ni `duree_minutes`.
 
 ### `GET /api/statistiques?du=2026-01-01&au=2026-12-03&ville=Hossegor`
 
-Tous les filtres sont facultatifs. Sans dates : les douze derniers mois.
+Tous les filtres sont facultatifs. Sans dates : les douze derniers mois, soit du
+premier jour du mois d'il y a onze mois jusqu'à la date du jour à Paris. Une date
+seule complète l'autre (`au` vaut alors la date du jour, `du` le premier jour du
+mois d'il y a onze mois avant `au`). `ville` est comparée telle quelle.
+
+- `400` si une date est invalide ou si `du` est après `au`.
 
 ```json
 {
@@ -124,6 +129,9 @@ Tous les filtres sont facultatifs. Sans dates : les douze derniers mois.
   "par_mois": [{ "mois": "2026-11", "sessions": 14, "minutes": 1260 }],
   "par_spot": [
     { "ville": "Hossegor", "spot": "La Gravière", "latitude": 43.67, "longitude": -1.44, "sessions": 9, "minutes": 800 }
+  ],
+  "par_spot_mois": [
+    { "ville": "Hossegor", "spot": "La Gravière", "mois": "2026-11", "sessions": 3, "minutes": 270 }
   ],
   "produits": [{ "code": "creme_solaire", "sessions": 61 }],
   "pollutions": [{ "code": "dechets", "sessions": 17 }],
@@ -137,20 +145,56 @@ Tous les filtres sont facultatifs. Sans dates : les douze derniers mois.
 }
 ```
 
-`par_mois` est trié par mois croissant ; `par_spot`, `produits` et `pollutions`
-par nombre de sessions décroissant. Sans session : compteurs à 0 et listes vides.
+- `minutes` est le temps d'exposition cumulé : la somme des `duree_minutes`.
+- `par_mois` ne contient que les mois qui ont au moins une session ; il est trié
+  par mois croissant. `par_spot_mois` croise spot et mois, trié par ville, spot
+  puis mois croissant.
+- `par_spot`, `produits` et `pollutions` sont triés par nombre de sessions
+  décroissant, puis par minutes décroissantes. `latitude` et `longitude` d'un spot
+  sont celles de sa première session qui en a, sinon `null`.
+- `duree_moyenne_minutes` est arrondie à la minute, les moyennes de fréquentation
+  au dixième. Sans session : compteurs à 0 et listes vides.
+
+### `GET /api/signalements?du=&au=&ville=&limite=50` : signalements de pollution
+
+Sessions où au moins une pollution a été cochée. Filtres facultatifs ; sans dates,
+aucune borne de date. `limite` : 1 à 200, 50 par défaut.
+
+```json
+{
+  "signalements": [
+    {
+      "id": "0b0f6c1e-4c53-4c0e-9d49-0d3f5a2f7a10",
+      "date_session": "2026-12-03",
+      "ville": "Hossegor",
+      "spot": "La Gravière",
+      "latitude": 43.67,
+      "longitude": -1.44,
+      "pollutions": ["dechets"],
+      "observations": "Beaucoup de plastique sur la laisse de mer."
+    }
+  ]
+}
+```
+
+Triés de la plus récente à la plus ancienne. Le pseudo n'est pas renvoyé.
 
 ### `GET /api/export?du=&au=&ville=` : export CSV
 
-Mêmes filtres que les statistiques.
+Mêmes filtres que les statistiques, à une différence près : sans dates, l'export
+contient toutes les sessions, sans borne de date. Sessions triées par date puis
+heure de début croissantes.
 
 - `200`, `Content-Type: text/csv; charset=utf-8`,
   `Content-Disposition: attachment; filename="sessions-surfrider.csv"`.
 - Une ligne d'en-tête puis une ligne par session, colonnes dans l'ordre de l'objet
   `session`. Séparateur `;`, BOM UTF-8 (ouverture directe dans un tableur),
   listes jointes par `|`.
-- Une cellule qui commence par `=`, `+`, `-` ou `@` est précédée d'une apostrophe
-  pour qu'un tableur ne l'exécute pas comme une formule.
+- Une cellule de texte qui commence par `=`, `+`, `-`, `@`, une tabulation ou un
+  retour chariot est précédée d'une apostrophe pour qu'un tableur ne l'exécute pas
+  comme une formule. Les nombres (une longitude négative, par exemple) restent
+  tels quels. Une cellule qui contient `;`, `"` ou un saut de ligne est entourée
+  de guillemets, ses guillemets doublés. Une valeur `null` donne une cellule vide.
 
 ### `GET /api/conditions?latitude=43.66&longitude=-1.44`
 
