@@ -28,25 +28,37 @@ const normaliser = (texte) =>
     .normalize('NFD')
     .replaceAll(/[̀-ͯ]/g, '')
 
+const cleSpot = (ville, spot) => `${normaliser(ville)}|${normaliser(spot)}`
+
+// Index précalculés une seule fois au chargement pour éviter de re-normaliser
+// et réallouer les listes de suggestions à chaque frappe du formulaire.
+const VILLES_CONNUES = Object.freeze([...new Set(SPOTS.map(({ ville }) => ville))])
+const TOUS_LES_SPOTS = Object.freeze(SPOTS.map(({ spot }) => spot))
+const SPOTS_PAR_VILLE = new Map()
+const INDEX_SPOTS = new Map()
+
+for (const entree of SPOTS) {
+  const cleVille = normaliser(entree.ville)
+  const liste = SPOTS_PAR_VILLE.get(cleVille) ?? []
+  liste.push(entree.spot)
+  SPOTS_PAR_VILLE.set(cleVille, liste)
+  INDEX_SPOTS.set(cleSpot(entree.ville, entree.spot), entree)
+}
+for (const [cleVille, liste] of SPOTS_PAR_VILLE) {
+  SPOTS_PAR_VILLE.set(cleVille, Object.freeze(liste))
+}
+
 /** Villes connues, sans doublon, dans l'ordre de la liste. */
 export function villesConnues() {
-  return [...new Set(SPOTS.map(({ ville }) => ville))]
+  return VILLES_CONNUES
 }
 
 /** Spots d'une ville (tous les spots si la ville est inconnue ou vide). */
 export function spotsDe(ville) {
-  const cherchee = normaliser(ville)
-  const trouves = SPOTS.filter((spot) => normaliser(spot.ville) === cherchee)
-  return (trouves.length > 0 ? trouves : SPOTS).map(({ spot }) => spot)
+  return SPOTS_PAR_VILLE.get(normaliser(ville)) ?? TOUS_LES_SPOTS
 }
 
 /** Spot connu correspondant à la saisie, sans tenir compte de la casse ni des accents. */
 export function trouverSpot(ville, spot) {
-  const villeCherchee = normaliser(ville)
-  const spotCherche = normaliser(spot)
-  return (
-    SPOTS.find(
-      (connu) => normaliser(connu.ville) === villeCherchee && normaliser(connu.spot) === spotCherche,
-    ) ?? null
-  )
+  return INDEX_SPOTS.get(cleSpot(ville, spot)) ?? null
 }
