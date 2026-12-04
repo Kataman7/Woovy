@@ -19,7 +19,7 @@ function BoutonTaille({ preferences, onPreferences, sens, symbole, libelle, born
 }
 
 /** Confort de lecture : lecture épurée, taille du texte et résumé lu à voix haute. */
-export default function BarreLecture({ produit, choix, preferences, onPreferences }) {
+export default function BarreLecture({ produit, choix, conseil, preferences, onPreferences }) {
   const voix = useLectureVocale()
 
   return (
@@ -41,7 +41,7 @@ export default function BarreLecture({ produit, choix, preferences, onPreference
         <button
           type="button"
           className="bouton-secondaire"
-          onClick={() => (voix.enCours ? voix.arreter() : voix.lire(resumeVocal(produit, choix)))}
+          onClick={() => (voix.enCours ? voix.arreter() : voix.lire(resumeVocal(produit, choix, conseil)))}
         >
           {voix.enCours ? L.arreter : L.ecouter}
         </button>

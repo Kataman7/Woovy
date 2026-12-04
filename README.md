@@ -17,7 +17,7 @@ Woovy permet aux surfeurs et watermen de consulter les conditions de leur spot, 
 | `#/session` | **Ma session** | Formulaire complet de la fiche Surfrider (pseudo, ville/spot avec autocomplétion, date, horaires, durée calculée, activité, fréquentation baigneurs/nautiques/bateaux, produits, pollutions, symptômes, remarques). |
 | `#/carnet` | **Mon carnet** | Historique des sessions d'un surfeur retrouvé par son pseudo, bilan sur 12 mois et graphique d'exposition mensuel. |
 | `#/surfrider` | **Espace Surfrider** | Chiffres clés sur 12 mois, carte Leaflet interactive des spots (chargée à la demande), graphique SVG maison par mois/spot, 50 derniers signalements de pollution et export CSV sécurisé (`;`, BOM UTF-8, protection formules). |
-| `#/materiel` | **Mon matériel** *(Decathlon)* | Page produit « caméléon » : le gabarit (`lot`, `technique`, `simple`) et l'ordre des sections se déduisent uniquement des données du produit, jamais de son nom ; conseil personnalisé Débutant / Expert via `POST /api/conseil`. |
+| `#/materiel` | **Mon matériel** *(Decathlon)* | Page produit « caméléon » pilotée par les données (`lot`, `technique`, `simple`) : guide des tailles interactif, accessoires conseillés selon la météo du spot, indice Seconde Vie / réparabilité, mode lecture épurée + taille du texte (100–150 %) + synthèse vocale, et conseil Débutant / Expert (`POST /api/conseil`). |
 | `#/legerete` | **Légèreté** *(Red Bull)* | Suivi transparent du budget mémoire (< 300 Mo), tailles exactes du build et techniques appliquées dans le code. |
 
 ---
@@ -60,7 +60,7 @@ Schéma SQL complet dans [`docs/base-de-donnees.md`](docs/base-de-donnees.md) et
 
 - **Un seul projet JavaScript** à la racine (`src/` pour React 19 + Vite 8, `api/` pour les fonctions serverless Vercel, `partage/` pour la logique métier partagée entre front et back).
 - **Sobriété des dépendances** : seulement 4 dépendances runtime (`react`, `react-dom`, `leaflet`, `@supabase/supabase-js` côté serveur uniquement), zéro framework CSS (variables CSS natives dans `src/theme.css`), graphiques SVG faits maison sans bibliothèque tierce.
-- **Chargement à la demande (`React.lazy`)** : chaque écran, la carte Leaflet et le graphique SVG ne sont téléchargés qu'à leur affichage, et les ressources (`carte.remove()`, `ResizeObserver.disconnect()`, `removeEventListener`) sont libérées au démontage.
+- **Chargement à la demande (`React.lazy`) et installabilité** : chaque écran, la carte Leaflet et le graphique SVG ne sont téléchargés qu'à leur affichage, les ressources (`carte.remove()`, `ResizeObserver.disconnect()`, `removeEventListener`, `speechSynthesis.cancel()`) sont libérées au démontage, et un `manifest.webmanifest` rend le site installable sur téléphone.
 - **Usage maîtrisé de l'IA** :
   - Côté application : `POST /api/conseil` interroge d'abord le cache Postgres (`conseils_ia`), appelle ensuite l'API Claude (`claude-haiku-5-5`, `max_tokens: 400`, entrée bornée à 1 000 caractères, sans SDK externe), et bascule sans erreur sur le moteur de règles déterministe `partage/conseil-regles.js` si la clé est absente ou le service indisponible.
   - Côté développement : skills dédiés dans `.claude/skills/` (`greenskill-analyser`, `a11y`, `checklist-defi`, `deploy`, `demo`).
@@ -77,8 +77,8 @@ Schéma SQL complet dans [`docs/base-de-donnees.md`](docs/base-de-donnees.md) et
 
 | Défi | Ce qui est livré | Documentation |
 |---|---|---|
-| **Toyota TPS** | Quality Gate SonarCloud vert, > 99 % de couverture, 0 vulnérabilité Trivy / `npm audit`, commits réguliers, vérification PR avant merge | `.github/workflows/verif-pr.yml` |
-| **Decathlon** | Page `#/materiel` caméléon pilotée par les données (3 gabarits), `POST /api/conseil` IA + moteur de règles, catalogue extrait (`partage/produits.json`) | [`docs/decathlon.md`](docs/decathlon.md) |
+| **Toyota TPS** | Quality Gate SonarCloud vert, 100 % de couverture sur le code applicatif, 0 vulnérabilité Trivy / `npm audit`, commits réguliers, vérification PR avant merge | `.github/workflows/verif-pr.yml` |
+| **Decathlon** | Page `#/materiel` caméléon (niveaux 1, 2 et 3 : gabarits dynamiques, guide des tailles, accessoires météo, Seconde Vie, lecture épurée + synthèse vocale) + `POST /api/conseil` IA/règles | [`docs/decathlon.md`](docs/decathlon.md) |
 | **Brandak** | Pack de 5 visuels cohérents + détournement « carte de session à partager » + thème par variables CSS | [`docs/brandak.md`](docs/brandak.md) |
-| **Red Bull (< 300 Mo)** | Découpage `React.lazy`, Leaflet isolé/détruit, SVG maison, socle JS initial ~73,5 Ko gzip, écran dédié `#/legerete` | [`docs/memoire.md`](docs/memoire.md) |
-| **Salvia dev** | Skill `.claude/skills/greenskill-analyser/SKILL.md` appliqué en 2 passes sur Woovy et sur le projet open source MiniSearch `v7.2.0` (patch reproductible + bilan tokens vs gains) | [`greenskill/RAPPORT.md`](greenskill/RAPPORT.md) |
+| **Red Bull (< 300 Mo)** | Découpage `React.lazy`, Leaflet isolé/détruit, SVG maison, socle JS initial ~75,2 Ko gzip, écran dédié `#/legerete` | [`docs/memoire.md`](docs/memoire.md) |
+| **Salvia dev** | Skill `.claude/skills/greenskill-analyser/SKILL.md` appliqué en 3 passes sur Woovy et sur le projet open source MiniSearch `v7.2.0` (patch reproductible + bilan tokens vs gains) | [`greenskill/RAPPORT.md`](greenskill/RAPPORT.md) |

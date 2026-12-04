@@ -28,3 +28,6 @@ coverage
 
 # Copies de travail des sessions Claude
 .claude/worktrees/
+
+# Lien local vers le projet Vercel (vercel link)
+.vercel
