@@ -1,8 +1,8 @@
 // Calculs de « Mon carnet » : bilan d'un surfeur à partir de ses sessions.
 // Fonctions pures, sans React.
-import { cleDuSpot } from '../surfrider/calculs.js'
 
 const MOIS_AFFICHES = 12
+const comparerMois = (a, b) => (a.mois < b.mois ? -1 : 1)
 
 /** Période du bilan : du premier jour du mois d'il y a onze mois jusqu'à aujourd'hui. */
 export function periodeDuBilan(aujourdhui) {
@@ -12,11 +12,9 @@ export function periodeDuBilan(aujourdhui) {
   return { du, au: aujourdhui }
 }
 
-function cumuler(groupes, cle, base, minutes) {
-  const groupe = groupes.get(cle) ?? { ...base, sessions: 0, minutes: 0 }
+function incrementer(groupe, duree) {
   groupe.sessions += 1
-  groupe.minutes += minutes
-  groupes.set(cle, groupe)
+  groupe.minutes += duree
 }
 
 /**
@@ -37,19 +35,29 @@ export function bilanCarnet(sessions, aujourdhui) {
     const { date_session: date, duree_minutes: duree, ville, spot } = session
     if (date < periode.du || date > periode.au) continue
     const mois = date.slice(0, 7)
-    const cle = cleDuSpot(session)
+    const cle = `${ville}\0${spot}`
+    const cleSpotMois = `${cle}\0${mois}`
     total += 1
     minutes += duree
-    cumuler(parMois, mois, { mois }, duree)
-    cumuler(parSpot, cle, { ville, spot }, duree)
-    cumuler(parSpotMois, `${cle}|${mois}`, { ville, spot, mois }, duree)
+
+    const groupeMois = parMois.get(mois)
+    if (groupeMois) incrementer(groupeMois, duree)
+    else parMois.set(mois, { mois, sessions: 1, minutes: duree })
+
+    const groupeSpot = parSpot.get(cle)
+    if (groupeSpot) incrementer(groupeSpot, duree)
+    else parSpot.set(cle, { ville, spot, sessions: 1, minutes: duree })
+
+    const groupeSpotMois = parSpotMois.get(cleSpotMois)
+    if (groupeSpotMois) incrementer(groupeSpotMois, duree)
+    else parSpotMois.set(cleSpotMois, { ville, spot, mois, sessions: 1, minutes: duree })
   }
 
   return {
     periode,
     total_sessions: total,
     duree_totale_minutes: minutes,
-    par_mois: [...parMois.values()].sort((a, b) => a.mois.localeCompare(b.mois)),
+    par_mois: [...parMois.values()].sort(comparerMois),
     par_spot: [...parSpot.values()].sort((a, b) => b.sessions - a.sessions),
     par_spot_mois: [...parSpotMois.values()],
   }
