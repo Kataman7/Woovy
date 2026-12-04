@@ -1,4 +1,8 @@
 import { TEXTES } from '../../textes.js'
+import Accessoires from './Accessoires.jsx'
+import Choix from './Choix.jsx'
+import GuideTailles from './GuideTailles.jsx'
+import SecondeVie from './SecondeVie.jsx'
 
 const T = TEXTES.materiel
 
@@ -119,6 +123,10 @@ function Tests({ produit }) {
 
 /** Contenu de chaque section, par identifiant (voir sectionsDe dans partage/produits.js). */
 export const SECTIONS = {
+  choix: Choix,
+  guide: GuideTailles,
+  accessoires: Accessoires,
+  seconde_vie: SecondeVie,
   atouts: Atouts,
   caracteristiques: Caracteristiques,
   composants: Composants,

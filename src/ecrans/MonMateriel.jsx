@@ -8,7 +8,6 @@ import {
   varianteParDefaut,
 } from '../../partage/produits.js'
 import { TEXTES } from '../textes.js'
-import Choix from './materiel/Choix.jsx'
 import { SECTIONS } from './materiel/Sections.jsx'
 
 const T = TEXTES.materiel
@@ -50,11 +49,7 @@ function Fiche({ produit }) {
         return (
           <section key={section} aria-labelledby={`titre-${section}`}>
             <h3 id={`titre-${section}`}>{T.sections[section]}</h3>
-            {section === 'choix' ? (
-              <Choix produit={produit} choix={choix} onChoix={choisir} />
-            ) : (
-              <Contenu produit={produit} choix={choix} />
-            )}
+            <Contenu produit={produit} choix={choix} onChoix={choisir} />
           </section>
         )
       })}

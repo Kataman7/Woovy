@@ -737,6 +737,38 @@ a.bouton {
   font-weight: 700;
 }
 
+/* Seconde Vie : jauge de l'indice de durabilité, aux couleurs du thème. */
+.materiel-indice {
+  width: 100%;
+  height: 0.75rem;
+  appearance: none;
+  background: var(--couleur-bordure);
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.materiel-indice::-webkit-meter-bar {
+  background: var(--couleur-bordure);
+  border: 0;
+  border-radius: var(--rayon);
+}
+
+.materiel-indice::-webkit-meter-optimum-value,
+.materiel-indice::-webkit-meter-suboptimum-value,
+.materiel-indice::-webkit-meter-even-less-good-value {
+  background: var(--couleur-succes);
+  border-radius: var(--rayon);
+}
+
+.materiel-indice::-moz-meter-bar {
+  background: var(--couleur-succes);
+  border-radius: var(--rayon);
+}
+
+.materiel-fiche-produit h4 {
+  margin: 0;
+}
+
 /* Conditions : cartes de mesures, détails sous la valeur et mention Open-Meteo. */
 .conditions-spot {
   margin-bottom: var(--espace);

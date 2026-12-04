@@ -110,7 +110,7 @@ describe('sectionsDe', () => {
       impact_co2_kg: { total: 1.45 },
     })
 
-    expect(sectionsDe(complet)).toEqual(['choix', 'atouts', 'caracteristiques', 'entretien', 'impact', 'tests'])
+    expect(sectionsDe(complet)).toEqual(['choix', 'atouts', 'caracteristiques', 'entretien', 'seconde_vie', 'impact', 'tests'])
   })
 
   it('met les composants en tête du gabarit « technique » et ajoute les magasins', () => {
@@ -124,7 +124,16 @@ describe('sectionsDe', () => {
       impact_co2_kg: { total: 100 },
     })
 
-    expect(sectionsDe(complet)).toEqual(['choix', 'composants', 'caracteristiques', 'atouts', 'magasins', 'entretien', 'tests'])
+    expect(sectionsDe(complet)).toEqual([
+      'choix',
+      'composants',
+      'caracteristiques',
+      'atouts',
+      'magasins',
+      'entretien',
+      'seconde_vie',
+      'tests',
+    ])
   })
 
   it('donne des sections différentes aux deux produits fournis', () => {
@@ -135,6 +144,12 @@ describe('sectionsDe', () => {
     expect(technique).toContain('composants')
     expect(technique).toContain('magasins')
     expect(technique).not.toContain('impact')
+  })
+
+  it('ajoute le guide des tailles, les accessoires et la Seconde Vie aux deux produits fournis', () => {
+    for (const sections of CATALOGUE.map(sectionsDe)) {
+      expect(sections).toEqual(expect.arrayContaining(['guide', 'accessoires', 'seconde_vie']))
+    }
   })
 })
 
