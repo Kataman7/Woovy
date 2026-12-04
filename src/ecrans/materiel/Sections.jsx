@@ -2,14 +2,15 @@ import { TEXTES } from '../../textes.js'
 import Accessoires from './Accessoires.jsx'
 import Choix from './Choix.jsx'
 import GuideTailles from './GuideTailles.jsx'
+import { ATOUTS_EPURES } from './lecture.js'
 import SecondeVie from './SecondeVie.jsx'
 
 const T = TEXTES.materiel
 
-function Atouts({ produit }) {
+function Atouts({ produit, epuree }) {
   return (
     <ul className="materiel-liste">
-      {produit.atouts.map(({ titre, texte }) => (
+      {produit.atouts.slice(0, epuree ? ATOUTS_EPURES : undefined).map(({ titre, texte }) => (
         <li key={titre}>
           <strong>{titre}</strong>
           {` : ${texte}`}
