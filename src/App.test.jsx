@@ -42,6 +42,7 @@ describe('App', () => {
     ['#/carnet', 'Mon carnet'],
     ['#/surfrider', 'Espace Surfrider'],
     ['#/materiel', 'Mon matériel'],
+    ['#/legerete', 'Légèreté et mémoire'],
   ])('affiche l’écran de %s', async (hash, titre) => {
     render(<App />)
 
@@ -59,6 +60,18 @@ describe('App', () => {
 
     expect(lien).toHaveAttribute('aria-current', 'page')
     await screen.findByRole('heading', { level: 1, name: 'Mon matériel' })
+  })
+
+  it('relie le pied de page à la page « Légèreté »', async () => {
+    render(<App />)
+    const pied = screen.getByRole('contentinfo', { name: 'Pied de page' })
+    const lien = within(pied).getByRole('link', { name: 'Légèreté et mémoire (< 300 Mo)' })
+    expect(lien).toHaveAttribute('href', '#/legerete')
+
+    await allerA('#/legerete')
+
+    expect(lien).toHaveAttribute('aria-current', 'page')
+    await screen.findByRole('heading', { level: 1, name: 'Légèreté et mémoire' })
   })
 
   it('offre un lien d’évitement vers le contenu', () => {
