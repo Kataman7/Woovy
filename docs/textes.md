@@ -119,6 +119,24 @@ des maquettes.
 | `session.nouvelle` | Enregistrer une autre session |
 | `session.erreur_champs` | Vérifie les champs signalés. |
 
+## Messages de validation
+
+Messages sous les champs de « Ma session », renvoyés aussi par l'API. Le code
+les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
+
+| Clé | Texte |
+|---|---|
+| `MESSAGES.requis` | Oups, il manque ce champ. |
+| `MESSAGES.pseudo` | Le pseudo doit compter entre 2 et 30 caractères. |
+| `MESSAGES.texte_long` | Ce texte est trop long. |
+| `MESSAGES.date` | Date attendue au format AAAA-MM-JJ. |
+| `MESSAGES.date_future` | La date ne peut pas être dans le futur. |
+| `MESSAGES.heure` | Heure attendue au format HH:MM. |
+| `MESSAGES.duree` | L'heure de fin doit être différente de l'heure de début. |
+| `MESSAGES.entier` | Nombre entier positif attendu. |
+| `MESSAGES.choix` | Choix non reconnu. |
+| `MESSAGES.coordonnee` | Coordonnée invalide. |
+
 ## Activités
 
 | Clé | Texte |
@@ -433,7 +451,6 @@ Lien en haut à droite : **Passer**
 
 | Cas | Message |
 |---|---|
-| Champ obligatoire vide | Oups, il manque ce champ. |
 | Pas de réseau | Pas de connexion. On réessaie dès que possible. |
 | Envoi impossible | On garde ta session sur ton téléphone et on réessaie plus tard. |
 | Conditions indisponibles | On n'arrive pas à charger les conditions. Réessaie dans un instant. |
