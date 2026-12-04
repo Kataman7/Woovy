@@ -46,11 +46,13 @@ function extraireCouleursTheme(css) {
     if (/^#[0-9a-fA-F]{6}$/.test(valeur)) return valeur
     const ref = /^var\(--(couleur-[a-z-]+)\)$/.exec(valeur)
     if (ref) return resoudre(brutes[ref[1]])
-    const mix = /^color-mix\(in srgb,\s*([^,]+?)\s+(\d+)%,\s*([^)]+?)\)$/.exec(valeur)
-    if (mix) {
-      const a = enRgb(resoudre(mix[1].trim()))
-      const b = enRgb(resoudre(mix[3].trim()))
-      const p = Number(mix[2]) / 100
+    if (valeur.startsWith('color-mix(in srgb,') && valeur.endsWith(')')) {
+      const [gauche, droite] = valeur.slice(18, -1).split(',')
+      const morceau = gauche.trim()
+      const espace = morceau.lastIndexOf(' ')
+      const a = enRgb(resoudre(morceau.slice(0, espace).trim()))
+      const p = Number.parseFloat(morceau.slice(espace + 1)) / 100
+      const b = enRgb(resoudre(droite.trim()))
       return `#${a.map((v, i) => Math.round(v * p + b[i] * (1 - p)).toString(16).padStart(2, '0')).join('')}`
     }
     return valeur
