@@ -24,6 +24,14 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `nav.carnet` | Mon carnet |
 | `nav.surfrider` | Espace Surfrider |
 | `nav.materiel` | Mon matériel |
+| `nav.legerete` | Légèreté |
+
+## Pied de page
+
+| Clé | Texte |
+|---|---|
+| `pied.libelle` | Pied de page |
+| `pied.legerete` | Légèreté et mémoire (< 300 Mo) |
 
 ## Ma session
 
@@ -270,3 +278,22 @@ point cardinal d'où viennent la houle ou le vent, puis les degrés : « ONO (29
 
 Mention obligatoire partout où des conditions sont affichées :
 « Weather data by Open-Meteo.com », avec un lien vers https://open-meteo.com/.
+
+## Légèreté
+
+| Clé | Texte |
+|---|---|
+| `legerete.titre` | Légèreté et mémoire |
+| `legerete.intro` | Woovy est conçu pour rester largement sous la limite de 300 Mo de mémoire sur téléphone comme sur ordinateur. |
+| `legerete.budget_titre` | Budget mémoire |
+| `legerete.limite` | Limite Red Bull |
+| `legerete.pic_mesure` | Pic Chrome mesuré |
+| `legerete.socle` | Socle JS initial (gzip) |
+| `legerete.non_mesure` | Non mesuré |
+| `legerete.techniques_titre` | Techniques appliquées dans le code |
+| `legerete.mesures_titre` | Mesures par écran |
+| `legerete.mesures_aide` | Tailles issues du build de production et relevés mémoire Chrome (Maj+Échap) archivés dans docs/memoire.md. |
+| `legerete.colonne_ecran` | Écran |
+| `legerete.colonne_memoire` | Mémoire Chrome |
+| `legerete.colonne_bundle` | Chunk (gzip) |
+| `legerete.colonne_budget` | Part des 300 Mo |

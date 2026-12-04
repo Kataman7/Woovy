@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
-// Les quatre onglets, dans l'ordre de la barre, puis la page produit.
+// Les quatre onglets, dans l'ordre de la barre, puis les pages annexes.
 export const ONGLETS = ['conditions', 'session', 'carnet', 'surfrider']
-export const ECRANS = [...ONGLETS, 'materiel']
+export const ECRANS = [...ONGLETS, 'materiel', 'legerete']
 export const ECRAN_PAR_DEFAUT = 'session'
 
 /** « #/carnet » → « carnet ». Un hash inconnu ramène à l'écran par défaut. */

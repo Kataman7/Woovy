@@ -11,6 +11,7 @@ const ECRANS = {
   carnet: lazy(() => import('./ecrans/MonCarnet.jsx')),
   surfrider: lazy(() => import('./ecrans/EspaceSurfrider.jsx')),
   materiel: lazy(() => import('./ecrans/MonMateriel.jsx')),
+  legerete: lazy(() => import('./ecrans/Legerete.jsx')),
 }
 
 export default function App() {
@@ -33,6 +34,11 @@ export default function App() {
           <Ecran />
         </Suspense>
       </main>
+      <footer className="pied" aria-label={TEXTES.pied.libelle}>
+        <a href={hashDe('legerete')} aria-current={ecran === 'legerete' ? 'page' : undefined}>
+          {TEXTES.pied.legerete}
+        </a>
+      </footer>
       <Onglets ecranActif={ecran} />
     </>
   )

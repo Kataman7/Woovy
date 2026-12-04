@@ -16,6 +16,11 @@ export const TEXTES = {
     carnet: 'Mon carnet',
     surfrider: 'Espace Surfrider',
     materiel: 'Mon matériel',
+    legerete: 'Légèreté',
+  },
+  pied: {
+    libelle: 'Pied de page',
+    legerete: 'Légèreté et mémoire (< 300 Mo)',
   },
   conditions: {
     titre: 'Conditions',
@@ -219,5 +224,22 @@ export const TEXTES = {
     aucun_signalement: 'Aucune pollution signalée pour l’instant.',
     export: 'Exporter toutes les sessions (CSV)',
     export_aide: 'Toutes les sessions depuis le début, dans un fichier lisible par un tableur.',
+  },
+  legerete: {
+    titre: 'Légèreté et mémoire',
+    intro: 'Woovy est conçu pour rester largement sous la limite de 300 Mo de mémoire sur téléphone comme sur ordinateur.',
+    budget_titre: 'Budget mémoire',
+    limite: 'Limite Red Bull',
+    pic_mesure: 'Pic Chrome mesuré',
+    socle: 'Socle JS initial (gzip)',
+    non_mesure: 'Non mesuré',
+    techniques_titre: 'Techniques appliquées dans le code',
+    mesures_titre: 'Mesures par écran',
+    mesures_aide:
+      'Tailles issues du build de production et relevés mémoire Chrome (Maj+Échap) archivés dans docs/memoire.md.',
+    colonne_ecran: 'Écran',
+    colonne_memoire: 'Mémoire Chrome',
+    colonne_bundle: 'Chunk (gzip)',
+    colonne_budget: 'Part des 300 Mo',
   },
 }
