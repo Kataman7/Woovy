@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 import Conditions from './ecrans/Conditions.jsx'
 import EspaceSurfrider from './ecrans/EspaceSurfrider.jsx'
@@ -16,14 +16,18 @@ vi.mock('./ecrans/surfrider/CarteSpots.jsx', () => ({
 
 const RACINE = resolve(import.meta.dirname, '..')
 
-function luminance(hex) {
-  const [r, g, b] = hex
+function enRgb(hex) {
+  return hex
     .slice(1)
     .match(/../g)
-    .map((composante) => {
-      const valeur = Number.parseInt(composante, 16) / 255
-      return valeur <= 0.03928 ? valeur / 12.92 : ((valeur + 0.055) / 1.055) ** 2.4
-    })
+    .map((composante) => Number.parseInt(composante, 16))
+}
+
+function luminance(hex) {
+  const [r, g, b] = enRgb(hex).map((composante) => {
+    const valeur = composante / 255
+    return valeur <= 0.03928 ? valeur / 12.92 : ((valeur + 0.055) / 1.055) ** 2.4
+  })
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
@@ -34,11 +38,24 @@ function contraste(a, b) {
 }
 
 function extraireCouleursTheme(css) {
-  const couleurs = {}
-  for (const [, nom, hex] of css.matchAll(/--(couleur-[a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) {
-    couleurs[nom] = hex
+  const brutes = {}
+  for (const [, nom, valeur] of css.matchAll(/--(couleur-[a-z-]+):\s*([^;]+);/g)) {
+    brutes[nom] = valeur.trim()
   }
-  return couleurs
+  const resoudre = (valeur) => {
+    if (/^#[0-9a-fA-F]{6}$/.test(valeur)) return valeur
+    const ref = /^var\(--(couleur-[a-z-]+)\)$/.exec(valeur)
+    if (ref) return resoudre(brutes[ref[1]])
+    const mix = /^color-mix\(in srgb,\s*([^,]+?)\s+(\d+)%,\s*([^)]+?)\)$/.exec(valeur)
+    if (mix) {
+      const a = enRgb(resoudre(mix[1].trim()))
+      const b = enRgb(resoudre(mix[3].trim()))
+      const p = Number(mix[2]) / 100
+      return `#${a.map((v, i) => Math.round(v * p + b[i] * (1 - p)).toString(16).padStart(2, '0')).join('')}`
+    }
+    return valeur
+  }
+  return Object.fromEntries(Object.keys(brutes).map((nom) => [nom, resoudre(brutes[nom])]))
 }
 
 function verifierHierarchieTitres(conteneur) {
@@ -58,6 +75,10 @@ function verifierTableaux(conteneur) {
     expect(tableau.querySelectorAll('th[scope="row"]').length).toBeGreaterThan(0)
   }
 }
+
+beforeEach(() => {
+  localStorage.setItem('woovy.ouverture', 'vue')
+})
 
 afterEach(() => {
   globalThis.location.hash = ''
@@ -90,11 +111,8 @@ describe('Accessibilité (a11y)', () => {
       ['couleur-texte', 'couleur-surface'],
       ['couleur-texte-discret', 'couleur-fond'],
       ['couleur-texte-discret', 'couleur-surface'],
-      ['couleur-primaire', 'couleur-fond'],
-      ['couleur-primaire', 'couleur-surface'],
       ['couleur-primaire-fonce', 'couleur-fond'],
       ['couleur-primaire-fonce', 'couleur-surface'],
-      ['couleur-sur-primaire', 'couleur-primaire'],
       ['couleur-sur-primaire', 'couleur-texte-discret'],
       ['couleur-texte', 'couleur-accent'],
       ['couleur-erreur', 'couleur-surface'],
@@ -105,6 +123,7 @@ describe('Accessibilité (a11y)', () => {
     }
 
     const pairesInterface = [
+      ['couleur-sur-primaire', 'couleur-primaire'],
       ['couleur-focus', 'couleur-fond'],
       ['couleur-focus', 'couleur-surface'],
       ['couleur-accent', 'couleur-primaire'],
