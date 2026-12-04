@@ -227,6 +227,7 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.sections.entretien` | Entretien |
 | `materiel.sections.impact` | Impact carbone |
 | `materiel.sections.tests` | Tests et garantie |
+| `materiel.sections.avis` | Avis clients |
 | `materiel.couleur` | Couleur |
 | `materiel.taille` | Taille |
 | `materiel.indisponible` | indisponible |
@@ -307,6 +308,33 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.conseil.invitation` | Choisis ton niveau : on t’explique ce produit avec les mots qui te parlent. |
 | `materiel.conseil.source_ia` | Conseil rédigé par l’IA |
 | `materiel.conseil.source_regles` | Conseil du moteur de règles |
+| `materiel.avis_clients.titre_liste` | Avis classés |
+| `materiel.avis_clients.demo` | Avis de démonstration, rédigés par l’équipe Woovy : ce ne sont pas de vrais avis Decathlon. |
+| `materiel.avis_clients.tri` | Trier les avis |
+| `materiel.avis_clients.tris.niveau` | Pour mon niveau |
+| `materiel.avis_clients.tris.recents` | Plus récents |
+| `materiel.avis_clients.tris.notes_basses` | Notes basses d’abord |
+| `materiel.avis_clients.sans_niveau` | Choisis ton niveau dans « Conseil pour ton niveau » pour voir d’abord les avis qui te concernent. |
+| `materiel.avis_clients.recurrents` | Ce qui revient le plus |
+| `materiel.avis_clients.recurrent` | {theme} ({nombre}) |
+| `materiel.avis_clients.themes.taille` | Taille |
+| `materiel.avis_clients.themes.confort` | Confort |
+| `materiel.avis_clients.themes.facilite` | Prise en main |
+| `materiel.avis_clients.themes.durabilite` | Solidité |
+| `materiel.avis_clients.themes.prix` | Prix |
+| `materiel.avis_clients.themes.mer` | Bord de mer |
+| `materiel.avis_clients.note` | {note} sur 5 |
+| `materiel.avis_clients.auteurs.debutant` | Surfeur débutant |
+| `materiel.avis_clients.auteurs.expert` | Surfeur confirmé |
+| `materiel.avis_clients.pourquoi` | Pourquoi ici : {raisons}. |
+| `materiel.avis_clients.raisons.facilite` | parle de la prise en main |
+| `materiel.avis_clients.raisons.taille` | parle de la taille |
+| `materiel.avis_clients.raisons.confort` | parle du confort |
+| `materiel.avis_clients.raisons.technique` | détails techniques |
+| `materiel.avis_clients.raisons.durabilite` | parle de la solidité |
+| `materiel.avis_clients.raisons.auteur` | auteur de ton niveau |
+| `materiel.avis_clients.raisons.mer` | vécu en bord de mer |
+| `materiel.avis_clients.raisons.recent` | avis récent |
 | `materiel.seconde_vie.indice` | Indice de durabilité Woovy : {remplis} critères sur {total} |
 | `materiel.seconde_vie.indice_aide` | Calculé par Woovy d’après la fiche du produit. Ce n’est pas l’indice officiel de réparabilité. |
 | `materiel.seconde_vie.rempli` | oui |
