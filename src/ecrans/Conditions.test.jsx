@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { lireMemoire } from './ma-session/formulaire.js'
 import Conditions from './Conditions.jsx'
@@ -55,6 +55,16 @@ describe('Conditions', () => {
     expect(screen.getByText('Couvert')).toBeInTheDocument()
     expect(screen.getByText('Eau').nextSibling).toHaveTextContent('15,1 °C')
     expect(screen.getByText('Marée montante')).toBeInTheDocument()
+  })
+
+  it('range la marée à côté des mesures, avec l’emplacement de la webcam', async () => {
+    const { container } = render(<Conditions />)
+    await screen.findByText('Prévision pour 14 h')
+
+    const cote = container.querySelector('.conditions-cote')
+    expect(within(cote).getByText('Marée montante')).toBeInTheDocument()
+    expect(within(cote).getByRole('heading', { level: 2, name: 'Webcam en direct' })).toBeInTheDocument()
+    expect(within(container.querySelector('.conditions-mesures')).queryByText('Marée')).not.toBeInTheDocument()
   })
 
   it('cite Open-Meteo avec un lien', async () => {

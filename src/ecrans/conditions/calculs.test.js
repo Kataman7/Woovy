@@ -8,6 +8,7 @@ import {
   pointCardinal,
   preparerSession,
   prochainExtreme,
+  separerMaree,
   spotDeDepart,
   tendanceMer,
   texteMeteo,
@@ -169,5 +170,16 @@ describe('cartesConditions', () => {
   it('annonce la pleine mer', () => {
     const heures = niveaux(0.1, 0.8, 1.4, 1.1)
     expect(cartesConditions({ actuel: { ...ACTUEL, ...heures[0] }, heures })[4].details[0]).toBe('Pleine mer vers 2 h')
+  })
+})
+
+describe('separerMaree', () => {
+  it('met la marée à part et garde l’ordre des mesures', () => {
+    const maree = { titre: 'Marée', valeur: 'Mer étale', details: [] }
+    const houle = { titre: 'Houle', valeur: '1 m', details: [] }
+    const vent = { titre: 'Vent', valeur: '5 nœuds', details: [] }
+
+    expect(separerMaree([houle, maree, vent])).toEqual({ mesures: [houle, vent], maree })
+    expect(separerMaree([houle]).maree).toBeUndefined()
   })
 })
