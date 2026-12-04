@@ -4,7 +4,7 @@
 export const LIMITE_MEMOIRE_MO = 300
 
 // Mesuré sur dist/assets/index-*.js après « npm run build ».
-export const SOCLE_JS_GZIP_KO = 73.5
+export const SOCLE_JS_GZIP_KO = 75.2
 
 export const TECHNIQUES_LEGERETE = Object.freeze([
   {
@@ -30,10 +30,10 @@ export const TECHNIQUES_LEGERETE = Object.freeze([
   },
   {
     id: 'nettoyage-observateurs',
-    titre: 'Libération systématique des écouteurs et observateurs',
+    titre: 'Libération systématique des écouteurs, observateurs et voix',
     detail:
-      'L’écouteur hashchange et le ResizeObserver du graphique sont nettoyés au démontage pour empêcher toute fuite mémoire.',
-    fichier: 'src/navigation.js · src/ecrans/surfrider/useLargeur.js',
+      'L’écouteur hashchange, le ResizeObserver du graphique et la synthèse vocale sont nettoyés au démontage pour empêcher toute fuite mémoire.',
+    fichier: 'src/navigation.js · src/ecrans/surfrider/useLargeur.js · src/ecrans/materiel/useLectureVocale.js',
   },
   {
     id: 'api-bornee',
@@ -46,7 +46,7 @@ export const TECHNIQUES_LEGERETE = Object.freeze([
     id: 'dependances-sobres',
     titre: 'Dépendances minimales et CSS natif',
     detail:
-      'Seulement 4 dépendances runtime, zéro framework CSS ni pack d’icônes lourd : tout le style repose sur des variables CSS (2,7 Ko gzip).',
+      'Seulement 4 dépendances runtime, zéro framework CSS ni pack d’icônes lourd : tout le style repose sur des variables CSS (2,9 Ko gzip).',
     fichier: 'package.json · src/theme.css',
   },
 ])
@@ -54,11 +54,11 @@ export const TECHNIQUES_LEGERETE = Object.freeze([
 // Tailles gzip issues de « npm run build » ; memoireMo est renseigné depuis le
 // gestionnaire de tâches Chrome (Maj+Échap) dans docs/memoire.md (null tant que non mesuré).
 export const MESURES_MEMOIRE = Object.freeze([
-  { id: 'session', ecran: 'Ma session', memoireMo: null, chunkGzipKo: 4.7 },
-  { id: 'surfrider', ecran: 'Espace Surfrider (avec carte Leaflet + SVG)', memoireMo: null, chunkGzipKo: 53.0 },
-  { id: 'conditions', ecran: 'Conditions', memoireMo: null, chunkGzipKo: 1.8 },
-  { id: 'carnet', ecran: 'Mon carnet', memoireMo: null, chunkGzipKo: 1.8 },
-  { id: 'materiel', ecran: 'Mon matériel', memoireMo: null, chunkGzipKo: 8.3 },
+  { id: 'session', ecran: 'Ma session', memoireMo: null, chunkGzipKo: 4.8 },
+  { id: 'surfrider', ecran: 'Espace Surfrider (avec carte Leaflet + SVG)', memoireMo: null, chunkGzipKo: 53.1 },
+  { id: 'conditions', ecran: 'Conditions', memoireMo: null, chunkGzipKo: 2.1 },
+  { id: 'carnet', ecran: 'Mon carnet', memoireMo: null, chunkGzipKo: 1.9 },
+  { id: 'materiel', ecran: 'Mon matériel', memoireMo: null, chunkGzipKo: 11.8 },
   { id: 'legerete', ecran: 'Légèreté', memoireMo: null, chunkGzipKo: 1.9 },
 ])
 
