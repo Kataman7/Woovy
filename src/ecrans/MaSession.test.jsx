@@ -6,7 +6,7 @@ const reponseJson = (corps, statut) =>
   new Response(JSON.stringify(corps), { status: statut, headers: { 'Content-Type': 'application/json' } })
 
 const saisir = (libelle, valeur) => fireEvent.change(screen.getByLabelText(libelle), { target: { value: valeur } })
-const MERCI = 'Session enregistrée. Merci pour l’océan !'
+const MERCI = 'Merci ! Ta session est envoyée à Surfrider. Chaque réponse compte pour l’océan.'
 const enregistrer = () => fireEvent.click(screen.getByRole('button', { name: 'Enregistrer ma session' }))
 
 function remplirIdentite() {
@@ -166,16 +166,16 @@ describe('Ma session : fréquentation, produits et milieu', () => {
   it('affiche tous les champs de la fiche Surfrider', () => {
     render(<MaSession />)
 
-    const frequentation = within(screen.getByRole('group', { name: 'Fréquentation du spot' }))
-    for (const compteur of ['Baigneurs', 'Pratiquants d’activités nautiques', 'De pêche', 'De loisir', 'À voiles']) {
+    const frequentation = within(screen.getByRole('group', { name: 'Fréquentation sur le spot' }))
+    for (const compteur of ['Baigneurs', 'Pratiquants nautiques', 'De pêche', 'De loisir', 'À voiles']) {
       expect(frequentation.getByLabelText(compteur)).toHaveValue(0)
     }
     expect(frequentation.getByRole('group', { name: 'Bateaux' })).toBeInTheDocument()
 
-    const produits = within(screen.getByRole('group', { name: 'Produits utilisés dans la journée' }))
+    const produits = within(screen.getByRole('group', { name: 'Produits utilisés aujourd’hui' }))
     expect(produits.getAllByRole('checkbox').map((caseACocher) => caseACocher.parentElement.textContent)).toEqual([
       'Crème solaire',
-      'Parfum / Déodorant',
+      'Parfum ou déodorant',
       'Crème hydratante',
       'Maquillage',
       'Essence',

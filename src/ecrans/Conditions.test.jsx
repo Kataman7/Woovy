@@ -54,7 +54,7 @@ describe('Conditions', () => {
     expect(screen.getByText('Vent').nextSibling).toHaveTextContent('7 nœuds')
     expect(screen.getByText('Couvert')).toBeInTheDocument()
     expect(screen.getByText('Eau').nextSibling).toHaveTextContent('15,1 °C')
-    expect(screen.getByText('La mer monte')).toBeInTheDocument()
+    expect(screen.getByText('Marée montante')).toBeInTheDocument()
   })
 
   it('cite Open-Meteo avec un lien', () => {
@@ -81,12 +81,12 @@ describe('Conditions', () => {
     expect(fetch).toHaveBeenLastCalledWith('/api/conditions?latitude=43.478&longitude=-1.567', { method: 'GET' })
   })
 
-  it('« J’y vais » ouvre Ma session avec le spot choisi, sans perdre le pseudo', async () => {
+  it('« Démarrer ma session » ouvre Ma session avec le spot choisi, sans perdre le pseudo', async () => {
     localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord', activite: 'nage' }))
     render(<Conditions />)
     fireEvent.change(screen.getByLabelText('Spot'), { target: { value: '13' } })
 
-    const bouton = screen.getByRole('link', { name: 'J’y vais' })
+    const bouton = screen.getByRole('link', { name: 'Démarrer ma session' })
     expect(bouton).toHaveAttribute('href', '#/session')
     fireEvent.click(bouton)
 

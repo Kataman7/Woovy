@@ -1,16 +1,300 @@
 # Woovy : textes de l'interface
 
-Ton : chaleureux, tutoiement, phrases très courtes.
-Les libellés ci-dessous reprennent exactement ceux des maquettes Stitch.
-Les noms (Lucas M., Chloé R.) et tous les chiffres (342 sessions, 518 h, 12 relevés...) sont des **données de démonstration**.
+Référence des textes affichés. Le code les lit dans `src/textes.js`, qui reprend
+ce document mot pour mot (un test le vérifie). On ajoute ici les textes d'un écran
+avant de le coder.
 
-## 1. Identité
+Ton : chaleureux, tutoiement, phrases très courtes. Formulations de Rémi, reprises
+des maquettes.
 
-- **Nom** : Woovy
-- **Accroche** : Surfe. Note. Protège l'océan.
+## Aperçu du lien (index.html)
+
+- **Titre** : Woovy : surfe, note, protège l'océan
+- **Description** : Les conditions de ton spot, ta session en 30 secondes, et ton aide pour la qualité de l'eau.
+
+## Général
+
+| Clé | Texte |
+|---|---|
+| `appli.nom` | Woovy |
+| `appli.accroche` | Surfe. Note. Protège l’océan. |
+| `appli.chargement` | Chargement… |
+| `appli.erreur` | Une erreur est survenue. Réessaie dans un instant. |
+| `appli.reessayer` | Réessayer |
+| `appli.aller_au_contenu` | Aller au contenu |
+
+## Navigation
+
+| Clé | Texte |
+|---|---|
+| `nav.libelle` | Navigation principale |
+| `nav.conditions` | Conditions |
+| `nav.session` | Ma session |
+| `nav.carnet` | Mon carnet |
+| `nav.surfrider` | Espace Surfrider |
+| `nav.materiel` | Mon matériel |
+| `nav.legerete` | Légèreté |
+
+## Pied de page
+
+| Clé | Texte |
+|---|---|
+| `pied.libelle` | Pied de page |
+| `pied.legerete` | Légèreté et mémoire (< 300 Mo) |
+
+## Conditions
+
+| Clé | Texte |
+|---|---|
+| `conditions.titre` | Conditions |
+| `conditions.intro` | Houle, vent et marée de ton spot. Fini de jongler entre cinq sites. |
+| `conditions.choix_spot` | Spot |
+| `conditions.prevision` | Prévision pour |
+| `conditions.houle` | Houle |
+| `conditions.vagues` | Vagues |
+| `conditions.periode` | Période |
+| `conditions.direction` | Direction |
+| `conditions.vent` | Vent |
+| `conditions.rafales` | Rafales |
+| `conditions.meteo` | Météo |
+| `conditions.air` | Air |
+| `conditions.eau` | Eau |
+| `conditions.maree` | Marée |
+| `conditions.mer_monte` | Marée montante |
+| `conditions.mer_descend` | Marée descendante |
+| `conditions.mer_etale` | Mer étale |
+| `conditions.pleine_mer` | Pleine mer vers |
+| `conditions.basse_mer` | Basse mer vers |
+| `conditions.maree_aide` | Estimation du niveau de la mer, pas un annuaire des marées officiel. |
+| `conditions.non_disponible` | Non disponible |
+| `conditions.j_y_vais` | Démarrer ma session |
+| `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ce spot déjà rempli. |
+| `conditions.source` | Weather data by Open-Meteo.com |
+| `conditions.meteo_codes.degage` | Ciel dégagé |
+| `conditions.meteo_codes.plutot_degage` | Plutôt dégagé |
+| `conditions.meteo_codes.nuageux` | Partiellement nuageux |
+| `conditions.meteo_codes.couvert` | Couvert |
+| `conditions.meteo_codes.brouillard` | Brouillard |
+| `conditions.meteo_codes.bruine` | Bruine |
+| `conditions.meteo_codes.pluie` | Pluie |
+| `conditions.meteo_codes.neige` | Neige |
+| `conditions.meteo_codes.averses` | Averses |
+| `conditions.meteo_codes.averses_neige` | Averses de neige |
+| `conditions.meteo_codes.orage` | Orage |
+
+## Note ta session (écran « Ma session »)
+
+| Clé | Texte |
+|---|---|
+| `session.titre` | Note ta session |
+| `session.intro` | Enregistre ton temps à l’eau et aide Surfrider à protéger la qualité de l’eau. |
+| `session.identification` | Ma session |
+| `session.pseudo` | Pseudo |
+| `session.pseudo_aide` | Sans mot de passe. Garde le même pour retrouver ton carnet. |
+| `session.ville` | Ville |
+| `session.spot` | Spot |
+| `session.date` | Date |
+| `session.heure_debut` | Heure de début de baignade |
+| `session.heure_fin` | Heure de fin de baignade |
+| `session.duree` | Durée de baignade |
+| `session.activite` | Activité |
+| `session.frequentation` | Fréquentation sur le spot |
+| `session.baigneurs` | Baigneurs |
+| `session.pratiquants_nautiques` | Pratiquants nautiques |
+| `session.bateaux` | Bateaux |
+| `session.bateaux_peche` | De pêche |
+| `session.bateaux_loisir` | De loisir |
+| `session.bateaux_voile` | À voiles |
+| `session.diminuer` | Diminuer |
+| `session.augmenter` | Augmenter |
+| `session.produits` | Produits utilisés aujourd’hui |
+| `session.produit_autre` | Précise le produit |
+| `session.milieu` | Observations sur le milieu |
+| `session.pollutions` | Pollution visible |
+| `session.symptomes` | Symptômes après la session |
+| `session.observations` | Remarques |
+| `session.enregistrer` | Enregistrer ma session |
+| `session.envoi` | Enregistrement… |
+| `session.succes` | Merci ! Ta session est envoyée à Surfrider. Chaque réponse compte pour l’océan. |
+| `session.nouvelle` | Enregistrer une autre session |
+| `session.erreur_champs` | Vérifie les champs signalés. |
+
+## Activités
+
+| Clé | Texte |
+|---|---|
+| `activites.surf` | Surf |
+| `activites.kitesurf` | Kitesurf |
+| `activites.bodyboard` | Bodyboard |
+| `activites.paddle` | Stand up paddle |
+| `activites.planche_a_voile` | Planche à voile |
+| `activites.nage` | Nage |
+| `activites.autre` | Autre |
+
+## Produits utilisés
+
+| Clé | Texte |
+|---|---|
+| `produits.creme_solaire` | Crème solaire |
+| `produits.parfum_deodorant` | Parfum ou déodorant |
+| `produits.creme_hydratante` | Crème hydratante |
+| `produits.maquillage` | Maquillage |
+| `produits.essence` | Essence |
+| `produits.cigarette` | Cigarette |
+| `produits.engrais_pesticides` | Engrais / pesticides |
+| `produits.peintures` | Peintures |
+| `produits.autre` | Autre |
+
+## Pollution visible
+
+| Clé | Texte |
+|---|---|
+| `pollutions.dechets` | Déchets |
+| `pollutions.hydrocarbures` | Hydrocarbures |
+| `pollutions.mousse` | Mousse |
+| `pollutions.eau_coloree` | Eau colorée |
+| `pollutions.odeur` | Odeur |
+| `pollutions.algues` | Algues |
+
+## Symptômes
+
+| Clé | Texte |
+|---|---|
+| `symptomes.otite` | Otite |
+| `symptomes.gastro` | Gastro-entérite |
+| `symptomes.irritation_peau` | Irritation cutanée |
+| `symptomes.irritation_yeux` | Irritation des yeux |
+
+## Mon carnet
+
+| Clé | Texte |
+|---|---|
+| `carnet.titre` | Mon carnet |
+| `carnet.intro` | Tes sessions et ton temps passé dans l’eau. |
+| `carnet.voir` | Voir mon carnet |
+| `carnet.sans_pseudo` | Indique ton pseudo pour retrouver tes sessions. |
+| `carnet.vide` | Aucune session pour l’instant. Ta première vague t’attend. Démarre une session pour la noter ici. |
+| `carnet.premiere` | Démarrer ma session |
+| `carnet.bilan` | Mon bilan |
+| `carnet.periode` | Douze derniers mois |
+| `carnet.sessions` | Sessions |
+| `carnet.temps` | Temps dans l’eau |
+| `carnet.spots` | Spots fréquentés |
+| `carnet.exposition` | Mon temps dans l’eau par mois |
+| `carnet.liste` | Mes sessions |
+| `carnet.pollutions` | Pollution vue |
+| `carnet.symptomes` | Symptômes |
+
+## Mon matériel
+
+| Clé | Texte |
+|---|---|
+| `materiel.titre` | Mon matériel |
+| `materiel.intro` | Deux équipements Decathlon autour de la session : la page s’adapte à chaque produit. |
+| `materiel.choix_produit` | Produit présenté |
+| `materiel.avis` | avis |
+| `materiel.note_sur` | sur 5 |
+| `materiel.cote_surf` | Côté surf |
+| `materiel.gabarits.lot` | L’essentiel, vendu par lot |
+| `materiel.gabarits.technique` | Fiche technique |
+| `materiel.gabarits.simple` | L’essentiel |
+| `materiel.sections.choix` | Mon choix |
+| `materiel.sections.composants` | Composants et géométrie |
+| `materiel.sections.caracteristiques` | Caractéristiques |
+| `materiel.sections.atouts` | Points forts |
+| `materiel.sections.magasins` | Disponibilité en magasin et à l’atelier |
+| `materiel.sections.entretien` | Entretien |
+| `materiel.sections.impact` | Impact carbone |
+| `materiel.sections.tests` | Tests et garantie |
+| `materiel.couleur` | Couleur |
+| `materiel.taille` | Taille |
+| `materiel.indisponible` | indisponible |
+| `materiel.lot_de` | Lot de |
+| `materiel.unite` | l’unité |
+| `materiel.au_lieu_de` | au lieu de |
+| `materiel.en_stock` | En stock en ligne |
+| `materiel.en_rupture` | Indisponible en ligne |
+| `materiel.composition` | Composition |
+| `materiel.magasins_aide` | Nombre de magasins où la taille est disponible, pour l’essayer ou la faire régler à l’atelier. |
+| `materiel.colonne_taille` | Taille |
+| `materiel.colonne_ligne` | En ligne |
+| `materiel.colonne_magasins` | Magasins |
+| `materiel.oui` | Oui |
+| `materiel.non` | Non |
+| `materiel.stockage` | Rangement |
+| `materiel.restriction` | À respecter |
+| `materiel.notice` | Notice du produit (PDF) |
+| `materiel.impact_total` | Total sur le cycle de vie |
+| `materiel.impact_unite` | kg CO₂e |
+| `materiel.impact_etapes.production` | Production |
+| `materiel.impact_etapes.transport` | Transport |
+| `materiel.impact_etapes.use` | Utilisation |
+| `materiel.impact_etapes.endOfLife` | Fin de vie |
+| `materiel.garantie` | Garantie |
+| `materiel.ans` | an(s) |
+| `materiel.source` | Voir le produit sur decathlon.fr |
+
+## Espace Surfrider
+
+| Clé | Texte |
+|---|---|
+| `surfrider.titre` | Espace Surfrider |
+| `surfrider.intro` | Suivi des sessions et de la qualité de l’eau sur le littoral. |
+| `surfrider.periode` | Douze derniers mois |
+| `surfrider.chiffres` | En chiffres |
+| `surfrider.sessions` | Sessions |
+| `surfrider.surfeurs` | Surfeurs |
+| `surfrider.exposition_totale` | Temps d’exposition cumulé |
+| `surfrider.aucune_session` | Pas encore de données pour cette période. |
+| `surfrider.carte` | Carte du littoral |
+| `surfrider.carte_aide` | Plus le cercle est grand, plus le temps d’exposition cumulé sur le spot est long. |
+| `surfrider.carte_libelle` | Carte des spots fréquentés |
+| `surfrider.carte_chargement` | Chargement de la carte… |
+| `surfrider.sans_position` | Spots sans position connue : |
+| `surfrider.exposition` | Temps d’exposition par mois |
+| `surfrider.choix_spot` | Spot |
+| `surfrider.tous_spots` | Tous les spots |
+| `surfrider.tableau` | Voir les données en tableau |
+| `surfrider.mois` | Mois |
+| `surfrider.temps` | Temps d’exposition |
+| `surfrider.signalements` | Signalements de pollution |
+| `surfrider.signalements_aide` | Les 50 plus récents, toutes périodes confondues. |
+| `surfrider.aucun_signalement` | Aucune pollution signalée pour l’instant. |
+| `surfrider.export` | Exporter en CSV |
+| `surfrider.export_aide` | Toutes les sessions depuis le début, dans un fichier lisible par un tableur. |
+
+## Légèreté et mémoire
+
+| Clé | Texte |
+|---|---|
+| `legerete.titre` | Légèreté et mémoire |
+| `legerete.intro` | Woovy est conçu pour rester largement sous la limite de 300 Mo de mémoire sur téléphone comme sur ordinateur. |
+| `legerete.budget_titre` | Budget mémoire |
+| `legerete.limite` | Limite Red Bull |
+| `legerete.pic_mesure` | Pic Chrome mesuré |
+| `legerete.socle` | Socle JS initial (gzip) |
+| `legerete.non_mesure` | Non mesuré |
+| `legerete.techniques_titre` | Techniques appliquées dans le code |
+| `legerete.mesures_titre` | Mesures par écran |
+| `legerete.mesures_aide` | Tailles issues du build de production et relevés mémoire Chrome (Maj+Échap) archivés dans docs/memoire.md. |
+| `legerete.colonne_ecran` | Écran |
+| `legerete.colonne_memoire` | Mémoire Chrome |
+| `legerete.colonne_bundle` | Chunk (gzip) |
+| `legerete.colonne_budget` | Part des 300 Mo |
+
+## Textes des maquettes pas encore dans l'appli
+
+Textes rédigés par Rémi pour des écrans ou des éléments que le code n'affiche
+pas encore. Ils reçoivent une clé quand l'écran est codé. Les maquettes
+contiennent des noms et des chiffres de démonstration : ils ne sont pas repris
+ici et ne doivent jamais être présentés comme réels. Les `{…}` sont remplacés
+par de vraies valeurs.
+
+### Identité
+
 - **Sous-titre** : Tes sessions, les conditions du spot, et un coup de main pour l'eau que tu aimes.
 
-## 2. Les trois écrans d'accueil
+### Écrans d'accueil
 
 | # | Titre | Texte | Bouton |
 |---|---|---|---|
@@ -20,77 +304,47 @@ Les noms (Lucas M., Chloé R.) et tous les chiffres (342 sessions, 518 h, 12 rel
 
 Lien en haut à droite : **Passer**
 
-## 3. Éléments communs
+### Note ta session
 
-- **En-tête** : logo Woovy + sélecteur de spot (ex. « Côte des Basques »)
-- **Barre du bas** : Conditions • Session • Surfrider
-
-## 4. Écran « Note ta session »
-
-- **Titre** : Note ta session
 - **Badge** : 30 sec
-- **Intro** : Enregistre ton temps à l'eau et aide Surfrider en un tap.
+- **Durée rapide** (repère : Aujourd'hui) : 45m • 1h00 • 1h30 • 2h+
+- **Comment étaient les vagues ?** Petites • Propres • Puissantes • Brouillon
+- **Qualité de l'eau** (sous-titre : Envoi direct à Surfrider) : Eau claire • Algues • Déchets • Odeur • Mousse • Hydrocarbures
+- **Interrupteur** : Partager ce relevé avec Surfrider
+- **Plus de détails (facultatif)**
+- **Symptôme** : Aucun
+- **Consentement** : Tes réponses sont partagées avec Surfrider, de façon anonyme. Les symptômes sont des données de santé : on ne les envoie qu'avec ton accord.
 
-**Combien de temps ?** (repère : Aujourd'hui)
-45m • 1h00 • 1h30 • 2h+
+### Conditions
 
-**Comment étaient les vagues ?**
-Petites • Propres • Puissantes • Brouillon
-
-**Qualité de l'eau** (sous-titre : Envoi direct à Surfrider)
-Eau claire • Algues • Déchets • Odeur • Mousse • Hydrocarbures
-Interrupteur : **Partager ce relevé avec Surfrider**
-
-**Plus de détails (facultatif)**
-- Fréquentation sur le spot : Baigneurs • Pratiquants nautiques • Bateaux de pêche • Bateaux de loisir • Bateaux à voiles
-- Produits utilisés aujourd'hui : Crème solaire • Parfum ou déodorant • Crème hydratante • Maquillage • Essence
-- Symptômes après la session : Otite • Gastro • Irritation cutanée • Aucun
-
-**Bouton** : Enregistrer ma session
-**Confirmation** : Merci ! Ta session est envoyée à Surfrider. Chaque réponse compte pour l'océan.
-
-**Consentement** : « Tes réponses sont partagées avec Surfrider, de façon anonyme. Les symptômes sont des données de santé : on ne les envoie qu'avec ton accord. »
-
-## 5. Écran « Conditions »
-
-- **Titre** : Conditions
 - **Badge** : Qualité de l'eau
-- **Intro** : Houle propre d'ouest et vent léger offshore. Fonce à l'eau !
+- **Résumé généré selon les conditions** (exemple) : Houle propre d'ouest et vent léger offshore. Fonce à l'eau !
 - **Cartes** : Hauteur • Période • Vent • Eau
-- **Marées** : Courbe des marées • Marée montante • Pleine mer • Basse mer • Coeff
+- **Marées** : Courbe des marées • Coeff
 - **Webcam** : Webcam en direct
-- **Bouton** : Démarrer ma session
 - **Mise à jour** : Mis à jour il y a {minutes} min
 
-## 6. Écran « Qualité de l'eau »
+### Qualité de l'eau
 
 - **Titre** : Qualité de l'eau
 - **Badge** : Surfrider
 - **Intro** : Signale ce que tu observes sur le spot pour protéger l'océan.
 - **Résumé** : {n} relevés cette semaine • {x} % eau claire sur ce spot
-- **Question** : Qu'est-ce que tu vois ?
-  Eau claire • Algues • Déchets • Odeur • Mousse • Hydrocarbures
+- **Question** : Qu'est-ce que tu vois ? Eau claire • Algues • Déchets • Odeur • Mousse • Hydrocarbures
 - **Intensité** : Faible • Modérée • Forte
-- **Détail rapide (optionnel)** : placeholder « Ex : plastique près de la digue sud »
+- **Détail rapide (optionnel)** : exemple de saisie « Ex : plastique près de la digue sud »
 - **Bouton** : Envoyer à Surfrider
 - **Liste** : Derniers relevés (badges : Vérifié, Faible)
 
-## 7. Écran « Espace Surfrider »
+### Espace Surfrider
 
-- **Titre** : Espace Surfrider
 - **Sous-titre** : Tableau ONG
-- **Intro** : Suivi des sessions et de la qualité de l'eau sur le littoral.
 - **Filtres** : Spot (Tous les spots) • Période (30 derniers jours)
 - **Compteurs** : Sessions • Heures à l'eau • Signalements • Symptômes
-- **Blocs** : Carte du littoral (Signalements de pollution) • Sessions par semaine • Temps moyen à l'eau • Derniers signalements (Spot, Constat, Date)
-- **Bouton** : Exporter en CSV
+- **Blocs** : Sessions par semaine • Temps moyen à l'eau • Derniers signalements (Spot, Constat, Date)
+- **Sans données pour un filtre** : Pas encore de données pour ce filtre. Essaie une autre période.
 
-## 8. Écrans vides
-
-- **Aucune session** : « Aucune session pour l'instant. Ta première vague t'attend. Démarre une session pour la noter ici. » Bouton : Démarrer ma session
-- **Espace Surfrider sans données** : « Pas encore de données pour ce filtre. Essaie une autre période. »
-
-## 9. Messages d'erreur
+### Messages d'erreur
 
 | Cas | Message |
 |---|---|
@@ -102,20 +356,15 @@ Interrupteur : **Partager ce relevé avec Surfrider**
 | Consentement manquant | Coche la case pour envoyer ton relevé à Surfrider. |
 | Export impossible | L'export n'a pas marché. Réessaie dans un instant. |
 
-## 10. Carte de session à partager
+### Carte de session à partager
 
 - **Ligne 1** : Je surfe à {spot}
 - **Ligne 2** : {durée} dans l'eau • {date}
 - **Signature** : Je prends soin de l'eau avec Woovy
-- **Bouton de partage** : Partager ma session
+- **Bouton** : Partager ma session
 
-## 11. Page d'aide et QR code
+### Page d'aide et QR code
 
 - **Titre** : Besoin d'aide ?
 - **Texte** : Scanne ce code pour retrouver Woovy sur ton téléphone.
 - **Astuce** : Sur iPhone, ouvre Woovy dans Safari, puis « Sur l'écran d'accueil ». Sur Android, choisis « Installer l'application ».
-
-## 12. Aperçu du lien (partage)
-
-- **Titre** : Woovy : surfe, note, protège l'océan
-- **Description** : Les conditions de ton spot, ta session en 30 secondes, et ton aide pour la qualité de l'eau.
