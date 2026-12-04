@@ -45,15 +45,15 @@ export const COMPTEURS = {
 
 export const MESSAGES = {
   requis: 'Oups, il manque ce champ.',
-  pseudo: 'Le pseudo doit compter entre 2 et 30 caractères.',
+  pseudo: 'Ton pseudo doit faire entre 2 et 30 caractères.',
   texte_long: 'Ce texte est trop long.',
-  date: 'Date attendue au format AAAA-MM-JJ.',
+  date: 'Écris la date au format AAAA-MM-JJ.',
   date_future: 'La date ne peut pas être dans le futur.',
-  heure: 'Heure attendue au format HH:MM.',
-  duree: "L'heure de fin doit être différente de l'heure de début.",
-  entier: 'Nombre entier positif attendu.',
-  choix: 'Choix non reconnu.',
-  coordonnee: 'Coordonnée invalide.',
+  heure: "Écris l'heure au format HH:MM.",
+  duree: "L'heure de fin doit être différente de celle de début.",
+  entier: 'Entre un nombre entier positif.',
+  choix: "Ce choix n'existe pas.",
+  coordonnee: "Cette coordonnée n'est pas valide.",
 }
 
 const FUSEAU = 'Europe/Paris'

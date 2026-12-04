@@ -173,7 +173,7 @@ describe('Mon matériel : guide des tailles', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Choisir la taille 39/42' }))
 
     expect(groupe('Taille').getByRole('radio', { name: '39/42' })).toBeChecked()
-    expect(screen.getByText('C’est la taille choisie dans « Mon choix ».')).toBeInTheDocument()
+    expect(screen.getByText('C’est déjà la taille choisie dans « Mon choix ».')).toBeInTheDocument()
   })
 
   it('signale une taille conseillée en rupture pour la couleur choisie', () => {
@@ -189,7 +189,7 @@ describe('Mon matériel : guide des tailles', () => {
     render(<MonMateriel />)
     mesurer('Ta pointure', '52')
 
-    expect(screen.getByText('Aucune taille de ce produit ne correspond. Demande conseil en magasin.')).toBeInTheDocument()
+    expect(screen.getByText('Aucune taille de ce produit ne te correspond. Demande conseil en magasin.')).toBeInTheDocument()
   })
 
   it('lit les plages en cm du vélo et conseille la plus petite entre deux tailles', () => {
@@ -220,17 +220,17 @@ describe('Mon matériel : accessoires pour le spot', () => {
 
     expect(await accessoires().findByText('Garde-boue')).toBeInTheDocument()
     expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/^\/api\/conditions\?latitude=/), { method: 'GET' })
-    expect(accessoires().getByText(/Charge maximale du vélo : 110 kg/)).toBeInTheDocument()
+    expect(accessoires().getByText(/Le vélo supporte 110 kg au maximum/)).toBeInTheDocument()
     expect(accessoires().getByText('Éclairage livré avec le vélo')).toBeInTheDocument()
     expect(accessoires().getByText(/Le soleil se couche vers 17 h : installe-le/)).toBeInTheDocument()
-    expect(accessoires().getByText(/Air à 9 °C et vent à 22 nœuds/)).toBeInTheDocument()
+    expect(accessoires().getByText(/Il fait 9 °C et le vent souffle à 22 nœuds/)).toBeInTheDocument()
     expect(accessoires().getByText('Lubrifiant anti-corrosion')).toBeInTheDocument()
   })
 
   it('conseille chaussons et poncho avec les chaussettes quand l’eau est froide', async () => {
     render(<MonMateriel />)
 
-    expect(await accessoires().findByText(/Eau à 13 °C : les chaussons/)).toBeInTheDocument()
+    expect(await accessoires().findByText(/L’eau est à 13 °C : chaussons/)).toBeInTheDocument()
     expect(accessoires().getByText('Poncho de bain')).toBeInTheDocument()
     expect(accessoires().queryByText('Antivol')).not.toBeInTheDocument()
   })
@@ -459,7 +459,7 @@ describe('Mon matériel : conseil selon le niveau', () => {
 
   it('signale une erreur et permet de réessayer', async () => {
     const reponses = [
-      reponse({ erreur: 'Une erreur est survenue. Réessaie dans un instant.' }, false, 500),
+      reponse({ erreur: 'Un souci est survenu. Réessaie dans un instant.' }, false, 500),
       reponse({ texte: 'Deuxième essai réussi.', source: 'ia', en_cache: false }),
     ]
     repondreAuConseil(() => Promise.resolve(reponses.shift()))
@@ -467,7 +467,7 @@ describe('Mon matériel : conseil selon le niveau', () => {
 
     fireEvent.click(conseil().getByRole('radio', { name: 'Débutant' }))
 
-    expect(await conseil().findByRole('alert')).toHaveTextContent('Une erreur est survenue. Réessaie dans un instant.')
+    expect(await conseil().findByRole('alert')).toHaveTextContent('Un souci est survenu. Réessaie dans un instant.')
     expect(conseil().queryByText(/^Conseil (rédigé|du moteur)/)).not.toBeInTheDocument()
 
     fireEvent.click(conseil().getByRole('button', { name: 'Réessayer' }))

@@ -43,7 +43,7 @@ describe('Mon carnet', () => {
   it('demande le pseudo quand aucun n’est retenu, sans appeler l’API', async () => {
     render(<MonCarnet />)
 
-    expect(await screen.findByText('Indique ton pseudo pour retrouver tes sessions.')).toBeInTheDocument()
+    expect(await screen.findByText('Entre ton pseudo pour retrouver tes sessions.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Démarrer ma session' })).toHaveAttribute('href', '#/session')
     expect(faux).not.toHaveBeenCalled()
   })

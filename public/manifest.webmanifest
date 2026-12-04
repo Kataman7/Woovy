@@ -1,7 +1,7 @@
 {
   "name": "Woovy — Surfe. Note. Protège l’océan.",
   "short_name": "Woovy",
-  "description": "Les conditions de ton spot, ta session en 30 secondes, et ton aide pour la qualité de l’eau avec Surfrider.",
+  "description": "Les conditions de ton spot, ta session en 30 secondes, et un coup de main pour la qualité de l’eau avec Surfrider.",
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",

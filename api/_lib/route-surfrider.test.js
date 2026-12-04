@@ -68,7 +68,7 @@ describe('GET /api/statistiques', () => {
     expect(reponse.status).toBe(400)
     await expect(reponse.json()).resolves.toEqual({
       erreur: 'Certains champs sont invalides.',
-      champs: { du: 'Date attendue au format AAAA-MM-JJ.' },
+      champs: { du: 'Écris la date au format AAAA-MM-JJ.' },
     })
     expect(obtenirClient).not.toHaveBeenCalled()
   })

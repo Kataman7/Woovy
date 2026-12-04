@@ -5,7 +5,7 @@ Application web réalisée en une nuit par l'équipe **spyder edn** pour la **Nu
 Woovy permet aux surfeurs et watermen de consulter les conditions de leur spot, d'enregistrer leur session en 30 secondes (sans mot de passe) et de fournir à Surfrider des données d'exposition et de pollution visualisables et exportables en CSV.
 
 - **Dépôt GitHub** : https://github.com/SamiIlyas-Nouicer/Woovy
-- **Site déployé (Vercel)** : *(renseigner l'URL finale Vercel ici avant clôture)*
+- **Site déployé (Vercel)** : https://woovy.vercel.app
 
 ---
 

@@ -154,7 +154,7 @@ describe('cartesConditions', () => {
       {
         titre: 'Marée',
         valeur: 'Marée descendante',
-        details: ['Basse mer vers 3 h', 'Estimation du niveau de la mer, pas un annuaire des marées officiel.'],
+        details: ['Basse mer vers 3 h', 'Estimation du niveau de la mer. Ce n’est pas un annuaire officiel des marées.'],
       },
     ])
   })
