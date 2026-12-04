@@ -42,6 +42,7 @@ function Magasins({ produit, choix }) {
     <>
       <p className="intro">{T.magasins_aide}</p>
       <table className="tableau">
+        <caption className="visuellement-cache">{T.sections.magasins}</caption>
         <thead>
           <tr>
             <th scope="col">{T.colonne_taille}</th>

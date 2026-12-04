@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import Onglets from './composants/Onglets.jsx'
 import { hashDe, useEcran } from './navigation.js'
 import { TEXTES } from './textes.js'
@@ -17,6 +17,10 @@ const ECRANS = {
 export default function App() {
   const ecran = useEcran()
   const Ecran = ECRANS[ecran]
+
+  useEffect(() => {
+    document.title = `${TEXTES.nav[ecran]} — ${TEXTES.appli.nom}`
+  }, [ecran])
 
   return (
     <>
