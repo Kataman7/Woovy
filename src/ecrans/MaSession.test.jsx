@@ -239,6 +239,31 @@ describe('Ma session : fréquentation, produits et milieu', () => {
     expect(within(activite).getByRole('radio', { name: 'Surf' })).toBeChecked()
   })
 
+  it('garde ouverte la partie repliée que le surfeur a dépliée', () => {
+    render(<MaSession />)
+    const repli = screen.getByText('Observations sur le milieu').closest('details')
+
+    repli.open = true
+    fireEvent(repli, new Event('toggle'))
+    cocher('Déchets')
+
+    expect(repli).toHaveAttribute('open')
+  })
+
+  it('ouvre les observations sur le milieu quand un de leurs champs est en erreur', async () => {
+    faux.mockResolvedValue(
+      reponseJson({ erreur: 'Certains champs sont invalides.', champs: { observations: 'Ce texte est trop long.' } }, 400),
+    )
+    render(<MaSession />)
+    remplirIdentite()
+
+    enregistrer()
+
+    await screen.findByRole('alert')
+    expect(screen.getByText('Observations sur le milieu').closest('details')).toHaveAttribute('open')
+    expect(screen.getByLabelText('Remarques')).toHaveAccessibleDescription('Ce texte est trop long.')
+  })
+
   it('reprend l’activité de la dernière session', () => {
     localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea_40', activite: 'paddle' }))
 
