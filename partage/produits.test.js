@@ -25,7 +25,7 @@ const taille = (modifs = {}) => ({
 const produit = (modifs = {}) => ({
   id: 'test',
   nom: 'Produit sans indice dans le nom',
-  variantes: [{ libelle: 'Unique', disponible: true, tailles: [taille()] }],
+  variantes: [{ libelle: 'Unique', image: null, disponible: true, tailles: [taille()] }],
   atouts: [],
   caracteristiques: [],
   details: [],
@@ -45,6 +45,10 @@ describe('catalogue', () => {
       expect(article.usage_surf).not.toBe('')
       expect(article.variantes.length).toBeGreaterThan(0)
       expect(article.images.length).toBeGreaterThan(0)
+      for (const variante of article.variantes) {
+        expect(variante.image).toMatch(/^https://contents.mediadecathlon.com/.+f=480x0$/)
+        expect(variante.tailles.length).toBeGreaterThan(0)
+      }
     }
   })
 

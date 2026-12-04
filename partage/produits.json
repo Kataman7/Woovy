@@ -28,6 +28,7 @@
           "nom": "noir",
           "hexa": "#000000"
         },
+        "image": "https://contents.mediadecathlon.com/p1789916/k$72113458523d23bcc008f6c2f662d1d0/picture.jpg?format=auto&f=480x0",
         "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester",
         "disponible": false,
         "tailles": [
@@ -66,6 +67,7 @@
           "nom": "blanc",
           "hexa": "#FFFFFF"
         },
+        "image": "https://contents.mediadecathlon.com/p2204947/k$ab29598d48ee60733e360fa1b3468413/picture.jpg?format=auto&f=480x0",
         "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester",
         "disponible": true,
         "tailles": [
@@ -104,6 +106,7 @@
           "nom": "blanc ultra",
           "hexa": "#F7F7FF"
         },
+        "image": "https://contents.mediadecathlon.com/p3061753/k$337c55202eef5213970d0dc3e895112f/picture.jpg?format=auto&f=480x0",
         "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester",
         "disponible": true,
         "tailles": [
@@ -142,6 +145,7 @@
           "nom": "noir fumé",
           "hexa": "#2C2B2E"
         },
+        "image": "https://contents.mediadecathlon.com/p3061813/k$7a76e90bdc221cbf07d7ff142c671258/picture.jpg?format=auto&f=480x0",
         "composition": "Chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester",
         "disponible": true,
         "tailles": [
@@ -335,6 +339,7 @@
           "nom": "beige crème",
           "hexa": "#DECDBB"
         },
+        "image": "https://contents.mediadecathlon.com/p2833332/k$59cd136a58efffe050be170c2b7f0cf5/picture.jpg?format=auto&f=480x0",
         "composition": "Cadre: 100.0% Aluminium",
         "disponible": true,
         "tailles": [
