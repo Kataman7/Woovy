@@ -1,0 +1,266 @@
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import MonMateriel from './MonMateriel.jsx'
+
+// Fin d'après-midi de décembre, froide et pluvieuse, au bord d'une eau à 13 °C.
+const ACTUEL = { heure: '2026-12-04T16:00', air_c: 9, eau_c: 13, vent_noeuds: 22, code_meteo: 61 }
+const reponse = (corps, ok = true, status = 200) => ({ ok, status, json: async () => corps })
+
+// Par défaut les conditions n'arrivent jamais : seuls les tests des accessoires les attendent.
+beforeEach(() => {
+  localStorage.clear()
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
+const titresDesSections = () => screen.getAllByRole('heading', { level: 3 }).map((titre) => titre.textContent)
+const choisir = (nom) => fireEvent.click(screen.getByRole('radio', { name: nom }))
+const voirLeVelo = () => choisir('vélo gravel VAN RYSEL')
+const groupe = (nom) => within(screen.getByRole('group', { name: nom }))
+
+describe('Mon matériel : produit vendu par lot', () => {
+  it('présente le premier produit avec le gabarit « lot »', () => {
+    render(<MonMateriel />)
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Chaussettes de sport hautes rs 100' })).toBeInTheDocument()
+    expect(screen.getByText('L’essentiel, vendu par lot')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Chaussettes de sport hautes rs 100 blanche lot de 3' })).toHaveAttribute('loading', 'lazy')
+    expect(screen.getByText(/Après la session/)).toBeInTheDocument()
+    expect(titresDesSections()).toEqual([
+      'Mon choix',
+      'Guide des tailles',
+      'Points forts',
+      'Accessoires pour ton spot',
+      'Caractéristiques',
+      'Entretien',
+      'Seconde Vie et réparabilité',
+      'Impact carbone',
+      'Tests et garantie',
+    ])
+  })
+
+  it('propose les couleurs et choisit la première disponible, avec le prix du lot', () => {
+    render(<MonMateriel />)
+
+    const couleurs = groupe('Couleur')
+    expect(couleurs.getAllByRole('radio')).toHaveLength(4)
+    expect(couleurs.getByRole('radio', { name: 'noir (indisponible)' })).not.toBeChecked()
+    expect(couleurs.getByRole('radio', { name: 'blanc' })).toBeChecked()
+    expect(groupe('Taille').getByRole('radio', { name: '35/38' })).toBeChecked()
+    expect(screen.getByText(/^3,79\s€$/)).toBeInTheDocument()
+    expect(screen.getByText(/^Lot de 3 · 1,27\s€ l’unité$/)).toBeInTheDocument()
+    expect(screen.getByText('En stock en ligne')).toBeInTheDocument()
+  })
+
+  it('met à jour le prix et la taille quand la couleur change', () => {
+    render(<MonMateriel />)
+    choisir('43/46 (indisponible)')
+    expect(screen.getByText('Indisponible en ligne')).toBeInTheDocument()
+
+    const imageAvant = screen.getByRole('img').getAttribute('src')
+
+    choisir('blanc ultra')
+
+    expect(screen.getByRole('img', { name: 'Chaussettes de sport hautes lot de 3, RS 100 blanc' })).not.toHaveAttribute('src', imageAvant)
+
+    expect(screen.getByText(/^3,99\s€$/)).toBeInTheDocument()
+    expect(groupe('Taille').getByRole('radio', { name: '35/38' })).toBeChecked()
+    expect(screen.getByText('En stock en ligne')).toBeInTheDocument()
+  })
+
+  it('détaille l’impact carbone et la garantie', () => {
+    render(<MonMateriel />)
+
+    const impact = within(screen.getByRole('heading', { name: 'Impact carbone' }).closest('section'))
+    expect(impact.getByText('1,45 kg CO₂e')).toBeInTheDocument()
+    expect(impact.getByText('Utilisation').nextElementSibling).toHaveTextContent('0,44 kg CO₂e')
+    expect(screen.getByText('Garantie : 1 an(s)')).toBeInTheDocument()
+  })
+})
+
+describe('Mon matériel : produit technique', () => {
+  it('change de gabarit, de sections et de discours pour l’autre produit', () => {
+    render(<MonMateriel />)
+
+    voirLeVelo()
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Vélo gravel SRAM Apex 1x12v, GRVL AF Beige' })).toBeInTheDocument()
+    expect(screen.getByText('Fiche technique')).toBeInTheDocument()
+    expect(screen.getByText(/Pour rejoindre le spot sans voiture/)).toBeInTheDocument()
+    expect(titresDesSections()).toEqual([
+      'Mon choix',
+      'Guide des tailles',
+      'Composants et géométrie',
+      'Caractéristiques',
+      'Points forts',
+      'Disponibilité en magasin et à l’atelier',
+      'Accessoires pour ton spot',
+      'Entretien',
+      'Seconde Vie et réparabilité',
+      'Tests et garantie',
+    ])
+    expect(screen.queryByRole('group', { name: 'Couleur' })).not.toBeInTheDocument()
+  })
+
+  it('affiche la remise, les composants repliés et la notice', () => {
+    render(<MonMateriel />)
+    voirLeVelo()
+
+    expect(screen.getByText(/^1\s149,99\s€$/).parentElement).toHaveTextContent(/−15 % \(au lieu de 1\s349,99\s€\)/)
+    expect(screen.queryByText(/^Lot de/)).not.toBeInTheDocument()
+    const composants = screen.getByRole('heading', { name: 'Composants et géométrie' }).closest('section')
+    expect(composants.querySelectorAll('details')).toHaveLength(14)
+    expect(within(composants).getByText('FOURCHE CARBONE')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Notice du produit (PDF)' })).toHaveAttribute('href', expect.stringContaining('.pdf'))
+    expect(screen.getByText(/Rangement : Stocker le vélo/)).toBeInTheDocument()
+    expect(screen.getByText(/Garantie : 2 an\(s\)\. Garantie à vie pour le cadre/)).toBeInTheDocument()
+  })
+
+  it('montre la disponibilité par taille et repère la taille choisie', () => {
+    render(<MonMateriel />)
+    voirLeVelo()
+
+    const lignes = within(screen.getByRole('table')).getAllByRole('row').slice(1)
+    expect(lignes).toHaveLength(6)
+    expect(lignes[0]).toHaveAttribute('aria-current', 'true')
+
+    choisir('L')
+
+    const ligneL = within(screen.getByRole('table')).getByRole('row', { name: /^L / })
+    expect(ligneL).toHaveAttribute('aria-current', 'true')
+    expect(ligneL).toHaveTextContent('18')
+    expect(lignes[0]).not.toHaveAttribute('aria-current')
+  })
+
+  it('renvoie vers la fiche du produit sur decathlon.fr', () => {
+    render(<MonMateriel />)
+
+    expect(screen.getByRole('link', { name: 'Voir le produit sur decathlon.fr' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^https:\/\/www\.decathlon\.fr\/p\//),
+    )
+  })
+})
+
+describe('Mon matériel : guide des tailles', () => {
+  const mesurer = (libelle, valeur) => fireEvent.change(screen.getByLabelText(libelle), { target: { value: valeur } })
+
+  it('donne la pointure des chaussettes et la reporte dans « Mon choix »', () => {
+    render(<MonMateriel />)
+
+    expect(screen.getByText('D’après la fiche Decathlon : de 35 à 46.')).toBeInTheDocument()
+    mesurer('Ta pointure', '41')
+
+    expect(screen.getByText('Taille conseillée : 39/42')).toBeInTheDocument()
+    expect(screen.getByText('Disponible dans 5 magasin(s) pour l’essayer.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Choisir la taille 39/42' }))
+
+    expect(groupe('Taille').getByRole('radio', { name: '39/42' })).toBeChecked()
+    expect(screen.getByText('C’est la taille choisie dans « Mon choix ».')).toBeInTheDocument()
+  })
+
+  it('signale une taille conseillée en rupture pour la couleur choisie', () => {
+    render(<MonMateriel />)
+    mesurer('Ta pointure', '44')
+
+    expect(screen.getByText('Taille conseillée : 43/46')).toBeInTheDocument()
+    expect(screen.getByText('Indisponible en ligne')).toBeInTheDocument()
+    expect(screen.getByText('Disponible dans 1 magasin(s) pour l’essayer.')).toBeInTheDocument()
+  })
+
+  it('le dit quand aucune taille ne correspond', () => {
+    render(<MonMateriel />)
+    mesurer('Ta pointure', '52')
+
+    expect(screen.getByText('Aucune taille de ce produit ne correspond. Demande conseil en magasin.')).toBeInTheDocument()
+  })
+
+  it('lit les plages en cm du vélo et conseille la plus petite entre deux tailles', () => {
+    render(<MonMateriel />)
+    voirLeVelo()
+
+    expect(screen.getByText(/« Si vous êtes entre 2 tailles, en prenant la plus petite/)).toBeInTheDocument()
+    mesurer('Ta taille (en cm)', '165')
+    expect(screen.getByText('Taille conseillée : XS')).toBeInTheDocument()
+    expect(screen.getByText('Tu es entre XS et S : on te conseille la plus petite.')).toBeInTheDocument()
+
+    mesurer('Ta taille (en cm)', '183')
+    fireEvent.click(screen.getByRole('button', { name: 'Choisir la taille L' }))
+    expect(within(screen.getByRole('table')).getByRole('row', { name: /^L / })).toHaveAttribute('aria-current', 'true')
+  })
+})
+
+describe('Mon matériel : accessoires pour le spot', () => {
+  beforeEach(() => {
+    fetch.mockResolvedValue(reponse({ actuel: ACTUEL, heures: [] }))
+  })
+
+  const accessoires = () => within(screen.getByRole('heading', { name: 'Accessoires pour ton spot' }).closest('section'))
+
+  it('adapte les accessoires du vélo aux conditions du spot retenu', async () => {
+    render(<MonMateriel />)
+    voirLeVelo()
+
+    expect(await accessoires().findByText('Garde-boue')).toBeInTheDocument()
+    expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/^\/api\/conditions\?latitude=/), { method: 'GET' })
+    expect(accessoires().getByText(/Charge maximale du vélo : 110 kg/)).toBeInTheDocument()
+    expect(accessoires().getByText('Éclairage livré avec le vélo')).toBeInTheDocument()
+    expect(accessoires().getByText(/Le soleil se couche vers 17 h : installe-le/)).toBeInTheDocument()
+    expect(accessoires().getByText(/Air à 9 °C et vent à 22 nœuds/)).toBeInTheDocument()
+    expect(accessoires().getByText('Lubrifiant anti-corrosion')).toBeInTheDocument()
+  })
+
+  it('conseille chaussons et poncho avec les chaussettes quand l’eau est froide', async () => {
+    render(<MonMateriel />)
+
+    expect(await accessoires().findByText(/Eau à 13 °C : les chaussons/)).toBeInTheDocument()
+    expect(accessoires().getByText('Poncho de bain')).toBeInTheDocument()
+    expect(accessoires().queryByText('Antivol')).not.toBeInTheDocument()
+  })
+
+  it('garde l’essentiel quand le spot n’a pas de mesure du moment', async () => {
+    fetch.mockResolvedValue(reponse({ actuel: null, heures: [] }))
+    render(<MonMateriel />)
+
+    expect(await accessoires().findByText(/Conditions indisponibles/)).toBeInTheDocument()
+    expect(accessoires().getByText('Sac étanche')).toBeInTheDocument()
+  })
+
+  it('garde l’essentiel quand les conditions sont indisponibles, et suit le spot choisi', async () => {
+    fetch.mockResolvedValue(reponse({ erreur: 'Indisponible.' }, false, 502))
+    render(<MonMateriel />)
+
+    expect(await accessoires().findByText(/Conditions indisponibles/)).toBeInTheDocument()
+    expect(accessoires().getByText('Sac étanche')).toBeInTheDocument()
+    expect(accessoires().queryByText('Poncho de bain')).not.toBeInTheDocument()
+
+    fireEvent.change(accessoires().getByLabelText('Spot'), { target: { value: '1' } })
+    expect(fetch).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('Mon matériel : Seconde Vie et réparabilité', () => {
+  const secondeVie = () => within(screen.getByRole('heading', { name: 'Seconde Vie et réparabilité' }).closest('section'))
+
+  it('calcule l’indice des chaussettes et leur poids carbone par année', () => {
+    render(<MonMateriel />)
+
+    expect(secondeVie().getByText('Indice de durabilité Woovy : 2 critères sur 5')).toBeInTheDocument()
+    expect(secondeVie().getByText(/pas l’indice officiel/)).toBeInTheDocument()
+    expect(secondeVie().getByText('Gardé 3 an(s) : 0,5 kg CO₂e par an')).toBeInTheDocument()
+    expect(secondeVie().getByText('Ne dépasse pas 40 °C au lavage, comme l’indique l’étiquette.')).toBeInTheDocument()
+  })
+
+  it('donne au vélo tous les critères et ses gestes d’entretien', () => {
+    render(<MonMateriel />)
+    voirLeVelo()
+
+    expect(secondeVie().getByText('Indice de durabilité Woovy : 5 critères sur 5')).toBeInTheDocument()
+    expect(secondeVie().getByText('Rince à l’eau douce après chaque sortie en bord de mer.')).toBeInTheDocument()
+    expect(secondeVie().getByText(/Ne pas dépasser le poids maximal/)).toBeInTheDocument()
+    expect(secondeVie().queryByText(/kg CO₂e par an/)).not.toBeInTheDocument()
+  })
+})

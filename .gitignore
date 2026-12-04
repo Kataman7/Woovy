@@ -25,3 +25,6 @@ dist-ssr
 desktop.ini
 .env
 coverage
+
+# Copies de travail des sessions Claude
+.claude/worktrees/

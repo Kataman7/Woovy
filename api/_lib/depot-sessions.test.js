@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest'
-import { enregistrerSession, listerSessions } from './depot-sessions.js'
+import { enregistrerSession, listerSessions, versSession } from './depot-sessions.js'
 
 function fauxClient(resultat) {
   const single = vi.fn().mockResolvedValue(resultat)
@@ -10,12 +10,34 @@ function fauxClient(resultat) {
   return { client: { from }, from, insert }
 }
 
+describe('versSession', () => {
+  it('ramène les heures de Postgres au format HH:MM', () => {
+    expect(versSession({ id: 'a', heure_debut: '23:30:00', heure_fin: '00:15:00' })).toEqual({
+      id: 'a',
+      heure_debut: '23:30',
+      heure_fin: '00:15',
+    })
+  })
+
+  it('laisse une heure déjà au format HH:MM', () => {
+    expect(versSession({ heure_debut: '08:15', heure_fin: '09:45' })).toEqual({
+      heure_debut: '08:15',
+      heure_fin: '09:45',
+    })
+  })
+})
+
 describe('enregistrerSession', () => {
-  it('insère dans la table sessions et renvoie la ligne créée', async () => {
-    const ligne = { id: 'abc', pseudo: 'lea' }
+  it('insère dans la table sessions et renvoie la ligne créée, heures en HH:MM', async () => {
+    const ligne = { id: 'abc', pseudo: 'lea', heure_debut: '08:15:00', heure_fin: '09:45:00' }
     const { client, from, insert } = fauxClient({ data: ligne, error: null })
 
-    await expect(enregistrerSession(client, { pseudo: 'lea' })).resolves.toBe(ligne)
+    await expect(enregistrerSession(client, { pseudo: 'lea' })).resolves.toEqual({
+      id: 'abc',
+      pseudo: 'lea',
+      heure_debut: '08:15',
+      heure_fin: '09:45',
+    })
     expect(from).toHaveBeenCalledWith('sessions')
     expect(insert).toHaveBeenCalledWith({ pseudo: 'lea' })
   })
@@ -39,15 +61,22 @@ describe('listerSessions', () => {
   }
 
   it('lit les sessions du pseudo, les plus récentes d’abord, dans la limite demandée', async () => {
-    const lignes = [{ id: '2' }, { id: '1' }]
+    const lignes = [
+      { id: '2', heure_debut: '17:00:00', heure_fin: '18:30:00' },
+      { id: '1', heure_debut: '08:15:00', heure_fin: '09:45:00' },
+    ]
     const { client, requete } = fauxClientDeLecture({ data: lignes, error: null })
 
-    await expect(listerSessions(client, { pseudo: 'lea', limite: 10 })).resolves.toBe(lignes)
+    await expect(listerSessions(client, { pseudo: 'lea', limite: 10 })).resolves.toEqual([
+      { id: '2', heure_debut: '17:00', heure_fin: '18:30' },
+      { id: '1', heure_debut: '08:15', heure_fin: '09:45' },
+    ])
     expect(client.from).toHaveBeenCalledWith('sessions')
     expect(requete.eq).toHaveBeenCalledWith('pseudo', 'lea')
     expect(requete.order.mock.calls).toEqual([
       ['date_session', { ascending: false }],
       ['heure_debut', { ascending: false }],
+      ['cree_le', { ascending: false }],
     ])
     expect(requete.limit).toHaveBeenCalledWith(10)
   })

@@ -85,6 +85,10 @@ describe('graduations', () => {
   it('reste à cinq graduations au plus tant que le pas le permet', () => {
     expect(graduations(7000)).toHaveLength(4)
   })
+
+  it('utilise le plus grand pas pour un maximum très élevé', () => {
+    expect(graduations(300_000)).toEqual([0, 60_000, 120_000, 180_000, 240_000, 300_000])
+  })
 })
 
 describe('rayonCercle', () => {

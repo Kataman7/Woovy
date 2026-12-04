@@ -2,15 +2,16 @@ import { describe, expect, it } from 'vitest'
 import { ECRANS, ECRAN_PAR_DEFAUT, ONGLETS, ecranDepuisHash, hashDe } from './navigation.js'
 
 describe('navigation', () => {
-  it('garde l’ordre imposé des onglets et ajoute la page produit', () => {
+  it('garde l’ordre imposé des onglets et ajoute les pages annexes', () => {
     expect(ONGLETS).toEqual(['conditions', 'session', 'carnet', 'surfrider'])
-    expect(ECRANS).toEqual([...ONGLETS, 'materiel'])
+    expect(ECRANS).toEqual([...ONGLETS, 'materiel', 'legerete'])
   })
 
   it.each([
     ['#/carnet', 'carnet'],
     ['#carnet', 'carnet'],
     ['#/materiel', 'materiel'],
+    ['#/legerete', 'legerete'],
     ['', ECRAN_PAR_DEFAUT],
     ['#/inconnu', ECRAN_PAR_DEFAUT],
     [undefined, ECRAN_PAR_DEFAUT],

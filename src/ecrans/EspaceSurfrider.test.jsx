@@ -57,7 +57,7 @@ describe('EspaceSurfrider', () => {
   it('propose l’export CSV de toutes les sessions', () => {
     render(<EspaceSurfrider />)
 
-    const lien = screen.getByRole('link', { name: 'Exporter toutes les sessions (CSV)' })
+    const lien = screen.getByRole('link', { name: 'Exporter en CSV' })
     expect(lien).toHaveAttribute('href', '/api/export')
     expect(lien).toHaveAttribute('download')
   })
@@ -106,12 +106,19 @@ describe('EspaceSurfrider', () => {
     expect(within(section).getByText('<b>Plastique</b> partout')).toBeInTheDocument()
   })
 
+  it('affiche un code de pollution inconnu tel quel', async () => {
+    vi.stubGlobal('fetch', repondre(STATISTIQUES, [{ ...SIGNALEMENT, pollutions: ['microplastiques'] }]))
+    render(<EspaceSurfrider />)
+
+    expect(await screen.findByText('microplastiques')).toBeInTheDocument()
+  })
+
   it('l’indique quand il n’y a ni session ni signalement', async () => {
     vi.stubGlobal('fetch', repondre({ ...STATISTIQUES, total_sessions: 0, par_spot: [], par_mois: [], par_spot_mois: [] }, []))
 
     render(<EspaceSurfrider />)
 
-    expect(await screen.findByText('Aucune session enregistrée sur la période.')).toBeInTheDocument()
+    expect(await screen.findByText('Pas encore de données pour cette période.')).toBeInTheDocument()
     expect(screen.getByText('Aucune pollution signalée pour l’instant.')).toBeInTheDocument()
     expect(screen.queryByTestId('carte')).not.toBeInTheDocument()
   })

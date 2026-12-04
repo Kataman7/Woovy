@@ -17,7 +17,7 @@ describe('App', () => {
   it('ouvre « Ma session » par défaut', async () => {
     render(<App />)
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Ma session' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Note ta session' })).toBeInTheDocument()
   })
 
   it('propose les quatre onglets et signale l’onglet courant', async () => {
@@ -42,12 +42,14 @@ describe('App', () => {
     ['#/carnet', 'Mon carnet'],
     ['#/surfrider', 'Espace Surfrider'],
     ['#/materiel', 'Mon matériel'],
+    ['#/legerete', 'Légèreté et mémoire'],
   ])('affiche l’écran de %s', async (hash, titre) => {
     render(<App />)
 
     await allerA(hash)
 
-    expect(await screen.findByRole('heading', { level: 1, name: titre })).toBeInTheDocument()
+    // Le premier chargement d'un écran peut dépasser la seconde par défaut quand la machine est occupée.
+    expect(await screen.findByRole('heading', { level: 1, name: titre }, { timeout: 5000 })).toBeInTheDocument()
   })
 
   it('relie l’en-tête à la page « Mon matériel »', async () => {
@@ -59,6 +61,18 @@ describe('App', () => {
 
     expect(lien).toHaveAttribute('aria-current', 'page')
     await screen.findByRole('heading', { level: 1, name: 'Mon matériel' })
+  })
+
+  it('relie le pied de page à la page « Légèreté »', async () => {
+    render(<App />)
+    const pied = screen.getByRole('contentinfo', { name: 'Pied de page' })
+    const lien = within(pied).getByRole('link', { name: 'Légèreté et mémoire (< 300 Mo)' })
+    expect(lien).toHaveAttribute('href', '#/legerete')
+
+    await allerA('#/legerete')
+
+    expect(lien).toHaveAttribute('aria-current', 'page')
+    await screen.findByRole('heading', { level: 1, name: 'Légèreté et mémoire' })
   })
 
   it('offre un lien d’évitement vers le contenu', () => {

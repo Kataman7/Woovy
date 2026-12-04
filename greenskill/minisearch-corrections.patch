@@ -1,0 +1,234 @@
+diff --git a/src/MiniSearch.ts b/src/MiniSearch.ts
+index 20a9ed0..ab7a163 100644
+--- a/src/MiniSearch.ts
++++ b/src/MiniSearch.ts
+@@ -1116,7 +1116,7 @@ export default class MiniSearch<T = any> {
+           }
+         }
+ 
+-        if (this._index.get(term)!.size === 0) {
++        if (fieldsData.size === 0) {
+           this._index.delete(term)
+         }
+ 
+@@ -1720,8 +1720,10 @@ export default class MiniSearch<T = any> {
+   private executeQuerySpec (query: QuerySpec, searchOptions: SearchOptions): RawResult {
+     const options: SearchOptionsWithDefaults = { ...this._options.searchOptions, ...searchOptions }
+ 
+-    const boosts = (options.fields || this._options.fields).reduce((boosts, field) =>
+-      ({ ...boosts, [field]: getOwnProperty(options.boost, field) || 1 }), {})
++    const boosts: { [field: string]: number } = {}
++    for (const field of (options.fields || this._options.fields)) {
++      boosts[field] = getOwnProperty(options.boost, field) || 1
++    }
+ 
+     const {
+       boostDocument,
+@@ -1892,11 +1894,19 @@ export default class MiniSearch<T = any> {
+ 
+       let matchingFields = fieldTermFreqs.size
+       const avgFieldLength = this._avgFieldLength[fieldId]
++      const baseWeight = termWeight * termBoost * fieldBoost
++      const { k, b, d } = bm25params
++      const totalCount = this._documentCount
++      let invDocFreq = Math.log(1 + (totalCount - matchingFields + 0.5) / (matchingFields + 0.5))
++      const kPlus1 = k + 1
++      const oneMinusB = 1 - b
++      const bOverAvg = b / avgFieldLength
+ 
+       for (const docId of fieldTermFreqs.keys()) {
+         if (!this._documentIds.has(docId)) {
+           this.removeTerm(fieldId, docId, derivedTerm)
+           matchingFields -= 1
++          invDocFreq = Math.log(1 + (totalCount - matchingFields + 0.5) / (matchingFields + 0.5))
+           continue
+         }
+ 
+@@ -1912,8 +1922,8 @@ export default class MiniSearch<T = any> {
+         // factor. This will make a difference in scoring if the field is rarely
+         // present. This is currently not supported, and may require further
+         // analysis to see if it is a valid use case.
+-        const rawScore = calcBM25Score(termFreq, matchingFields, this._documentCount, fieldLength, avgFieldLength, bm25params)
+-        const weightedScore = termWeight * termBoost * fieldBoost * docBoost * rawScore
++        const rawScore = invDocFreq * (d + termFreq * kPlus1 / (termFreq + k * (oneMinusB + bOverAvg * fieldLength)))
++        const weightedScore = baseWeight * docBoost * rawScore
+ 
+         const result = results.get(docId)
+         if (result) {
+@@ -1959,27 +1969,27 @@ export default class MiniSearch<T = any> {
+    * @ignore
+    */
+   private removeTerm (fieldId: number, documentId: number, term: string): void {
+-    if (!this._index.has(term)) {
++    const indexData = this._index.get(term)
++    if (indexData == null) {
+       this.warnDocumentChanged(documentId, fieldId, term)
+       return
+     }
+ 
+-    const indexData = this._index.fetch(term, createMap)
+-
+     const fieldIndex = indexData.get(fieldId)
+-    if (fieldIndex == null || fieldIndex.get(documentId) == null) {
++    const count = fieldIndex?.get(documentId)
++    if (fieldIndex == null || count == null) {
+       this.warnDocumentChanged(documentId, fieldId, term)
+-    } else if (fieldIndex.get(documentId)! <= 1) {
++    } else if (count <= 1) {
+       if (fieldIndex.size <= 1) {
+         indexData.delete(fieldId)
+       } else {
+         fieldIndex.delete(documentId)
+       }
+     } else {
+-      fieldIndex.set(documentId, fieldIndex.get(documentId)! - 1)
++      fieldIndex.set(documentId, count - 1)
+     }
+ 
+-    if (this._index.get(term)!.size === 0) {
++    if (indexData.size === 0) {
+       this._index.delete(term)
+     }
+   }
+@@ -2147,19 +2157,6 @@ export type BM25Params = {
+ 
+ const defaultBM25params: BM25Params = { k: 1.2, b: 0.7, d: 0.5 }
+ 
+-const calcBM25Score = (
+-  termFreq: number,
+-  matchingCount: number,
+-  totalCount: number,
+-  fieldLength: number,
+-  avgFieldLength: number,
+-  bm25params: BM25Params
+-): number => {
+-  const { k, b, d } = bm25params
+-  const invDocFreq = Math.log(1 + (totalCount - matchingCount + 0.5) / (matchingCount + 0.5))
+-  return invDocFreq * (d + termFreq * (k + 1) / (termFreq + k * (1 - b + b * fieldLength / avgFieldLength)))
+-}
+-
+ const termToQuerySpec = (options: SearchOptions) => (term: string, i: number, terms: string[]): QuerySpec => {
+   const fuzzy = (typeof options.fuzzy === 'function')
+     ? options.fuzzy(term, i, terms)
+diff --git a/src/SearchableMap/SearchableMap.ts b/src/SearchableMap/SearchableMap.ts
+index 99c9058..b7f8326 100644
+--- a/src/SearchableMap/SearchableMap.ts
++++ b/src/SearchableMap/SearchableMap.ts
+@@ -207,13 +207,8 @@ export default class SearchableMap<T = any> {
+    * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/size
+    */
+   get size (): number {
+-    if (this._size) { return this._size }
+-    /** @ignore */
+-    this._size = 0
+-
+-    const iter = this.entries()
+-    while (!iter.next().done) this._size! += 1
+-
++    if (this._size !== undefined) { return this._size }
++    this._size = countLeaves(this._tree)
+     return this._size
+   }
+ 
+@@ -329,13 +324,22 @@ const trackDown = <T = any>(tree: RadixTree<T> | undefined, key: string, path: P
+ }
+ 
+ const lookup = <T = any>(tree: RadixTree<T>, key: string): RadixTree<T> | undefined => {
+-  if (key.length === 0 || tree == null) { return tree }
++  let node: RadixTree<T> | undefined = tree
++  let pos = 0
++  const keyLength = key.length
+ 
+-  for (const k of tree.keys()) {
+-    if (k !== LEAF && key.startsWith(k)) {
+-      return lookup(tree.get(k)!, key.slice(k.length))
++  outer: while (pos < keyLength && node != null) {
++    for (const k of node.keys()) {
++      if (k !== LEAF && key.startsWith(k, pos)) {
++        node = node.get(k)!
++        pos += k.length
++        continue outer
++      }
+     }
++    return undefined
+   }
++
++  return node
+ }
+ 
+ // Create a path in the radix tree for the given key, and returns the deepest
+@@ -396,18 +400,20 @@ const remove = <T = any>(tree: RadixTree<T>, key: string): void => {
+ }
+ 
+ const cleanup = <T = any>(path: Path<T>): void => {
+-  if (path.length === 0) { return }
+-
+-  const [node, key] = last(path)
+-  node!.delete(key)
++  while (path.length > 0) {
++    const [node, key] = path.pop()!
++    node!.delete(key)
+ 
+-  if (node!.size === 0) {
+-    cleanup(path.slice(0, -1))
+-  } else if (node!.size === 1) {
+-    const [key, value] = node!.entries().next().value!
+-    if (key !== LEAF) {
+-      merge(path.slice(0, -1), key as string, value as RadixTree<T>)
++    if (node!.size === 0) {
++      continue
+     }
++    if (node!.size === 1) {
++      const [onlyKey, value] = node!.entries().next().value!
++      if (onlyKey !== LEAF) {
++        merge(path, onlyKey as string, value as RadixTree<T>)
++      }
++    }
++    return
+   }
+ }
+ 
+@@ -422,3 +428,19 @@ const merge = <T = any>(path: Path<T>, key: string, value: RadixTree<T>): void =
+ const last = <T = any>(array: T[]): T => {
+   return array[array.length - 1]
+ }
++
++const countLeaves = <T = any>(tree: RadixTree<T>): number => {
++  let count = 0
++  const stack: RadixTree<T>[] = [tree]
++  while (stack.length > 0) {
++    const node = stack.pop()!
++    for (const [k, v] of node) {
++      if (k === LEAF) {
++        count += 1
++      } else {
++        stack.push(v as RadixTree<T>)
++      }
++    }
++  }
++  return count
++}
+diff --git a/src/SearchableMap/TreeIterator.ts b/src/SearchableMap/TreeIterator.ts
+index a550391..a6dfba9 100644
+--- a/src/SearchableMap/TreeIterator.ts
++++ b/src/SearchableMap/TreeIterator.ts
+@@ -73,10 +73,15 @@ class TreeIterator<T, K extends Kind<T>> implements Iterator<Result<T, K>> {
+   }
+ 
+   key (): string {
+-    return this.set._prefix + this._path
+-      .map(({ keys }) => last(keys))
+-      .filter(key => key !== LEAF)
+-      .join('')
++    let result = this.set._prefix
++    const path = this._path
++    for (let i = 0; i < path.length; i++) {
++      const k = last(path[i].keys)
++      if (k !== LEAF && k !== undefined) {
++        result += k
++      }
++    }
++    return result
+   }
+ 
+   value (): T {

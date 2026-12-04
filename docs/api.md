@@ -201,7 +201,8 @@ heure de début croissantes.
 
 `latitude` et `longitude` sont obligatoires. La fonction interroge en parallèle
 l'API marine et l'API météo d'Open-Meteo, et fusionne les deux réponses heure
-par heure. Réponse mise en cache 15 minutes (`Cache-Control: s-maxage=900`).
+par heure. Réponse mise en cache 30 minutes (`Cache-Control: public, s-maxage=1800`).
+La position est arrondie à 0,01° pour que les visiteurs d'un même spot partagent le cache.
 
 ```json
 {
@@ -227,11 +228,13 @@ par heure. Réponse mise en cache 15 minutes (`Cache-Control: s-maxage=900`).
 }
 ```
 
-- `heures` : 48 entrées, avec les mêmes clés que `actuel`. Une valeur absente
-  chez Open-Meteo vaut `null`.
+- `heures` : 48 entrées à partir de l'heure en cours (heure de Paris), avec les
+  mêmes clés que `actuel`. `actuel` est la première d'entre elles. Une valeur
+  absente chez Open-Meteo vaut `null`.
+- `400` : latitude ou longitude absente ou hors limites, avec le détail dans `champs`.
 - Directions en degrés, d'où viennent la houle et le vent (0 = nord).
 - `niveau_mer_m` est une estimation de la marée, pas un annuaire officiel.
-- `502` si Open-Meteo est en erreur.
+- `502` si Open-Meteo est en erreur ou injoignable.
 
 ### `POST /api/conseil` : conseil adapté au niveau (page produit)
 
@@ -248,3 +251,5 @@ Déroulé : lecture du cache par produit et par niveau ; sinon, si
 `max_tokens` 400, texte d'entrée construit côté serveur depuis le catalogue et
 limité à 1000 caractères), puis enregistrement en base. Sans clé ou en cas
 d'erreur, le moteur de règles répond ; sa réponse n'est pas enregistrée.
+Une base injoignable ne bloque pas le conseil : on saute le cache. Une réponse
+de Claude refusée ou coupée par la limite de jetons compte comme une erreur.
