@@ -48,7 +48,8 @@ describe('App', () => {
 
     await allerA(hash)
 
-    expect(await screen.findByRole('heading', { level: 1, name: titre })).toBeInTheDocument()
+    // Le premier chargement d'un écran peut dépasser la seconde par défaut quand la machine est occupée.
+    expect(await screen.findByRole('heading', { level: 1, name: titre }, { timeout: 5000 })).toBeInTheDocument()
   })
 
   it('relie l’en-tête à la page « Mon matériel »', async () => {

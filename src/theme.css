@@ -413,13 +413,15 @@ a.bouton {
   text-decoration: none;
 }
 
-.export {
+.export,
+.conditions-action {
   display: grid;
   gap: 0.25rem;
   margin: 0 0 var(--espace);
 }
 
-.export .intro {
+.export .intro,
+.conditions-action .intro {
   margin: 0;
   font-size: 0.875rem;
 }
@@ -607,6 +609,211 @@ a.bouton {
   margin: 0 0 0.75rem;
 }
 
+.materiel-fiche-produit {
+  display: grid;
+  gap: var(--espace);
+  margin-top: var(--espace);
+}
+
+.materiel-fiche-produit header {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.materiel-fiche-produit header p,
+.materiel-fiche-produit h2,
+.materiel-fiche-produit h3 {
+  margin: 0;
+}
+
+.materiel-fiche-produit section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.materiel-fiche-produit img {
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  justify-self: center;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.materiel-gabarit {
+  justify-self: start;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--couleur-sur-primaire);
+  background: var(--couleur-primaire);
+  border-radius: 1rem;
+}
+
+.gabarit-technique .materiel-gabarit {
+  color: var(--couleur-texte);
+  background: var(--couleur-accent);
+}
+
+.materiel-surf {
+  padding: 0.75rem;
+  background: var(--couleur-surface);
+  border-left: 4px solid var(--couleur-accent);
+  border-radius: var(--rayon);
+}
+
+.materiel-prix {
+  padding: 0.75rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.materiel-prix p {
+  margin: 0;
+}
+
+.materiel-prix strong {
+  font-size: 1.5rem;
+}
+
+.materiel-stock {
+  font-weight: 600;
+  color: var(--couleur-succes);
+}
+
+.materiel-stock.est-absent {
+  color: var(--couleur-erreur);
+}
+
+.materiel-liste {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.materiel-texte {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.materiel-fiche {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.materiel-fiche div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.materiel-fiche div + div {
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+.materiel-fiche dt {
+  color: var(--couleur-texte-discret);
+}
+
+.materiel-fiche dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.materiel-fiche-produit tr[aria-current='true'] {
+  font-weight: 700;
+
+/* Conditions : cartes de mesures, détails sous la valeur et mention Open-Meteo. */
+.conditions-spot {
+  margin-bottom: var(--espace);
+}
+
+.conditions-cartes {
+  margin-bottom: var(--espace);
+}
+
+/* La marée a le texte le plus long : sa carte prend toute la largeur. */
+.conditions-cartes > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.chiffres .conditions-detail {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--couleur-texte-discret);
+}
+
+.conditions-source {
+  font-size: 0.875rem;
+}
+
+.carnet-pseudo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: var(--espace);
+}
+
+.carnet-pseudo .bouton {
+  width: auto;
+}
+
+.carnet-vide {
+  display: grid;
+  gap: var(--espace);
+  padding: var(--espace);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.carnet-vide p {
+  margin: 0;
+}
+
+.carnet-vide .bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.carnet-liste,
+.liste-techniques {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carnet-session,
+.liste-techniques > li {
+  padding: 0.75rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.carnet-session h3,
+.liste-techniques h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.carnet-session p {
+  margin: 0.25rem 0 0;
+}
+
 .legerete {
   display: grid;
   gap: 1.5rem;
@@ -631,26 +838,6 @@ a.bouton {
   height: 100%;
   background: var(--couleur-succes);
   border-radius: 999px;
-}
-
-.liste-techniques {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.liste-techniques > li {
-  padding: 0.75rem;
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon);
-}
-
-.liste-techniques h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1rem;
 }
 
 .liste-techniques p {
