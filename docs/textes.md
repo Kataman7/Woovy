@@ -269,6 +269,18 @@ des maquettes.
 | `materiel.accessoires.regles.poncho.pourquoi` | Air à {air} °C, eau à {eau} °C : tu te changes au chaud et à l’abri. |
 | `materiel.accessoires.regles.sac_etanche.nom` | Sac étanche |
 | `materiel.accessoires.regles.sac_etanche.pourquoi` | La combinaison mouillée d’un côté, les affaires sèches de l’autre. |
+| `materiel.lecture.titre` | Confort de lecture |
+| `materiel.lecture.epuree` | Lecture épurée |
+| `materiel.lecture.plus_petit` | Réduire le texte |
+| `materiel.lecture.plus_grand` | Agrandir le texte |
+| `materiel.lecture.taille` | Texte à {taille} % |
+| `materiel.lecture.ecouter` | Écouter le résumé |
+| `materiel.lecture.arreter` | Arrêter la lecture |
+| `materiel.lecture.resume_nom` | {nom}, de {marque}. |
+| `materiel.lecture.resume_prix` | Prix : {prix} en taille {taille}. |
+| `materiel.lecture.resume_note` | Noté {note} sur 5 par {avis} clients. |
+| `materiel.lecture.resume_atouts` | Points forts : {atouts}. |
+| `materiel.lecture.resume_surf` | Côté surf : {surf} |
 | `materiel.seconde_vie.indice` | Indice de durabilité Woovy : {remplis} critères sur {total} |
 | `materiel.seconde_vie.indice_aide` | Calculé par Woovy d’après la fiche du produit. Ce n’est pas l’indice officiel de réparabilité. |
 | `materiel.seconde_vie.rempli` | oui |

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import MonMateriel from './MonMateriel.jsx'
 import { SECTIONS } from './materiel/Sections.jsx'
@@ -281,5 +281,102 @@ describe('Mon matériel : Seconde Vie et réparabilité', () => {
     render(<Magasins produit={produit} choix={{ variante: 0, taille: 'S' }} />)
 
     expect(within(screen.getByRole('row', { name: /^XL / })).getByText('Non')).toBeInTheDocument()
+  })
+})
+
+describe('Mon matériel : confort de lecture', () => {
+  const barre = () => within(screen.getByRole('group', { name: 'Confort de lecture' }))
+
+  it('passe en lecture épurée et le retient pour la prochaine visite', () => {
+    const { unmount } = render(<MonMateriel />)
+    const epuree = barre().getByRole('button', { name: 'Lecture épurée' })
+    expect(epuree).toHaveAttribute('aria-pressed', 'false')
+
+    fireEvent.click(epuree)
+
+    expect(epuree).toHaveAttribute('aria-pressed', 'true')
+    expect(titresDesSections()).toEqual(['Mon choix', 'Guide des tailles', 'Points forts'])
+    expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Après la session/)).not.toBeInTheDocument()
+
+    unmount()
+    render(<MonMateriel />)
+    expect(barre().getByRole('button', { name: 'Lecture épurée' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('ne garde que trois points forts en lecture épurée, pour chaque produit', () => {
+    render(<MonMateriel />)
+    fireEvent.click(barre().getByRole('button', { name: 'Lecture épurée' }))
+    voirLeVelo()
+
+    const atouts = screen.getByRole('heading', { name: 'Points forts' }).closest('section')
+    expect(within(atouts).getAllByRole('listitem')).toHaveLength(3)
+  })
+
+  it('agrandit et réduit le texte entre 100 et 150 %', () => {
+    render(<MonMateriel />)
+    const reduire = barre().getByRole('button', { name: 'Réduire le texte' })
+    const agrandir = barre().getByRole('button', { name: 'Agrandir le texte' })
+    const fiche = screen.getByRole('article')
+    expect(reduire).toBeDisabled()
+
+    fireEvent.click(agrandir)
+    fireEvent.click(agrandir)
+
+    expect(barre().getByText('Texte à 150 %')).toBeInTheDocument()
+    expect(fiche.style.fontSize).toBe('150%')
+    expect(agrandir).toBeDisabled()
+    fireEvent.click(reduire)
+    expect(fiche.style.fontSize).toBe('125%')
+  })
+
+  it('n’affiche pas la lecture à voix haute sans synthèse vocale', () => {
+    render(<MonMateriel />)
+
+    expect(barre().queryByRole('button', { name: 'Écouter le résumé' })).not.toBeInTheDocument()
+  })
+
+  describe('avec la synthèse vocale du navigateur', () => {
+    let enonces
+    beforeEach(() => {
+      enonces = []
+      vi.stubGlobal('speechSynthesis', { speak: vi.fn((enonce) => enonces.push(enonce)), cancel: vi.fn() })
+      vi.stubGlobal(
+        'SpeechSynthesisUtterance',
+        class {
+          constructor(texte) {
+            this.text = texte
+          }
+        },
+      )
+    })
+
+    it('lit le résumé en français, puis s’arrête à la demande', () => {
+      render(<MonMateriel />)
+
+      fireEvent.click(barre().getByRole('button', { name: 'Écouter le résumé' }))
+
+      expect(enonces).toHaveLength(1)
+      expect(enonces[0].lang).toBe('fr-FR')
+      expect(enonces[0].text).toMatch(/^Chaussettes de sport hautes rs 100, de DECATHLON\. Prix : .* en taille 35\/38\./)
+      fireEvent.click(barre().getByRole('button', { name: 'Arrêter la lecture' }))
+      expect(speechSynthesis.cancel).toHaveBeenCalled()
+      expect(barre().getByRole('button', { name: 'Écouter le résumé' })).toBeInTheDocument()
+    })
+
+    it('revient au bouton « Écouter » à la fin ou en cas d’erreur, et se tait quand on quitte la page', () => {
+      const { unmount } = render(<MonMateriel />)
+      const ecouter = () => fireEvent.click(barre().getByRole('button', { name: 'Écouter le résumé' }))
+
+      ecouter()
+      act(() => enonces[0].onend())
+      ecouter()
+      act(() => enonces[1].onerror())
+      expect(barre().getByRole('button', { name: 'Écouter le résumé' })).toBeInTheDocument()
+
+      speechSynthesis.cancel.mockClear()
+      unmount()
+      expect(speechSynthesis.cancel).toHaveBeenCalledTimes(1)
+    })
   })
 })
