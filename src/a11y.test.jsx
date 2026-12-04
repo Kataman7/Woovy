@@ -9,6 +9,31 @@ import MonMateriel from './ecrans/MonMateriel.jsx'
 
 const RACINE = resolve(import.meta.dirname, '..')
 
+function luminance(hex) {
+  const [r, g, b] = hex
+    .slice(1)
+    .match(/../g)
+    .map((composante) => {
+      const valeur = Number.parseInt(composante, 16) / 255
+      return valeur <= 0.03928 ? valeur / 12.92 : ((valeur + 0.055) / 1.055) ** 2.4
+    })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function contraste(a, b) {
+  const la = luminance(a)
+  const lb = luminance(b)
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
+}
+
+function extraireCouleursTheme(css) {
+  const couleurs = {}
+  for (const [, nom, hex] of css.matchAll(/--(couleur-[a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) {
+    couleurs[nom] = hex
+  }
+  return couleurs
+}
+
 function verifierHierarchieTitres(conteneur) {
   const titres = [...conteneur.querySelectorAll('h1, h2, h3, h4, h5, h6')]
   const niveaux = titres.map((titre) => Number(titre.tagName.slice(1)))
@@ -47,6 +72,40 @@ describe('Accessibilité (a11y)', () => {
     expect(ouvrantes).toBe(fermantes)
     expect(css).toContain(':focus-visible')
     expect(css).toContain('.entete :focus-visible')
+  })
+
+  it('respecte les ratios de contraste WCAG AA pour les couleurs du thème', () => {
+    const css = readFileSync(resolve(RACINE, 'src/theme.css'), 'utf8')
+    const c = extraireCouleursTheme(css)
+
+    const pairesTexte = [
+      ['couleur-texte', 'couleur-fond'],
+      ['couleur-texte', 'couleur-surface'],
+      ['couleur-texte-discret', 'couleur-fond'],
+      ['couleur-texte-discret', 'couleur-surface'],
+      ['couleur-primaire', 'couleur-fond'],
+      ['couleur-primaire', 'couleur-surface'],
+      ['couleur-primaire-fonce', 'couleur-fond'],
+      ['couleur-primaire-fonce', 'couleur-surface'],
+      ['couleur-sur-primaire', 'couleur-primaire'],
+      ['couleur-sur-primaire', 'couleur-texte-discret'],
+      ['couleur-texte', 'couleur-accent'],
+      ['couleur-erreur', 'couleur-surface'],
+      ['couleur-succes', 'couleur-surface'],
+    ]
+    for (const [avant, arriere] of pairesTexte) {
+      expect(contraste(c[avant], c[arriere]), `${avant} sur ${arriere}`).toBeGreaterThanOrEqual(4.5)
+    }
+
+    const pairesInterface = [
+      ['couleur-focus', 'couleur-fond'],
+      ['couleur-focus', 'couleur-surface'],
+      ['couleur-accent', 'couleur-primaire'],
+      ['couleur-donnee', 'couleur-surface'],
+    ]
+    for (const [avant, arriere] of pairesInterface) {
+      expect(contraste(c[avant], c[arriere]), `${avant} sur ${arriere}`).toBeGreaterThanOrEqual(3)
+    }
   })
 
   it('met à jour le titre du document selon l’écran actif', async () => {
