@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { act, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 import Legerete from './ecrans/Legerete.jsx'
 import MaSession from './ecrans/MaSession.jsx'
@@ -29,6 +29,8 @@ function verifierTableaux(conteneur) {
 
 afterEach(() => {
   globalThis.location.hash = ''
+  localStorage.clear()
+  vi.unstubAllGlobals()
 })
 
 describe('Accessibilité (a11y)', () => {
@@ -65,8 +67,10 @@ describe('Accessibilité (a11y)', () => {
     verifierHierarchieTitres(container)
   })
 
-  it('respecte la hiérarchie de titres, les alt et les tableaux sur Mon matériel', () => {
+  it('respecte la hiérarchie de titres, les alt et les tableaux sur Mon matériel', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 502, json: async () => ({ erreur: 'Indisponible' }) }))
     const { container } = render(<MonMateriel />)
+    await screen.findByText(/Conditions indisponibles/)
     verifierHierarchieTitres(container)
     for (const image of container.querySelectorAll('img')) {
       expect(image.getAttribute('alt')?.trim()).toBeTruthy()
@@ -74,8 +78,24 @@ describe('Accessibilité (a11y)', () => {
 
     const radioTechnique = screen.getAllByRole('radio')[1]
     fireEvent.click(radioTechnique)
+    await screen.findByText(/Conditions indisponibles/)
     verifierHierarchieTitres(container)
     verifierTableaux(container)
+  })
+
+  it('expose les attributs ARIA de la barre de confort de lecture sur Mon matériel', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 502, json: async () => ({ erreur: 'Indisponible' }) }))
+    render(<MonMateriel />)
+    await screen.findByText(/Conditions indisponibles/)
+
+    const barre = screen.getByRole('group', { name: 'Confort de lecture' })
+    const boutonEpure = within(barre).getByRole('button', { name: 'Lecture épurée' })
+    expect(boutonEpure).toHaveAttribute('aria-pressed', 'false')
+    expect(within(barre).getByRole('button', { name: 'Réduire le texte' })).toBeDisabled()
+    expect(within(barre).getByRole('button', { name: 'Agrandir le texte' })).toBeEnabled()
+
+    fireEvent.click(boutonEpure)
+    expect(boutonEpure).toHaveAttribute('aria-pressed', 'true')
   })
 
   it('respecte la hiérarchie de titres et les tableaux sur Légèreté', () => {

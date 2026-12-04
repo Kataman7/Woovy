@@ -54,12 +54,13 @@ afterEach(() => {
 })
 
 describe('EspaceSurfrider', () => {
-  it('propose l’export CSV de toutes les sessions', () => {
+  it('propose l’export CSV de toutes les sessions', async () => {
     render(<EspaceSurfrider />)
 
     const lien = screen.getByRole('link', { name: 'Exporter en CSV' })
     expect(lien).toHaveAttribute('href', '/api/export')
     expect(lien).toHaveAttribute('download')
+    await screen.findByRole('heading', { name: 'En chiffres' })
   })
 
   it('affiche les chiffres de la période', async () => {

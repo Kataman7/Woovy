@@ -57,13 +57,14 @@ describe('Conditions', () => {
     expect(screen.getByText('Marée montante')).toBeInTheDocument()
   })
 
-  it('cite Open-Meteo avec un lien', () => {
+  it('cite Open-Meteo avec un lien', async () => {
     render(<Conditions />)
 
     expect(screen.getByRole('link', { name: 'Weather data by Open-Meteo.com' })).toHaveAttribute(
       'href',
       'https://open-meteo.com/',
     )
+    await screen.findByText('Prévision pour 14 h')
   })
 
   it('part du spot de la dernière session et recharge quand on change de spot', async () => {
