@@ -50,17 +50,24 @@ export const cleDuSpot = ({ ville, spot }) => JSON.stringify([ville, spot])
  * @param {object} statistiques réponse de GET /api/statistiques
  * @param {string|null} cleSpot null pour tous les spots
  */
-export function serieMensuelle(statistiques, cleSpot = null) {
+export function serieEtMaximum(statistiques, cleSpot = null) {
   const lignes = cleSpot
     ? statistiques.par_spot_mois.filter((ligne) => cleDuSpot(ligne) === cleSpot)
     : statistiques.par_mois
   const parMois = new Map(lignes.map((ligne) => [ligne.mois, ligne]))
-  return moisDeLaPeriode(statistiques.periode).map((mois) => ({
-    mois,
-    minutes: parMois.get(mois)?.minutes ?? 0,
-    sessions: parMois.get(mois)?.sessions ?? 0,
-  }))
+  const serie = []
+  let maximum = 0
+  for (const mois of moisDeLaPeriode(statistiques.periode)) {
+    const ligne = parMois.get(mois)
+    const minutes = ligne?.minutes ?? 0
+    if (minutes > maximum) maximum = minutes
+    serie.push({ mois, minutes, sessions: ligne?.sessions ?? 0 })
+  }
+  return { serie, maximum }
 }
+
+/** Série mensuelle seule, sans le maximum (compatibilité). */
+export const serieMensuelle = (statistiques, cleSpot = null) => serieEtMaximum(statistiques, cleSpot).serie
 
 // Pas possibles de l'axe, en minutes : des durées rondes, du quart d'heure à 1000 h.
 const PAS = [15, 30, 60, 120, 300, 600, 1200, 3000, 6000, 12000, 30000, 60000]

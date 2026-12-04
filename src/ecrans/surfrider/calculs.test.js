@@ -9,6 +9,7 @@ import {
   libelleMoisCourt,
   moisDeLaPeriode,
   rayonCercle,
+  serieEtMaximum,
   serieMensuelle,
 } from './calculs.js'
 
@@ -69,6 +70,24 @@ describe('serieMensuelle', () => {
     const serie = serieMensuelle(statistiques, cleDuSpot({ ville: 'Anglet', spot: 'Les Cavaliers' }))
 
     expect(serie.map(({ minutes }) => minutes)).toEqual([40, 0, 0])
+  })
+})
+
+describe('serieEtMaximum', () => {
+  const statistiques = {
+    periode: { du: '2026-09-01', au: '2026-11-30' },
+    par_mois: [{ mois: '2026-11', sessions: 3, minutes: 150 }],
+    par_spot_mois: [],
+  }
+
+  it('renvoie la série et son maximum en un seul parcours', () => {
+    const { serie, maximum } = serieEtMaximum(statistiques)
+    expect(serie).toEqual(serieMensuelle(statistiques))
+    expect(maximum).toBe(150)
+  })
+
+  it('garde la série non modifiable quand elle est mémorisée', () => {
+    expect(Object.isFrozen(serieEtMaximum(statistiques).serie)).toBe(true)
   })
 })
 

@@ -7,7 +7,7 @@ import {
   graduations,
   libelleMois,
   libelleMoisCourt,
-  serieMensuelle,
+  serieEtMaximum,
 } from './calculs.js'
 import { useLargeur } from './useLargeur.js'
 
@@ -33,9 +33,9 @@ export default function GraphiqueExposition({ statistiques }) {
   const [survol, setSurvol] = useState(null)
   const [conteneur, largeurMesuree] = useLargeur(320)
   const largeur = Math.max(largeurMesuree, LARGEUR_MIN)
-  const serie = useMemo(() => serieMensuelle(statistiques, cleSpot || null), [statistiques, cleSpot])
+  const { serie, maximum } = useMemo(() => serieEtMaximum(statistiques, cleSpot || null), [statistiques, cleSpot])
 
-  const graduationsY = graduations(Math.max(...serie.map(({ minutes }) => minutes)))
+  const graduationsY = graduations(maximum)
   const echelle = graduationsY.at(-1)
   const hauteurUtile = HAUTEUR - MARGE.haut - MARGE.bas
   const pas = (largeur - MARGE.gauche - MARGE.droite) / serie.length
