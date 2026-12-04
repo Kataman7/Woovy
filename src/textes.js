@@ -315,6 +315,23 @@ export const TEXTES = {
     colonne_bundle: 'Chunk (gzip)',
     colonne_budget: 'Part des 300 Mo',
   },
+  raconte: {
+    titre: 'Raconte ta session',
+    intro: 'Le spot, la durée, ce que tu as vu : on remplit le formulaire pour toi.',
+    libelle: 'Ta session en quelques mots',
+    exemple: 'Ex. : La Gravière, 1h30, un peu de mousse sur l’eau.',
+    astuce: 'Utilise le micro de ton clavier.',
+    bouton: 'Remplir pour moi',
+    envoi: 'Remplissage…',
+    confidentialite: 'Ton texte sert seulement à remplir le formulaire : il n’est pas gardé.',
+    remplis: 'Champs remplis : {champs}. Vérifie-les, puis enregistre ta session.',
+    sans_ia: 'Remplissage simple, sans IA.',
+    rien: 'Aucun champ reconnu. Ajoute le spot ou la durée, par exemple.',
+    erreur: 'Le remplissage n’a pas marché. Remplis le formulaire à la main ou réessaie.',
+    bateaux_peche: 'Bateaux de pêche',
+    bateaux_loisir: 'Bateaux de loisir',
+    bateaux_voile: 'Bateaux à voiles',
+  },
 }
 
 const formaterValeur = (valeur) => {
