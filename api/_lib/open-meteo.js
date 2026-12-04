@@ -9,6 +9,28 @@ export const SOURCE = { nom: 'Weather data by Open-Meteo.com', url: 'https://ope
 // Conditions en mer : une demi-heure de cache sur le CDN, comme demandé pour l'appli.
 export const CACHE_CONDITIONS = { 'Cache-Control': 'public, s-maxage=1800' }
 
+// Cache mémoire par instance : deux visiteurs du même spot à moins d'une minute
+// d'intervalle partagent la même réponse, sans rappeler Open-Meteo. Une instance
+// Vercel chaude sert ainsi plusieurs requêtes pour le prix d'une.
+export const DUREE_CACHE_MS = 60_000
+const cacheConditions = new Map()
+
+/** Vide le cache mémoire (utile entre deux tests ou après un déploiement). */
+export function viderCacheConditions() {
+  cacheConditions.clear()
+}
+
+function positionEnCache(position, maintenant) {
+  const cle = `${position.latitude},${position.longitude}`
+  const entree = cacheConditions.get(cle)
+  if (!entree) return null
+  if (maintenant - entree.date >= DUREE_CACHE_MS) {
+    cacheConditions.delete(cle)
+    return null
+  }
+  return entree.conditions
+}
+
 // Clé de notre réponse → variable Open-Meteo.
 const VARIABLES_MARINE = {
   vagues_m: 'wave_height',
@@ -131,11 +153,16 @@ async function lireJsonOpenMeteo(url, chercher) {
 }
 
 /** Interroge les deux API en parallèle et renvoie les conditions fusionnées. */
-export async function chercherConditions(position, chercher = fetch) {
+export async function chercherConditions(position, chercher = fetch, maintenant = Date.now()) {
+  const enCache = positionEnCache(position, maintenant)
+  if (enCache) return enCache
+
   const { marine, meteo } = adressesOpenMeteo(position)
   const [reponseMarine, reponseMeteo] = await Promise.all([
     lireJsonOpenMeteo(marine, chercher),
     lireJsonOpenMeteo(meteo, chercher),
   ])
-  return fusionnerConditions(reponseMarine, reponseMeteo)
+  const conditions = fusionnerConditions(reponseMarine, reponseMeteo)
+  cacheConditions.set(`${position.latitude},${position.longitude}`, { date: maintenant, conditions })
+  return conditions
 }

@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import conditions, { MESSAGE_INDISPONIBLE } from '../conditions.js'
 import { MESSAGES_HTTP } from './http.js'
+import { viderCacheConditions } from './open-meteo.js'
 
 const appeler = (chemin, methode = 'GET') =>
   conditions.fetch(new Request(`https://woovy.test${chemin}`, { method: methode }))
@@ -11,6 +12,7 @@ const MARINE = { latitude: 43.7, longitude: -1.46, hourly: { time: [HEURE], wave
 const METEO = { latitude: 43.67, longitude: -1.44, hourly: { time: [HEURE], temperature_2m: [7.4] } }
 
 beforeEach(() => {
+  viderCacheConditions()
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 

@@ -1,6 +1,7 @@
 // @vitest-environment node
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  DUREE_CACHE_MS,
   ErreurOpenMeteo,
   NOMBRE_HEURES,
   SOURCE,
@@ -8,6 +9,7 @@ import {
   chercherConditions,
   fusionnerConditions,
   lirePosition,
+  viderCacheConditions,
 } from './open-meteo.js'
 
 const parametres = (texte) => new URLSearchParams(texte)
@@ -157,5 +159,49 @@ describe('chercherConditions', () => {
     const chercher = vi.fn(async (url) => (url.includes('marine') ? reponseJson({}, false, 429) : reponseJson(METEO)))
 
     await expect(chercherConditions({ latitude: 0, longitude: 0 }, chercher)).rejects.toThrow(ErreurOpenMeteo)
+  })
+})
+
+describe('cacheConditions', () => {
+  beforeEach(() => viderCacheConditions())
+
+  it('sert la même position depuis la mémoire sans rappeler Open-Meteo', async () => {
+    const chercher = vi.fn(async (url) => reponseJson(url.includes('marine') ? MARINE : METEO))
+    const position = { latitude: 43.67, longitude: -1.44 }
+
+    const premier = await chercherConditions(position, chercher, 0)
+    const second = await chercherConditions(position, chercher, DUREE_CACHE_MS - 1)
+
+    expect(chercher).toHaveBeenCalledTimes(2)
+    expect(second).toBe(premier)
+  })
+
+  it('garde une entrée distincte par position', async () => {
+    const chercher = vi.fn(async (url) => reponseJson(url.includes('marine') ? MARINE : METEO))
+
+    await chercherConditions({ latitude: 43.67, longitude: -1.44 }, chercher, 0)
+    await chercherConditions({ latitude: 44.66, longitude: -1.16 }, chercher, 0)
+
+    expect(chercher).toHaveBeenCalledTimes(4)
+  })
+
+  it('oublie une position dès que la durée est dépassée', async () => {
+    const chercher = vi.fn(async (url) => reponseJson(url.includes('marine') ? MARINE : METEO))
+    const position = { latitude: 43.67, longitude: -1.44 }
+
+    await chercherConditions(position, chercher, 0)
+    await chercherConditions(position, chercher, DUREE_CACHE_MS)
+
+    expect(chercher).toHaveBeenCalledTimes(4)
+  })
+
+  it('garde la réponse cinq minutes, comme le cache du CDN', async () => {
+    const chercher = vi.fn(async (url) => reponseJson(url.includes('marine') ? MARINE : METEO))
+    const position = { latitude: 43.67, longitude: -1.44 }
+
+    await chercherConditions(position, chercher, 0)
+    await chercherConditions(position, chercher, 5 * 60_000)
+
+    expect(chercher).toHaveBeenCalledTimes(2)
   })
 })
