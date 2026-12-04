@@ -8,21 +8,32 @@ const COUCHER_DU_SOLEIL = [17, 18, 19, 20, 21, 22, 22, 21, 20, 19, 18, 17]
 const DUREE_SORTIE_H = 2
 
 const SEUILS = { air_froid_c: 12, air_frais_c: 15, eau_froide_c: 15, eau_fraiche_c: 16, vent_fort_noeuds: 20 }
+const LAVAGE_REGEX = /température maximale de lavage/i
+const SALIN_REGEX = /salin/i
+const ECLAIRAGE_REGEX = /livré avec[\s\S]*éclairage/i
 
-const valeurDe = (produit, libelle) =>
-  produit.caracteristiques.find((caracteristique) => caracteristique.libelle === libelle)?.valeurs[0] ?? null
+const nombreDans = (texte) => (texte == null ? null : Number.parseFloat(texte.replace(',', '.')))
 
-const nombreDans = (texte) => (texte === null ? null : Number.parseFloat(texte.replace(',', '.')))
+/** Vrai si la fiche d'entretien mentionne un milieu salin. */
+export function estExposeAuSel({ conseils, stockage }) {
+  return Boolean((conseils && SALIN_REGEX.test(conseils)) || (stockage && SALIN_REGEX.test(stockage)))
+}
 
 /** Usage du produit déduit de sa fiche. */
 export function usageDe(produit) {
-  const { conseils, stockage, symboles = [] } = produit.entretien
+  const { symboles = [] } = produit.entretien
+  let roule = false
+  let charge = null
+  for (const { libelle, valeurs } of produit.caracteristiques) {
+    if (libelle === 'taille de roue') roule = true
+    else if (libelle === 'charge maximale') charge = valeurs[0]
+  }
   return {
-    roule: valeurDe(produit, 'taille de roue') !== null,
-    charge_kg: nombreDans(valeurDe(produit, 'charge maximale')),
-    lavable: symboles.some((symbole) => /température maximale de lavage/i.test(symbole)),
-    sel: /salin/i.test(`${conseils ?? ''} ${stockage ?? ''}`),
-    eclairage_fourni: produit.details.some(({ texte }) => /livré avec[\s\S]*éclairage/i.test(texte)),
+    roule,
+    charge_kg: nombreDans(charge),
+    lavable: symboles.some((symbole) => LAVAGE_REGEX.test(symbole)),
+    sel: estExposeAuSel(produit.entretien),
+    eclairage_fourni: produit.details.some(({ texte }) => ECLAIRAGE_REGEX.test(texte)),
   }
 }
 
@@ -79,8 +90,11 @@ const REGLES = [
  */
 export function accessoiresDe(produit, conditions) {
   const usage = usageDe(produit)
-  return REGLES.filter((regle) => regle.si(usage, conditions)).map(({ id, valeurs }) => ({
-    id,
-    valeurs: valeurs ? valeurs(usage, conditions) : {},
-  }))
+  const resultat = []
+  for (const regle of REGLES) {
+    if (regle.si(usage, conditions)) {
+      resultat.push({ id: regle.id, valeurs: regle.valeurs ? regle.valeurs(usage, conditions) : {} })
+    }
+  }
+  return resultat
 }
