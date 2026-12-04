@@ -29,3 +29,35 @@
 | **Red Bull** | Relevés réels Chrome `Maj+Échap` (< 300 Mo) sur chaque écran de l'URL déployée | **À faire** | Renseigner la colonne « Mémoire Chrome » dans `docs/memoire.md` et `src/donnees/memoire.js` |
 | **Salvia dev** | Skill `.claude/skills/greenskill-analyser/SKILL.md` dans le dépôt | **Fait** | `.claude/skills/greenskill-analyser/SKILL.md` |
 | **Salvia dev** | 3 passes sur Woovy + démo open source MiniSearch `v7.2.0` + patch + rapport consolidé coût tokens vs gain | **Fait** | `greenskill/RAPPORT.md`, `notre-appli-minuit.md`, `notre-appli-3h.md`, `notre-appli-materiel.md`, `demo-open-source.md`, `minisearch-corrections.patch` |
+
+---
+
+## 2. Grille de contrôle final Qualité avant 7 h (16 points)
+
+*(Design dépose sur la plateforme, Qualité contrôle chaque point.)*
+
+- [ ] **Sujet principal** : URL du site en ligne vérifiée (tous les écrans répondent) + lien dépôt GitHub public.
+- [ ] **Toyota (1/3)** : au moins 20 commits répartis sur toute la nuit et entre les trois membres.
+- [ ] **Toyota (2/3)** : les 3 voyants SonarCloud au vert (Quality Gate `OK`, couverture ≥ 80 %, 0 security hotspot, 0 code smell).
+- [ ] **Toyota (3/3)** : `.github/workflows/appeler-tps-challenge.yml` strictement intact, dépôt public, dernier scan sans régression.
+- [ ] **Decathlon (1/3)** : URL directe vers `#/materiel` testée en ligne (chaussettes + vélo + guide + accessoires + lecture vocale + conseil Débutant / Expert).
+- [ ] **Decathlon (2/3)** : dépôt GitHub complet et à jour.
+- [ ] **Decathlon (3/3)** : `README.md` contenant l'URL déployée, le lien GitHub, les instructions locales, les choix techniques, l'usage de l'IA et les difficultés rencontrées.
+- [ ] **Brandak (1/4)** : lien vers l'appli en ligne (les visuels Brandak doivent être visibles sur l'URL finale).
+- [ ] **Brandak (2/4)** : designs utilisés fournis (images ou liens de partage Brandak) + QR code pointant vers la vraie URL déployée.
+- [ ] **Brandak (3/4)** : note `docs/brandak.md` complète avec captures prises sur le site en ligne.
+- [ ] **Brandak (4/4)** : e-mails des 3 membres transmis avec leur accord.
+- [ ] **Red Bull** : URL du site avec lien « Légèreté » accessible depuis le pied de page + relevés Chrome `Maj+Échap` (< 300 Mo) reportés dans `docs/memoire.md` et `src/donnees/memoire.js`.
+- [ ] **Salvia dev (1/3)** : `.claude/skills/greenskill-analyser/SKILL.md` présent sur `main`.
+- [ ] **Salvia dev (2/3)** : `greenskill/RAPPORT.md` + `greenskill/demo-open-source.md` + `greenskill/minisearch-corrections.patch` présents et vérifiés.
+- [ ] **Salvia dev (3/3)** : format de dépôt vérifié sur la page officielle du défi.
+- [ ] **Test complet sur téléphone** : navigation par onglets, saisie d'une session en 30 s, affichage dans « Mon carnet » et « Espace Surfrider », export CSV, page « Mon matériel ».
+
+---
+
+## 3. Rappel de fin de nuit (gel de 5 h → clôture)
+
+1. Ne jamais merger une PR si `Vérification des pull requests / verification` est rouge.
+2. Toujours fusionner en **« Create a merge commit »** (jamais squash).
+3. Éviter de pousser un commit isolé 2 minutes après un changement d'heure juste avant le dernier batch Toyota (pour ne pas créer une tranche horaire quasi vide qui ferait chuter l'entropie Heijunka).
+4. Après les jurys : révoquer/supprimer les clés API de la nuit (`ANTHROPIC_API_KEY` si dédiée).
