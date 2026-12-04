@@ -4,13 +4,19 @@ import { trouverSpot } from '../../donnees/spots.js'
 const CLE_MEMOIRE = 'woovy.surfeur'
 const DUREE_PAR_DEFAUT_MIN = 60
 
+const FORMAT_HEURE_PARIS = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: 'Europe/Paris',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
+const COMPTEURS_INITIAUX = Object.freeze(
+  Object.fromEntries(Object.keys(COMPTEURS).map((champ) => [champ, 0])),
+)
+
 function heureParis(instant) {
-  return new Intl.DateTimeFormat('fr-FR', {
-    timeZone: 'Europe/Paris',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(instant)
+  return FORMAT_HEURE_PARIS.format(instant)
 }
 
 /** Pseudo, ville et spot de la dernière session, pour ne pas les retaper. */
@@ -43,7 +49,7 @@ export function valeursInitiales(maintenant, memoire) {
     heure_debut: heureParis(debut),
     heure_fin: heureParis(maintenant),
     activite: 'surf',
-    ...Object.fromEntries(Object.keys(COMPTEURS).map((champ) => [champ, 0])),
+    ...COMPTEURS_INITIAUX,
     produits: [],
     produit_autre: '',
     pollutions: [],
