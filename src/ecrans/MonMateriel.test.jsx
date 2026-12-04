@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import MonMateriel from './MonMateriel.jsx'
+import { SECTIONS } from './materiel/Sections.jsx'
 
 // Fin d'après-midi de décembre, froide et pluvieuse, au bord d'une eau à 13 °C.
 const ACTUEL = { heure: '2026-12-04T16:00', air_c: 9, eau_c: 13, vent_noeuds: 22, code_meteo: 61 }
@@ -262,6 +263,24 @@ describe('Mon matériel : Seconde Vie et réparabilité', () => {
     expect(secondeVie().getByText('Rince à l’eau douce après chaque sortie en bord de mer.')).toBeInTheDocument()
     expect(secondeVie().getByText(/Ne pas dépasser le poids maximal/)).toBeInTheDocument()
     expect(secondeVie().queryByText(/kg CO₂e par an/)).not.toBeInTheDocument()
+  })
+
+  it('indique « Non » dans le tableau magasins pour une taille indisponible en ligne', () => {
+    const Magasins = SECTIONS.magasins
+    const produit = {
+      variantes: [
+        {
+          tailles: [
+            { taille: 'S', disponible: true, magasins: 5 },
+            { taille: 'XL', disponible: false, magasins: 2 },
+          ],
+        },
+      ],
+    }
+
+    render(<Magasins produit={produit} choix={{ variante: 0, taille: 'S' }} />)
+
+    expect(within(screen.getByRole('row', { name: /^XL / })).getByText('Non')).toBeInTheDocument()
   })
 })
 

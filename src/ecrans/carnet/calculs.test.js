@@ -55,6 +55,15 @@ describe('bilanCarnet', () => {
     expect(bilan.par_spot_mois).toHaveLength(3)
   })
 
+  it('trie les mois par ordre chronologique quelle que soit l’arrivée des sessions', () => {
+    const bilan = bilanCarnet(
+      [session('2026-10-05', 30), session('2026-12-01', 60), session('2026-09-10', 45)],
+      '2026-12-04',
+    )
+
+    expect(bilan.par_mois.map(({ mois }) => mois)).toEqual(['2026-09', '2026-10', '2026-12'])
+  })
+
   it('laisse de côté les sessions hors des douze derniers mois', () => {
     const bilan = bilanCarnet(
       [session('2025-12-31', 500), session('2026-01-01', 60), session('2026-12-05', 500)],

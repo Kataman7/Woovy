@@ -124,4 +124,17 @@ describe('calculerStatistiques', () => {
     expect(resultat.produits.map(({ code }) => code)).toEqual(['creme_solaire', 'parfum_deodorant'])
     expect(resultat.pollutions.map(({ code }) => code)).toEqual(['algues', 'odeur'])
   })
+
+  it('trie les mois par ordre chronologique quelle que soit l’arrivée des sessions', () => {
+    const resultat = calculerStatistiques(
+      [
+        session({ date_session: '2026-10-05' }),
+        session({ date_session: '2026-12-01' }),
+        session({ date_session: '2026-09-10' }),
+      ],
+      PERIODE,
+    )
+
+    expect(resultat.par_mois.map(({ mois }) => mois)).toEqual(['2026-09', '2026-10', '2026-12'])
+  })
 })
