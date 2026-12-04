@@ -79,6 +79,24 @@ annoncé comme non officiel, compte cinq critères : notice en ligne, au moins
 de lavage, rinçage si l'air salin est cité, restriction d'usage, puis le
 programme Seconde Vie de Decathlon.
 
+## Niveau 3 : confort de lecture
+
+Une barre « Confort de lecture » au-dessus de la fiche (`src/ecrans/materiel/lecture.js`) :
+
+- **Lecture épurée** (bouton à état, `aria-pressed`) : seuls restent le nom, le
+  prix, « Mon choix », le guide des tailles et trois points forts. Image,
+  accroche et autres sections sont masquées.
+- **Taille du texte** : de 100 à 150 % par pas de 25 %. La barre garde sa taille
+  et les textes de la fiche suivent (tailles en `em`).
+- **Écouter le résumé** : synthèse vocale du navigateur en fr-FR. Le résumé est
+  construit à partir des données (nom, marque, prix de la taille choisie, note,
+  trois points forts, usage en surf). Le bouton n'apparaît pas si le navigateur
+  n'a pas de synthèse vocale, et la lecture s'arrête quand on quitte la fiche.
+
+La lecture épurée et la taille du texte sont retenues sur l'appareil
+(`localStorage`, clé `woovy-lecture`). Un réglage abîmé revient aux valeurs par
+défaut.
+
 ## Conseil Débutant / Expert
 
 `POST /api/conseil` (voir [api.md](api.md)) répond avec l'API Claude quand elle

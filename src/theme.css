@@ -769,6 +769,58 @@ a.bouton {
   margin: 0;
 }
 
+/* Taille du texte réglable : dans la fiche, les tailles suivent celle de l'article. */
+.materiel-fiche-produit h2 {
+  font-size: 1.2em;
+}
+
+.materiel-fiche-produit .materiel-gabarit,
+.materiel-fiche-produit .champ-aide {
+  font-size: 0.875em;
+}
+
+.materiel-fiche-produit .materiel-prix strong {
+  font-size: 1.5em;
+}
+
+/* Confort de lecture : boutons à contour, l'état actif est plein. */
+.materiel-lecture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.materiel-lecture-taille {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bouton-secondaire {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--couleur-primaire);
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-primaire);
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+.bouton-secondaire[aria-pressed='true'] {
+  color: var(--couleur-sur-primaire);
+  background: var(--couleur-primaire);
+}
+
+.bouton-secondaire:disabled {
+  color: var(--couleur-texte-discret);
+  border-color: var(--couleur-bordure);
+  cursor: not-allowed;
+}
+
 /* Conditions : cartes de mesures, détails sous la valeur et mention Open-Meteo. */
 .conditions-spot {
   margin-bottom: var(--espace);
