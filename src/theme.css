@@ -961,3 +961,22 @@ a.bouton {
   font-size: 0.875rem;
   color: var(--couleur-texte-discret);
 }
+
+/* Brandak : écran vide illustré. */
+.ecran-vide {
+  justify-items: center;
+  text-align: center;
+}
+
+.ecran-vide h2 {
+  margin: 0;
+}
+
+.ecran-vide img {
+  width: 10rem;
+  height: auto;
+}
+
+.ecran-vide .bouton {
+  justify-self: stretch;
+}
