@@ -23,8 +23,9 @@ Ce rapport présente le skill d'IA **`greenskill-analyser`** conçu par l'équip
 |---|---|---|---:|---:|---:|---|
 | **Woovy — Passe 1 (minuit)** | `spots.js`, `partage/session.js`, `formulaire.js`, `Champ.jsx` | [`notre-appli-minuit.md`](notre-appli-minuit.md) | 6 | 4 | 2 | 141/141 tests verts, 100 % couverture |
 | **Woovy — Passe 2 (nouveaux écrans & API)** | `conditions/calculs.js`, `open-meteo.js`, `statistiques.js`, `carnet/calculs.js`, `partage/produits.js` | [`notre-appli-3h.md`](notre-appli-3h.md) | 7 | 5 | 2 | 592/592 tests verts, 99,9 % couverture, empreintes identiques |
+| **Woovy — Passe 3 (Mon matériel niveaux 2 & 3)** | `partage/seconde-vie.js`, `partage/accessoires.js`, `SecondeVie.jsx` | [`notre-appli-materiel.md`](notre-appli-materiel.md) | 4 | 3 | 1 *(rejeté après mesure)* | 100 % couverture sur les modules touchés, empreintes identiques |
 | **Open source — MiniSearch `v7.2.0`** | `lucaong/minisearch` (`src/**/*.ts`, 2 940 lignes TS, MIT) | [`demo-open-source.md`](demo-open-source.md) & [patch](minisearch-corrections.patch) | 5 | 3 | 2 *(dont 1 rejeté après mesure)* | 165/165 tests Jest verts, `checksumMatch: true` |
-| **Total cumulé** | **2 dépôts réels (JS + TS)** | **3 rapports + 1 patch `git apply`** | **18** | **12** | **6** | **0 régression, 0 vulnérabilité** |
+| **Total cumulé** | **2 dépôts réels (JS + TS)** | **4 rapports + 1 patch `git apply`** | **22** | **15** | **7** | **0 régression, 0 vulnérabilité** |
 
 ---
 
@@ -39,8 +40,10 @@ Ce rapport présente le skill d'IA **`greenskill-analyser`** conçu par l'équip
 | `src/donnees/spots.js` | CPU & Mémoire | Index `Map` et listes figées précalculés au chargement | 145,83 ms *(10 000×)* | 12,23 ms | **−91,6 %** (11,9×) |
 | `partage/session.js` | CPU & Mémoire | Singleton `Intl.DateTimeFormat`, `Set`, closure précalculée | 490,34 ms *(5 000×)* | 45,85 ms | **−90,6 %** (10,7×) |
 | `partage/produits.js` | CPU & Mémoire | Index `Map` par identifiant + `.some()` sans `flatMap` | 21,44 ms *(20 000×)* | 4,17 ms | **−80,6 %** (5,1×) |
+| `partage/seconde-vie.js` | CPU & Mémoire | `maxMagasins`, lavage court-circuit, `estExposeAuSel` sans `usageDe` | 94,01 ms *(30 000×)* | 20,44 ms | **−78,3 %** (4,6×) |
 | `api/_lib/open-meteo.js` | CPU & Mémoire | Entrées/chaînes horaires précalculées + tri ISO sans `localeCompare` | 419,82 ms *(2 000×)* | 210,14 ms | **−49,9 %** (2,0×) |
 | `src/ecrans/carnet/calculs.js` | CPU & Mémoire | Cumul en place sans objets temporaires ni `JSON.stringify` | 131,12 ms *(500×200)* | 72,95 ms | **−44,4 %** (1,8×) |
+| `partage/accessoires.js` | CPU & Mémoire | Regex en constantes, `estExposeAuSel`, boucle unique sans `.filter().map()` | 52,78 ms *(30 000×)* | 42,77 ms | **−19,0 %** (1,23×) |
 | `api/_lib/statistiques.js` | CPU & Mémoire | Clés compteurs précalculées, `Intl.Collator`, cumul sans closure | 143,78 ms *(200×500)* | 117,54 ms | **−18,2 %** (1,2×) |
 | `src/composants/Champ.jsx` | Mémoire DOM | Déduplication mémorisée (`useMemo`) des `<option>` de `<datalist>` | 19 nœuds (2 doublons) | 17 nœuds uniques | **−2 nœuds DOM**, 0 warning React |
 

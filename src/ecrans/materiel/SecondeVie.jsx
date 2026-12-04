@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import {
   carboneParAnnee,
   criteresReparabilite,
@@ -10,9 +11,15 @@ const S = TEXTES.materiel.seconde_vie
 
 /** Indice de durabilité calculé sur la fiche, poids carbone par année d'usage et gestes utiles. */
 export default function SecondeVie({ produit }) {
-  const criteres = criteresReparabilite(produit)
-  const indice = indiceReparabilite(criteres)
-  const carbone = carboneParAnnee(produit)
+  const { criteres, indice, carbone, gestes } = useMemo(() => {
+    const liste = criteresReparabilite(produit)
+    return {
+      criteres: liste,
+      indice: indiceReparabilite(liste),
+      carbone: carboneParAnnee(produit),
+      gestes: gestesDurabilite(produit),
+    }
+  }, [produit])
 
   return (
     <>
@@ -41,7 +48,7 @@ export default function SecondeVie({ produit }) {
       )}
       <h4>{S.gestes}</h4>
       <ul className="materiel-liste">
-        {gestesDurabilite(produit).map(({ id, valeurs }) => (
+        {gestes.map(({ id, valeurs }) => (
           <li key={id}>{remplir(S.gestes_liste[id], valeurs)}</li>
         ))}
       </ul>
