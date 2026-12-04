@@ -114,4 +114,14 @@ describe('calculerStatistiques', () => {
     ])
     expect(resultat.frequentation_moyenne).toMatchObject({ baigneurs: 5, bateaux_voile: 0.3 })
   })
+
+  it('départage à l’ordre alphabétique les codes à égalité de sessions', () => {
+    const resultat = calculerStatistiques(
+      [session({ produits: ['parfum_deodorant', 'creme_solaire'], pollutions: ['odeur', 'algues'] })],
+      PERIODE,
+    )
+
+    expect(resultat.produits.map(({ code }) => code)).toEqual(['creme_solaire', 'parfum_deodorant'])
+    expect(resultat.pollutions.map(({ code }) => code)).toEqual(['algues', 'odeur'])
+  })
 })

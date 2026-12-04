@@ -34,6 +34,9 @@ describe('GraphiqueExposition', () => {
 
     fireEvent.pointerLeave(container.querySelector('.graphique-zone'))
     expect(container.querySelector('.graphique-bulle')).toBeNull()
+
+    fireEvent.pointerDown(cibles[10])
+    expect(container.querySelector('.graphique-bulle')).toHaveTextContent('nov. 202645 min · 1 session')
   })
 
   it('suit la largeur de son conteneur', () => {

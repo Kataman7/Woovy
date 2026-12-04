@@ -106,6 +106,13 @@ describe('EspaceSurfrider', () => {
     expect(within(section).getByText('<b>Plastique</b> partout')).toBeInTheDocument()
   })
 
+  it('affiche un code de pollution inconnu tel quel', async () => {
+    vi.stubGlobal('fetch', repondre(STATISTIQUES, [{ ...SIGNALEMENT, pollutions: ['microplastiques'] }]))
+    render(<EspaceSurfrider />)
+
+    expect(await screen.findByText('microplastiques')).toBeInTheDocument()
+  })
+
   it('l’indique quand il n’y a ni session ni signalement', async () => {
     vi.stubGlobal('fetch', repondre({ ...STATISTIQUES, total_sessions: 0, par_spot: [], par_mois: [], par_spot_mois: [] }, []))
 
