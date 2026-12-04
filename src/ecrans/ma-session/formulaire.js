@@ -1,4 +1,4 @@
-import { COMPTEURS, dateDuJourParis } from '../../../partage/session.js'
+import { ACTIVITES, COMPTEURS, dateDuJourParis } from '../../../partage/session.js'
 import { trouverSpot } from '../../donnees/spots.js'
 
 const CLE_MEMOIRE = 'woovy.surfeur'
@@ -19,19 +19,22 @@ function heureParis(instant) {
   return FORMAT_HEURE_PARIS.format(instant)
 }
 
-/** Pseudo, ville et spot de la dernière session, pour ne pas les retaper. */
+const MEMOIRE_VIDE = Object.freeze({ pseudo: '', ville: '', spot: '', activite: 'surf' })
+
+/** Pseudo, lieu et activité de la dernière session, pour ne pas les ressaisir. */
 export function lireMemoire(stockage) {
   try {
-    const { pseudo = '', ville = '', spot = '' } = JSON.parse(stockage.getItem(CLE_MEMOIRE)) ?? {}
-    return { pseudo, ville, spot }
+    const lu = { ...MEMOIRE_VIDE, ...JSON.parse(stockage.getItem(CLE_MEMOIRE)) }
+    const activite = ACTIVITES.includes(lu.activite) ? lu.activite : MEMOIRE_VIDE.activite
+    return { pseudo: lu.pseudo, ville: lu.ville, spot: lu.spot, activite }
   } catch {
-    return { pseudo: '', ville: '', spot: '' }
+    return { ...MEMOIRE_VIDE }
   }
 }
 
-export function ecrireMemoire(stockage, { pseudo, ville, spot }) {
+export function ecrireMemoire(stockage, { pseudo, ville, spot, activite }) {
   try {
-    stockage.setItem(CLE_MEMOIRE, JSON.stringify({ pseudo, ville, spot }))
+    stockage.setItem(CLE_MEMOIRE, JSON.stringify({ pseudo, ville, spot, activite }))
   } catch {
     // Stockage refusé (navigation privée) : on continue sans mémoire.
   }
@@ -44,11 +47,11 @@ export function ecrireMemoire(stockage, { pseudo, ville, spot }) {
 export function valeursInitiales(maintenant, memoire) {
   const debut = new Date(maintenant.getTime() - DUREE_PAR_DEFAUT_MIN * 60_000)
   return {
+    activite: MEMOIRE_VIDE.activite,
     ...memoire,
     date_session: dateDuJourParis(debut),
     heure_debut: heureParis(debut),
     heure_fin: heureParis(maintenant),
-    activite: 'surf',
     ...COMPTEURS_INITIAUX,
     produits: [],
     produit_autre: '',

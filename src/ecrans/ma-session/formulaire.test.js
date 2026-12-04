@@ -15,27 +15,35 @@ const fauxStockage = (contenu = {}) => ({
   }),
 })
 
+const VIDE = { pseudo: '', ville: '', spot: '', activite: 'surf' }
+
 describe('mémoire du surfeur', () => {
   it('est vide au premier passage', () => {
-    expect(lireMemoire(fauxStockage())).toEqual({ pseudo: '', ville: '', spot: '' })
+    expect(lireMemoire(fauxStockage())).toEqual(VIDE)
   })
 
   it('retrouve ce qui a été écrit, et rien d’autre', () => {
     const stockage = fauxStockage()
 
-    ecrireMemoire(stockage, { pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord', observations: 'privé' })
+    ecrireMemoire(stockage, { pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord', activite: 'paddle', observations: 'privé' })
 
-    expect(lireMemoire(stockage)).toEqual({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord' })
+    expect(lireMemoire(stockage)).toEqual({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord', activite: 'paddle' })
   })
 
   it('complète une mémoire partielle', () => {
     const stockage = fauxStockage({ 'woovy.surfeur': '{"pseudo":"lea"}' })
 
-    expect(lireMemoire(stockage)).toEqual({ pseudo: 'lea', ville: '', spot: '' })
+    expect(lireMemoire(stockage)).toEqual({ ...VIDE, pseudo: 'lea' })
   })
 
   it('ignore un contenu illisible', () => {
-    expect(lireMemoire(fauxStockage({ 'woovy.surfeur': '{cassé' }))).toEqual({ pseudo: '', ville: '', spot: '' })
+    expect(lireMemoire(fauxStockage({ 'woovy.surfeur': '{cassé' }))).toEqual(VIDE)
+  })
+
+  it('ignore une activité inconnue', () => {
+    const stockage = fauxStockage({ 'woovy.surfeur': '{"pseudo":"lea","activite":"luge"}' })
+
+    expect(lireMemoire(stockage)).toEqual({ ...VIDE, pseudo: 'lea' })
   })
 
   it('continue quand le stockage est refusé', () => {
@@ -50,7 +58,11 @@ describe('mémoire du surfeur', () => {
 })
 
 describe('valeursInitiales', () => {
-  const memoire = { pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord' }
+  const memoire = { pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord', activite: 'bodyboard' }
+
+  it('choisit le surf quand la mémoire ne donne pas d’activité', () => {
+    expect(valeursInitiales(new Date(), { pseudo: 'lea', ville: '', spot: '' }).activite).toBe('surf')
+  })
 
   it('préremplit une session qui se termine maintenant, à l’heure de Paris', () => {
     // 3 décembre 2026, 10 h 30 à Paris.
@@ -63,7 +75,7 @@ describe('valeursInitiales', () => {
       date_session: '2026-12-03',
       heure_debut: '09:30',
       heure_fin: '10:30',
-      activite: 'surf',
+      activite: 'bodyboard',
       baigneurs: 0,
       pratiquants_nautiques: 0,
       bateaux_peche: 0,
