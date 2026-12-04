@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { guideTailles, recommanderTaille } from '../../../partage/guide-tailles.js'
 import Champ from '../../composants/Champ.jsx'
 import { TEXTES, remplir } from '../../textes.js'
@@ -37,7 +37,8 @@ function Resultat({ conseil, variante, choix, onChoix }) {
 
 /** Guide des tailles : la mesure du surfeur donne la taille, qu'un bouton reporte dans « Mon choix ». */
 export default function GuideTailles({ produit, choix, onChoix }) {
-  const guide = guideTailles(produit)
+  // Les plages se lisent une fois par produit, pas à chaque chiffre tapé.
+  const guide = useMemo(() => guideTailles(produit), [produit])
   const [mesure, setMesure] = useState('')
 
   return (
