@@ -1,7 +1,9 @@
 name: "Vérification des pull requests"
 
 # Contrôle chaque branche avant sa fusion dans main : la chaîne Toyota, elle,
-# ne s'exécute qu'après la fusion. Ce fichier ne la remplace pas.
+# ne s'exécute qu'après la fusion. Ce fichier ne la remplace pas, il en reprend
+# les mesures (Quality Gate SonarCloud, couverture, vulnérabilités)
+# pour qu'une branche ne fasse jamais rougir main.
 on:
   pull_request:
     branches: [main]
@@ -12,9 +14,14 @@ permissions:
 jobs:
   verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      # Absent pour une pull request venant d'un fork : l'analyse Sonar est alors sautée.
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # historique complet : Sonar distingue le nouveau code
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -30,3 +37,21 @@ jobs:
           --coverage.thresholds.functions=80
       - run: npm run build
       - run: npm audit --audit-level=high
+      - name: Quality Gate SonarCloud de la pull request
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_HOST_URL: https://sonarcloud.io
+        # Mêmes paramètres que la chaîne Toyota (journal de son scan), seul le
+        # chemin du rapport de couverture change. qualitygate.wait fait échouer
+        # l'étape si le Quality Gate est rouge.
+        with:
+          args: >
+            -Dsonar.projectKey=SamiIlyas-Nouicer_Woovy
+            -Dsonar.organization=samiilyas-nouicer
+            -Dsonar.sources=.
+            -Dsonar.exclusions=**/*.min.js,**/vendor/**,**/dist/**,**/node_modules/**,coverage/**,**/dto/**,**/entity/**,**/model/**
+            -Dsonar.coverage.exclusions=**/*.test.*,**/*.spec.*,**/test/**,**/tests/**,coverage/**,**/dto/**,**/entity/**,**/model/**
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+            -Dsonar.qualitygate.wait=true
+
