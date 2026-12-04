@@ -125,6 +125,23 @@ export const TEXTES = {
     irritation_peau: 'Irritation de la peau',
     irritation_yeux: 'Irritation des yeux',
   },
+  carnet: {
+    titre: 'Mon carnet',
+    intro: 'Tes sessions et ton temps passé dans l’eau.',
+    voir: 'Voir mon carnet',
+    sans_pseudo: 'Indique ton pseudo pour retrouver tes sessions.',
+    vide: 'Aucune session pour ce pseudo.',
+    premiere: 'Enregistrer une session',
+    bilan: 'Mon bilan',
+    periode: 'Douze derniers mois',
+    sessions: 'Sessions',
+    temps: 'Temps dans l’eau',
+    spots: 'Spots fréquentés',
+    exposition: 'Mon temps dans l’eau par mois',
+    liste: 'Mes sessions',
+    pollutions: 'Pollution vue',
+    symptomes: 'Symptômes',
+  },
   surfrider: {
     titre: 'Espace Surfrider',
     intro:

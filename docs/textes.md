@@ -124,6 +124,26 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `validation.choix` | Choix non reconnu. |
 | `validation.coordonnee` | Coordonnée invalide. |
 
+## Mon carnet
+
+| Clé | Texte |
+|---|---|
+| `carnet.titre` | Mon carnet |
+| `carnet.intro` | Tes sessions et ton temps passé dans l'eau. |
+| `carnet.voir` | Voir mon carnet |
+| `carnet.sans_pseudo` | Indique ton pseudo pour retrouver tes sessions. |
+| `carnet.vide` | Aucune session pour ce pseudo. |
+| `carnet.premiere` | Enregistrer une session |
+| `carnet.bilan` | Mon bilan |
+| `carnet.periode` | Douze derniers mois |
+| `carnet.sessions` | Sessions |
+| `carnet.temps` | Temps dans l'eau |
+| `carnet.spots` | Spots fréquentés |
+| `carnet.exposition` | Mon temps dans l'eau par mois |
+| `carnet.liste` | Mes sessions |
+| `carnet.pollutions` | Pollution vue |
+| `carnet.symptomes` | Symptômes |
+
 ## Messages du serveur
 
 Renvoyés par les routes `/api` dans le champ `erreur`.
