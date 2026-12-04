@@ -48,4 +48,19 @@ describe('Sécurité et hygiène du code', () => {
       expect(contenu, fichier).not.toMatch(/sk-ant-|eyJhbGciOi/)
     }
   })
+
+  it('respecte les règles absolues du défi Toyota dans package.json, .gitignore et le workflow TPS', () => {
+    const pkg = JSON.parse(readFileSync(resolve(RACINE, 'package.json'), 'utf8'))
+    expect(pkg.scripts.test).toBe('vitest run')
+    expect(pkg.devDependencies.vitest).toBe(pkg.devDependencies['@vitest/coverage-v8'])
+
+    const gitignore = readFileSync(resolve(RACINE, '.gitignore'), 'utf8')
+    expect(gitignore).toContain('.env')
+    expect(gitignore).toContain('.vercel')
+    expect(gitignore).toContain('.claude/worktrees/')
+
+    const workflow = readFileSync(resolve(RACINE, '.github/workflows/appeler-tps-challenge.yml'), 'utf8')
+    expect(workflow).toContain('Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1')
+    expect(workflow).toContain('spyder edn')
+  })
 })
