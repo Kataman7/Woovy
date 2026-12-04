@@ -299,6 +299,14 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.lecture.resume_note` | Noté {note} sur 5 par {avis} clients. |
 | `materiel.lecture.resume_atouts` | Points forts : {atouts}. |
 | `materiel.lecture.resume_surf` | Côté surf : {surf} |
+| `materiel.lecture.resume_conseil` | Conseil pour ton niveau : {texte} |
+| `materiel.conseil.titre` | Conseil pour ton niveau |
+| `materiel.conseil.niveau` | Ton niveau |
+| `materiel.conseil.debutant` | Débutant |
+| `materiel.conseil.expert` | Expert |
+| `materiel.conseil.invitation` | Choisis ton niveau : on t’explique ce produit avec les mots qui te parlent. |
+| `materiel.conseil.source_ia` | Conseil rédigé par l’IA |
+| `materiel.conseil.source_regles` | Conseil du moteur de règles |
 | `materiel.seconde_vie.indice` | Indice de durabilité Woovy : {remplis} critères sur {total} |
 | `materiel.seconde_vie.indice_aide` | Calculé par Woovy d’après la fiche du produit. Ce n’est pas l’indice officiel de réparabilité. |
 | `materiel.seconde_vie.rempli` | oui |
