@@ -2,17 +2,38 @@
 // sessions lues en base. Fonction pure : aucun accès réseau.
 import { COMPTEURS } from '../../partage/session.js'
 
-const comparerTexte = (a, b) => a.localeCompare(b, 'fr')
+const CLES_COMPTEURS = Object.keys(COMPTEURS)
+const COMPARATEUR_FR = new Intl.Collator('fr')
+const comparerTexte = (a, b) => COMPARATEUR_FR.compare(a, b)
+const comparerMois = (a, b) => (a.mois < b.mois ? -1 : 1)
 
-/** Ajoute une session à l'entrée « cle » d'un regroupement, créée au besoin. */
-function cumuler(groupes, cle, creer, minutes) {
-  let entree = groupes.get(cle)
-  if (!entree) {
-    entree = { ...creer(), sessions: 0, minutes: 0 }
-    groupes.set(cle, entree)
-  }
+function ajouterTemps(entree, minutes) {
   entree.sessions += 1
   entree.minutes += minutes
+  return entree
+}
+
+function cumulerMois(groupes, mois, minutes) {
+  const existant = groupes.get(mois)
+  if (existant) return ajouterTemps(existant, minutes)
+  const entree = { mois, sessions: 1, minutes }
+  groupes.set(mois, entree)
+  return entree
+}
+
+function cumulerSpot(groupes, cle, ville, spot, minutes) {
+  const existant = groupes.get(cle)
+  if (existant) return ajouterTemps(existant, minutes)
+  const entree = { ville, spot, latitude: null, longitude: null, sessions: 1, minutes }
+  groupes.set(cle, entree)
+  return entree
+}
+
+function cumulerSpotMois(groupes, cle, ville, spot, mois, minutes) {
+  const existant = groupes.get(cle)
+  if (existant) return ajouterTemps(existant, minutes)
+  const entree = { ville, spot, mois, sessions: 1, minutes }
+  groupes.set(cle, entree)
   return entree
 }
 
@@ -45,26 +66,26 @@ export function calculerStatistiques(sessions, periode) {
   const parSpotMois = new Map()
   const produits = new Map()
   const pollutions = new Map()
-  const frequentation = Object.fromEntries(Object.keys(COMPTEURS).map((cle) => [cle, 0]))
+  const frequentation = Object.fromEntries(CLES_COMPTEURS.map((cle) => [cle, 0]))
   let dureeTotale = 0
 
   for (const session of sessions) {
     const { ville, spot, duree_minutes: minutes } = session
     const mois = session.date_session.slice(0, 7)
-    const cleSpot = JSON.stringify([ville, spot])
+    const cleSpot = `${ville}\0${spot}`
 
     surfeurs.add(session.pseudo)
     dureeTotale += minutes
-    cumuler(parMois, mois, () => ({ mois }), minutes)
-    cumuler(parSpotMois, `${cleSpot}${mois}`, () => ({ ville, spot, mois }), minutes)
-    const entreeSpot = cumuler(parSpot, cleSpot, () => ({ ville, spot, latitude: null, longitude: null }), minutes)
+    cumulerMois(parMois, mois, minutes)
+    cumulerSpotMois(parSpotMois, `${cleSpot}\0${mois}`, ville, spot, mois, minutes)
+    const entreeSpot = cumulerSpot(parSpot, cleSpot, ville, spot, minutes)
     if (entreeSpot.latitude === null && session.latitude != null && session.longitude != null) {
       entreeSpot.latitude = session.latitude
       entreeSpot.longitude = session.longitude
     }
     compterCodes(produits, session.produits)
     compterCodes(pollutions, session.pollutions)
-    for (const cle of Object.keys(frequentation)) frequentation[cle] += session[cle]
+    for (const cle of CLES_COMPTEURS) frequentation[cle] += session[cle]
   }
 
   const total = sessions.length
@@ -77,7 +98,7 @@ export function calculerStatistiques(sessions, periode) {
     surfeurs: surfeurs.size,
     duree_totale_minutes: dureeTotale,
     duree_moyenne_minutes: moyenne(dureeTotale, 0),
-    par_mois: [...parMois.values()].sort((a, b) => comparerTexte(a.mois, b.mois)),
+    par_mois: [...parMois.values()].sort(comparerMois),
     par_spot: [...parSpot.values()].sort(parSessionsPuisNom(libelleSpot)),
     par_spot_mois: [...parSpotMois.values()].sort(
       (a, b) => comparerTexte(a.ville, b.ville) || comparerTexte(a.spot, b.spot) || comparerTexte(a.mois, b.mois),

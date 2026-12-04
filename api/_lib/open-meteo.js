@@ -28,6 +28,12 @@ const VARIABLES_METEO = {
   code_meteo: 'weather_code',
 }
 
+const ENTREES_MARINE = Object.entries(VARIABLES_MARINE)
+const ENTREES_METEO = Object.entries(VARIABLES_METEO)
+const HORAIRE_MARINE = Object.values(VARIABLES_MARINE).join(',')
+const HORAIRE_METEO = Object.values(VARIABLES_METEO).join(',')
+const comparerIso = (a, b) => (a < b ? -1 : 1)
+
 function lireCoordonnee(texte, limite) {
   if (texte === null || texte.trim() === '') return null
   const nombre = Number(texte)
@@ -47,11 +53,11 @@ export function lirePosition(parametres) {
   return valide ? { valide, position: { latitude, longitude } } : { valide, erreurs }
 }
 
-function adresse(base, { latitude, longitude }, variables, extra = {}) {
+function adresse(base, { latitude, longitude }, horaire, extra = {}) {
   const parametres = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
-    hourly: Object.values(variables).join(','),
+    hourly: horaire,
     timezone: 'Europe/Paris',
     forecast_hours: String(NOMBRE_HEURES),
     ...extra,
@@ -62,21 +68,22 @@ function adresse(base, { latitude, longitude }, variables, extra = {}) {
 /** Adresses des deux API Open-Meteo pour une position. */
 export function adressesOpenMeteo(position) {
   return {
-    marine: adresse(URL_MARINE, position, VARIABLES_MARINE),
-    meteo: adresse(URL_METEO, position, VARIABLES_METEO, { wind_speed_unit: 'kn' }),
+    marine: adresse(URL_MARINE, position, HORAIRE_MARINE),
+    meteo: adresse(URL_METEO, position, HORAIRE_METEO, { wind_speed_unit: 'kn' }),
   }
 }
 
 /** Valeurs d'une réponse Open-Meteo rangées par heure : { "2026-12-04T00:00": { vagues_m: 1.5 } }. */
-function indexerParHeure(reponse, variables) {
+function indexerParHeure(reponse, entrees) {
   const horaire = reponse?.hourly ?? {}
+  const temps = horaire.time ?? []
   const index = new Map()
-  for (const [rang, heure] of (horaire.time ?? []).entries()) {
+  for (let rang = 0; rang < temps.length; rang += 1) {
     const valeurs = {}
-    for (const [cle, variable] of Object.entries(variables)) {
+    for (const [cle, variable] of entrees) {
       valeurs[cle] = horaire[variable]?.[rang] ?? null
     }
-    index.set(heure, valeurs)
+    index.set(temps[rang], valeurs)
   }
   return index
 }
@@ -87,9 +94,9 @@ const VIDE = Object.fromEntries(
 
 /** Fusionne les réponses marine et météo heure par heure. */
 export function fusionnerConditions(marine, meteo) {
-  const parMarine = indexerParHeure(marine, VARIABLES_MARINE)
-  const parMeteo = indexerParHeure(meteo, VARIABLES_METEO)
-  const heuresConnues = [...new Set([...parMeteo.keys(), ...parMarine.keys()])].sort((a, b) => a.localeCompare(b))
+  const parMarine = indexerParHeure(marine, ENTREES_MARINE)
+  const parMeteo = indexerParHeure(meteo, ENTREES_METEO)
+  const heuresConnues = [...new Set([...parMeteo.keys(), ...parMarine.keys()])].sort(comparerIso)
 
   const heures = heuresConnues.slice(0, NOMBRE_HEURES).map((heure) => ({
     heure,

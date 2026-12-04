@@ -16,11 +16,21 @@ export function pointCardinal(degres) {
   return POINTS_CARDINAUX[secteur]
 }
 
+const FORMATS_NOMBRE = new Map()
+
+function formateurNombre(decimales) {
+  let formateur = FORMATS_NOMBRE.get(decimales)
+  if (!formateur) {
+    formateur = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: decimales })
+    FORMATS_NOMBRE.set(decimales, formateur)
+  }
+  return formateur
+}
+
 /** Nombre à la française avec son unité : 1.5 → « 1,5 m ». Absent → « Non disponible ». */
 export function formaterMesure(valeur, unite, decimales = 1) {
   if (valeur === null || valeur === undefined) return T.non_disponible
-  const nombre = valeur.toLocaleString('fr-FR', { maximumFractionDigits: decimales })
-  return `${nombre} ${unite}`
+  return `${formateurNombre(decimales).format(valeur)} ${unite}`
 }
 
 /** « 2026-12-04T14:00 » → « 14 h ». */
@@ -43,10 +53,14 @@ const FAMILLES_METEO = [
   [[95, 96, 99], 'orage'],
 ]
 
+const CODES_METEO = new Map(
+  FAMILLES_METEO.flatMap(([codes, cle]) => codes.map((code) => [code, cle])),
+)
+
 /** Code météo → texte : 3 → « Couvert ». */
 export function texteMeteo(code) {
-  const famille = FAMILLES_METEO.find(([codes]) => codes.includes(code))
-  return famille ? T.meteo_codes[famille[1]] : T.non_disponible
+  const cle = CODES_METEO.get(code)
+  return cle ? T.meteo_codes[cle] : T.non_disponible
 }
 
 /** Sens de la marée d'après l'heure en cours et la suivante : « monte », « descend » ou « etale ». */
@@ -60,9 +74,10 @@ export function tendanceMer(heures) {
 
 /** Prochaine pleine ou basse mer dans les heures prévues, ou null. */
 export function prochainExtreme(heures) {
-  const niveaux = heures.map(({ niveau_mer_m: niveau }) => niveau)
-  for (let rang = 1; rang < niveaux.length - 1; rang += 1) {
-    const [avant, ici, apres] = [niveaux[rang - 1], niveaux[rang], niveaux[rang + 1]]
+  for (let rang = 1; rang < heures.length - 1; rang += 1) {
+    const avant = heures[rang - 1].niveau_mer_m
+    const ici = heures[rang].niveau_mer_m
+    const apres = heures[rang + 1].niveau_mer_m
     if (avant == null || ici == null || apres == null) continue
     if (ici >= avant && ici > apres) return { type: 'haute', heure: heures[rang].heure }
     if (ici <= avant && ici < apres) return { type: 'basse', heure: heures[rang].heure }

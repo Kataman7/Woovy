@@ -5,16 +5,19 @@ import catalogue from './produits.json' with { type: 'json' }
 export const CATALOGUE = catalogue
 
 const SEUIL_FICHE_TECHNIQUE = 4
+const PRODUITS_PAR_ID = new Map(CATALOGUE.map((produit) => [produit.id, produit]))
 
 export function trouverProduit(id) {
-  return CATALOGUE.find((produit) => produit.id === id) ?? null
+  return PRODUITS_PAR_ID.get(id) ?? null
 }
 
 export const taillesDe = (produit) => produit.variantes.flatMap((variante) => variante.tailles)
 
+const aUneTaille = (produit, test) => produit.variantes.some((variante) => variante.tailles.some(test))
+
 /** Vrai si le produit se vend par lot (plusieurs pièces par article). */
 export function estVenduParLot(produit) {
-  return taillesDe(produit).some((taille) => taille.quantite_lot > 1)
+  return aUneTaille(produit, (taille) => taille.quantite_lot > 1)
 }
 
 /**
@@ -40,7 +43,7 @@ const A_DES_DONNEES = {
   composants: (produit) => produit.details.length > 0,
   caracteristiques: (produit) => produit.caracteristiques.length > 0,
   atouts: (produit) => produit.atouts.length > 0,
-  magasins: (produit) => taillesDe(produit).some((taille) => taille.magasins > 0),
+  magasins: (produit) => aUneTaille(produit, (taille) => taille.magasins > 0),
   entretien: (produit) => Boolean(produit.entretien.conseils),
   impact: (produit) => produit.impact_co2_kg !== null,
   tests: (produit) => Boolean(produit.tests),
