@@ -21,7 +21,12 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run lint
-      - name: Tests et couverture (80 % minimum)
-        run: npm test -- --coverage --coverage.thresholds.lines=80 --coverage.thresholds.statements=80
+      - name: Tests et couverture (80 % minimum, branches comprises)
+        run: >-
+          npm test -- --coverage
+          --coverage.thresholds.lines=80
+          --coverage.thresholds.statements=80
+          --coverage.thresholds.branches=80
+          --coverage.thresholds.functions=80
       - run: npm run build
       - run: npm audit --audit-level=high
