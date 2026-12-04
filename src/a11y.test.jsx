@@ -3,9 +3,16 @@ import { resolve } from 'node:path'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
+import Conditions from './ecrans/Conditions.jsx'
+import EspaceSurfrider from './ecrans/EspaceSurfrider.jsx'
 import Legerete from './ecrans/Legerete.jsx'
 import MaSession from './ecrans/MaSession.jsx'
+import MonCarnet from './ecrans/MonCarnet.jsx'
 import MonMateriel from './ecrans/MonMateriel.jsx'
+
+vi.mock('./ecrans/surfrider/CarteSpots.jsx', () => ({
+  default: () => <div role="region" aria-label="Carte des spots fréquentés" />,
+}))
 
 const RACINE = resolve(import.meta.dirname, '..')
 
@@ -159,6 +166,89 @@ describe('Accessibilité (a11y)', () => {
 
   it('respecte la hiérarchie de titres et les tableaux sur Légèreté', () => {
     const { container } = render(<Legerete />)
+    verifierHierarchieTitres(container)
+    verifierTableaux(container)
+  })
+
+  it('respecte la hiérarchie de titres et le label spot sur Conditions', async () => {
+    const actuel = {
+      heure: '2026-12-04T14:00',
+      vagues_m: 1.5,
+      vagues_direction: 290,
+      vagues_periode_s: 11,
+      houle_m: 1.4,
+      houle_direction: 290,
+      houle_periode_s: 10,
+      eau_c: 15,
+      niveau_mer_m: 0.6,
+      air_c: 10,
+      vent_noeuds: 8,
+      vent_direction: 120,
+      rafales_noeuds: 10,
+      code_meteo: 0,
+    }
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ actuel, heures: [actuel], source: { nom: 'Open-Meteo', url: 'https://open-meteo.com/' } }),
+    }))
+
+    const { container } = render(<Conditions />)
+    await screen.findByText('Prévision pour 14 h')
+
+    verifierHierarchieTitres(container)
+    expect(screen.getByLabelText('Spot')).toBeInTheDocument()
+  })
+
+  it('respecte la hiérarchie de titres et le formulaire pseudo sur Mon carnet', async () => {
+    localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord' }))
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        sessions: [
+          {
+            id: '1',
+            spot: 'La Nord',
+            ville: 'Hossegor',
+            date_session: '2026-11-20',
+            heure_debut: '08:00',
+            heure_fin: '09:30',
+            duree_minutes: 90,
+            pollutions: [],
+            symptomes: [],
+            observations: null,
+          },
+        ],
+      }),
+    }))
+
+    const { container } = render(<MonCarnet />)
+    await screen.findByRole('heading', { level: 2, name: 'Mon bilan' })
+    await screen.findByRole('table', { name: 'Temps d’exposition par mois' })
+
+    verifierHierarchieTitres(container)
+    verifierTableaux(container)
+    expect(screen.getByLabelText('Pseudo')).toBeInTheDocument()
+  })
+
+  it('respecte la hiérarchie de titres et les tableaux sur Espace Surfrider', async () => {
+    const statistiques = {
+      periode: { du: '2026-01-01', au: '2026-12-04' },
+      total_sessions: 2,
+      surfeurs: 1,
+      duree_totale_minutes: 120,
+      par_mois: [{ mois: '2026-11', sessions: 2, minutes: 120 }],
+      par_spot: [{ ville: 'Hossegor', spot: 'La Nord', latitude: 43.67, longitude: -1.44, sessions: 2, minutes: 120 }],
+      par_spot_mois: [{ ville: 'Hossegor', spot: 'La Nord', mois: '2026-11', sessions: 2, minutes: 120 }],
+    }
+    vi.stubGlobal('fetch', vi.fn(async (url) => ({
+      ok: true,
+      json: async () => (url.startsWith('/api/statistiques') ? statistiques : { signalements: [] }),
+    })))
+
+    const { container } = render(<EspaceSurfrider />)
+    await screen.findByRole('heading', { level: 2, name: 'En chiffres' })
+    await screen.findByRole('table', { name: 'Temps d’exposition par mois' })
+
     verifierHierarchieTitres(container)
     verifierTableaux(container)
   })
