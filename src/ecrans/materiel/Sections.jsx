@@ -1,5 +1,6 @@
 import { TEXTES } from '../../textes.js'
 import Accessoires from './Accessoires.jsx'
+import Avis from './Avis.jsx'
 import Choix from './Choix.jsx'
 import GuideTailles from './GuideTailles.jsx'
 import { ATOUTS_EPURES } from './lecture.js'
@@ -129,6 +130,7 @@ export const SECTIONS = {
   accessoires: Accessoires,
   seconde_vie: SecondeVie,
   atouts: Atouts,
+  avis: Avis,
   caracteristiques: Caracteristiques,
   composants: Composants,
   magasins: Magasins,
