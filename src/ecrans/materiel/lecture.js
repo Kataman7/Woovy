@@ -45,8 +45,8 @@ export function changerTaille(taille, sens) {
 export const sectionsAffichees = (sections, epuree) =>
   epuree ? sections.filter((section) => SECTIONS_EPUREES.has(section)) : sections
 
-/** Résumé du produit à lire à voix haute, pour la couleur et la taille choisies. */
-export function resumeVocal(produit, choix) {
+/** Résumé du produit à lire à voix haute, pour la couleur et la taille choisies, suivi du conseil reçu. */
+export function resumeVocal(produit, choix, conseil = null) {
   const taille = produit.variantes[choix.variante].tailles.find((candidate) => candidate.taille === choix.taille)
   const atouts = produit.atouts.slice(0, ATOUTS_EPURES).map(({ titre, texte }) => `${titre} : ${texte.replace(/\.$/, '')}`)
   const morceaux = [
@@ -55,6 +55,7 @@ export function resumeVocal(produit, choix) {
     remplir(L.resume_note, { note: produit.note.moyenne, avis: produit.note.nombre }),
     atouts.length > 0 ? remplir(L.resume_atouts, { atouts: atouts.join('. ') }) : null,
     produit.usage_surf ? remplir(L.resume_surf, { surf: produit.usage_surf }) : null,
+    conseil ? remplir(L.resume_conseil, { texte: conseil }) : null,
   ]
   return morceaux.filter(Boolean).join(' ')
 }

@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { CATALOGUE } from '../../partage/produits.js'
 import MonMateriel from './MonMateriel.jsx'
 import { SECTIONS } from './materiel/Sections.jsx'
 
@@ -21,6 +22,14 @@ const titresDesSections = () => screen.getAllByRole('heading', { level: 3 }).map
 const choisir = (nom) => fireEvent.click(screen.getByRole('radio', { name: nom }))
 const voirLeVelo = () => choisir('vélo gravel VAN RYSEL')
 const groupe = (nom) => within(screen.getByRole('group', { name: nom }))
+const conseil = () => within(screen.getByRole('heading', { name: 'Conseil pour ton niveau' }).closest('section'))
+
+/** Simule POST /api/conseil ; les autres routes (conditions) ne répondent jamais. */
+const repondreAuConseil = (repondre) => {
+  const appel = vi.fn((url, options) => (url === '/api/conseil' ? repondre(JSON.parse(options.body)) : new Promise(() => {})))
+  vi.stubGlobal('fetch', appel)
+  return appel
+}
 
 describe('Mon matériel : produit vendu par lot', () => {
   it('présente le premier produit avec le gabarit « lot »', () => {
@@ -31,6 +40,7 @@ describe('Mon matériel : produit vendu par lot', () => {
     expect(screen.getByRole('img', { name: 'Chaussettes de sport hautes rs 100 blanche lot de 3' })).toHaveAttribute('loading', 'lazy')
     expect(screen.getByText(/Après la session/)).toBeInTheDocument()
     expect(titresDesSections()).toEqual([
+      'Conseil pour ton niveau',
       'Mon choix',
       'Guide des tailles',
       'Points forts',
@@ -92,6 +102,7 @@ describe('Mon matériel : produit technique', () => {
     expect(screen.getByText('Fiche technique')).toBeInTheDocument()
     expect(screen.getByText(/Pour rejoindre le spot sans voiture/)).toBeInTheDocument()
     expect(titresDesSections()).toEqual([
+      'Conseil pour ton niveau',
       'Mon choix',
       'Guide des tailles',
       'Composants et géométrie',
@@ -295,7 +306,7 @@ describe('Mon matériel : confort de lecture', () => {
     fireEvent.click(epuree)
 
     expect(epuree).toHaveAttribute('aria-pressed', 'true')
-    expect(titresDesSections()).toEqual(['Mon choix', 'Guide des tailles', 'Points forts'])
+    expect(titresDesSections()).toEqual(['Conseil pour ton niveau', 'Mon choix', 'Guide des tailles', 'Points forts'])
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
     expect(screen.queryByText(/Après la session/)).not.toBeInTheDocument()
 
@@ -378,5 +389,87 @@ describe('Mon matériel : confort de lecture', () => {
       unmount()
       expect(speechSynthesis.cancel).toHaveBeenCalledTimes(1)
     })
+
+    it('lit aussi le conseil du niveau choisi', async () => {
+      localStorage.setItem('woovy-niveau', 'expert')
+      repondreAuConseil(() => Promise.resolve(reponse({ texte: 'Vise la taille au-dessus.', source: 'regles', en_cache: false })))
+      render(<MonMateriel />)
+      await conseil().findByText('Vise la taille au-dessus.')
+
+      fireEvent.click(barre().getByRole('button', { name: 'Écouter le résumé' }))
+
+      expect(enonces[0].text).toMatch(/Conseil pour ton niveau : Vise la taille au-dessus\.$/)
+    })
+  })
+})
+
+describe('Mon matériel : conseil selon le niveau', () => {
+  it('invite à choisir un niveau, sans rien demander à l’API', () => {
+    render(<MonMateriel />)
+
+    expect(conseil().getByRole('radio', { name: 'Débutant' })).not.toBeChecked()
+    expect(conseil().getByRole('radio', { name: 'Expert' })).not.toBeChecked()
+    expect(conseil().getByText(/^Choisis ton niveau/)).toBeInTheDocument()
+    expect(fetch).not.toHaveBeenCalledWith('/api/conseil', expect.anything())
+  })
+
+  it('affiche l’état de chargement puis le conseil rédigé par l’IA', async () => {
+    let repondre
+    const appel = repondreAuConseil(() => new Promise((resoudre) => (repondre = resoudre)))
+    render(<MonMateriel />)
+
+    fireEvent.click(conseil().getByRole('radio', { name: 'Débutant' }))
+
+    expect(conseil().getByRole('status')).toHaveTextContent('Chargement…')
+    expect(appel).toHaveBeenCalledWith('/api/conseil', expect.objectContaining({ method: 'POST' }))
+    expect(JSON.parse(appel.mock.calls.at(-1)[1].body)).toEqual({ produit_id: CATALOGUE[0].id, niveau: 'debutant' })
+
+    await act(async () => repondre(reponse({ texte: 'Enfile-les après la session.', source: 'ia', en_cache: true })))
+
+    expect(conseil().getByText('Enfile-les après la session.')).toBeInTheDocument()
+    expect(conseil().getByText('Conseil rédigé par l’IA')).toBeInTheDocument()
+    expect(conseil().queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('affiche le conseil du moteur de règles et retient le niveau pour tous les produits', async () => {
+    const appel = repondreAuConseil((corps) =>
+      Promise.resolve(reponse({ texte: `Conseil expert pour ${corps.produit_id}.`, source: 'regles', en_cache: false })),
+    )
+    const { unmount } = render(<MonMateriel />)
+
+    fireEvent.click(conseil().getByRole('radio', { name: 'Expert' }))
+
+    expect(await conseil().findByText(`Conseil expert pour ${CATALOGUE[0].id}.`)).toBeInTheDocument()
+    expect(conseil().getByText('Conseil du moteur de règles')).toBeInTheDocument()
+    expect(localStorage.getItem('woovy-niveau')).toBe('expert')
+
+    voirLeVelo()
+    expect(await conseil().findByText(`Conseil expert pour ${CATALOGUE[1].id}.`)).toBeInTheDocument()
+
+    unmount()
+    appel.mockClear()
+    render(<MonMateriel />)
+    expect(conseil().getByRole('radio', { name: 'Expert' })).toBeChecked()
+    expect(await conseil().findByText(`Conseil expert pour ${CATALOGUE[0].id}.`)).toBeInTheDocument()
+    expect(appel.mock.calls.filter(([url]) => url === '/api/conseil')).toHaveLength(1)
+  })
+
+  it('signale une erreur et permet de réessayer', async () => {
+    const reponses = [
+      reponse({ erreur: 'Une erreur est survenue. Réessaie dans un instant.' }, false, 500),
+      reponse({ texte: 'Deuxième essai réussi.', source: 'ia', en_cache: false }),
+    ]
+    repondreAuConseil(() => Promise.resolve(reponses.shift()))
+    render(<MonMateriel />)
+
+    fireEvent.click(conseil().getByRole('radio', { name: 'Débutant' }))
+
+    expect(await conseil().findByRole('alert')).toHaveTextContent('Une erreur est survenue. Réessaie dans un instant.')
+    expect(conseil().queryByText(/^Conseil (rédigé|du moteur)/)).not.toBeInTheDocument()
+
+    fireEvent.click(conseil().getByRole('button', { name: 'Réessayer' }))
+
+    expect(await conseil().findByText('Deuxième essai réussi.')).toBeInTheDocument()
+    expect(conseil().queryByRole('alert')).not.toBeInTheDocument()
   })
 })
