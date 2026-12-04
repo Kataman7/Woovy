@@ -36,3 +36,14 @@ soit une vingtaine de Ko au lieu de 1,6 Mo.
 
 Une section sans donnée n'est pas affichée. Un troisième produit ajouté au
 catalogue prend donc sa forme sans toucher au code.
+
+## Conseil Débutant / Expert
+
+`POST /api/conseil` (voir [api.md](api.md)) répond avec l'API Claude quand elle
+est disponible. Sinon, `partage/conseil-regles.js` assemble le conseil à partir
+des données du produit, jamais de son nom :
+
+| Niveau | Règles, dans l'ordre (une règle sans donnée est sautée) |
+|---|---|
+| `debutant` | usage en surf, niveau de pratique (« débutant », « tous niveaux » ou « confirmé »), restriction d'usage, notice, première consigne d'entretien |
+| `expert` | trois points forts au plus, consigne contre le sel (celle du catalogue s'il en parle), lot de plusieurs pièces, garantie |
