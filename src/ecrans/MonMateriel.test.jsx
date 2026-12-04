@@ -240,6 +240,7 @@ describe('Mon matériel : accessoires pour le spot', () => {
 
     fireEvent.change(accessoires().getByLabelText('Spot'), { target: { value: '1' } })
     expect(fetch).toHaveBeenCalledTimes(2)
+    expect(await accessoires().findByText(/Conditions indisponibles/)).toBeInTheDocument()
   })
 })
 
