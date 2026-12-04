@@ -12,23 +12,23 @@ Ce document recense les mesures de poids du build et d'empreinte mémoire de
 
 ## 1. Empreinte du build de production (`npm run build`)
 
-- **Date du relevé** : 4 décembre 2026 (01h08)
+- **Date du relevé** : 4 décembre 2026 (01h40)
 - **Dépendances runtime** : 4 (`react`, `react-dom`, `leaflet` chargé en lazy, `@supabase/supabase-js` serveur uniquement)
 - **Socle initial chargé au démarrage** :
   - `index.html` : 0,73 Ko (0,44 Ko gzip)
-  - `index.css` : 9,40 Ko (2,26 Ko gzip)
-  - `index.js` : 227,93 Ko (72,34 Ko gzip)
-  - **Total initial** : **238,06 Ko brut / 75,04 Ko gzip**
+  - `index.css` : 13,06 Ko (2,73 Ko gzip)
+  - `index.js` : 230,46 Ko (73,49 Ko gzip)
+  - **Total initial** : **244,25 Ko brut / 76,66 Ko gzip**
 
 ### Détail par écran (découpage `React.lazy`)
 
 | Écran | Chunk(s) chargé(s) à la demande | Taille brute | Taille gzip | Mémoire Chrome (`Maj+Échap`) | Part des 300 Mo |
 |---|---|---:|---:|---:|---:|
-| Ma session | `MaSession.js` | 11,87 Ko | 4,47 Ko | Non mesuré | — |
-| Espace Surfrider | `EspaceSurfrider.js` + `GraphiqueExposition.js` + `CarteSpots.js` + `CarteSpots.css` | 174,41 Ko | 53,77 Ko | Non mesuré | — |
-| Conditions | `Conditions.js` | 0,17 Ko | 0,15 Ko | Non mesuré | — |
-| Mon carnet | `MonCarnet.js` | 0,16 Ko | 0,15 Ko | Non mesuré | — |
-| Mon matériel | `MonMateriel.js` | 0,16 Ko | 0,15 Ko | Non mesuré | — |
+| Ma session | `MaSession.js` + `formulaire.js` | 11,78 Ko | 4,72 Ko | Non mesuré | — |
+| Espace Surfrider | `EspaceSurfrider.js` + `GraphiqueExposition.js` + `CarteSpots.js` + `CarteSpots.css` | 172,70 Ko | 53,03 Ko | Non mesuré | — |
+| Conditions | `Conditions.js` | 4,01 Ko | 1,78 Ko | Non mesuré | — |
+| Mon carnet | `MonCarnet.js` | 4,68 Ko | 1,84 Ko | Non mesuré | — |
+| Mon matériel | `MonMateriel.js` | 24,38 Ko | 8,34 Ko | Non mesuré | — |
 | Légèreté | `Legerete.js` | 5,09 Ko | 1,92 Ko | Non mesuré | — |
 
 ---
