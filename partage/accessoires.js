@@ -12,7 +12,10 @@ const LAVAGE_REGEX = /température maximale de lavage/i
 const SALIN_REGEX = /salin/i
 const ECLAIRAGE_REGEX = /livré avec[\s\S]*éclairage/i
 
-const nombreDans = (texte) => (texte == null ? null : Number.parseFloat(texte.replace(',', '.')))
+const valeurDe = (produit, libelle) =>
+  produit.caracteristiques.find((caracteristique) => caracteristique.libelle === libelle)?.valeurs[0] ?? null
+
+const nombreDans = (texte) => (texte === null ? null : Number.parseFloat(texte.replace(',', '.')))
 
 /** Vrai si la fiche d'entretien mentionne un milieu salin. */
 export function estExposeAuSel({ conseils, stockage }) {
@@ -22,15 +25,9 @@ export function estExposeAuSel({ conseils, stockage }) {
 /** Usage du produit déduit de sa fiche. */
 export function usageDe(produit) {
   const { symboles = [] } = produit.entretien
-  let roule = false
-  let charge = null
-  for (const { libelle, valeurs } of produit.caracteristiques) {
-    if (libelle === 'taille de roue') roule = true
-    else if (libelle === 'charge maximale') charge = valeurs[0]
-  }
   return {
-    roule,
-    charge_kg: nombreDans(charge),
+    roule: valeurDe(produit, 'taille de roue') !== null,
+    charge_kg: nombreDans(valeurDe(produit, 'charge maximale')),
     lavable: symboles.some((symbole) => LAVAGE_REGEX.test(symbole)),
     sel: estExposeAuSel(produit.entretien),
     eclairage_fourni: produit.details.some(({ texte }) => ECLAIRAGE_REGEX.test(texte)),
