@@ -48,7 +48,7 @@ describe('lireFiltreStatistiques', () => {
     expect(lireFiltreStatistiques(params(`du=2026-02-30&ville=${'x'.repeat(81)}`), MAINTENANT)).toEqual({
       valide: false,
       filtre: null,
-      erreurs: { du: 'Date attendue au format AAAA-MM-JJ.', ville: 'Ce texte est trop long.' },
+      erreurs: { du: 'Écris la date au format AAAA-MM-JJ.', ville: 'Ce texte est trop long.' },
     })
     expect(lireFiltreStatistiques(params('du=2026-05-01&au=2026-04-01'), MAINTENANT).erreurs).toEqual({
       du: 'La date de début doit précéder la date de fin.',

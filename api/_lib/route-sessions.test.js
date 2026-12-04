@@ -61,7 +61,7 @@ describe('POST /api/sessions', () => {
       erreur: 'Certains champs sont invalides.',
       champs: {
         spot: 'Oups, il manque ce champ.',
-        heure_fin: 'Heure attendue au format HH:MM.',
+        heure_fin: "Écris l'heure au format HH:MM.",
       },
     })
     expect(obtenirClient).not.toHaveBeenCalled()
@@ -115,10 +115,10 @@ describe('GET /api/sessions', () => {
 
   it.each([
     ['', { pseudo: 'Oups, il manque ce champ.' }],
-    ['?pseudo=a', { pseudo: 'Le pseudo doit compter entre 2 et 30 caractères.' }],
-    ['?pseudo=lea&limite=0', { limite: 'Nombre entier positif attendu.' }],
-    ['?pseudo=lea&limite=201', { limite: 'Nombre entier positif attendu.' }],
-    ['?pseudo=lea&limite=dix', { limite: 'Nombre entier positif attendu.' }],
+    ['?pseudo=a', { pseudo: 'Ton pseudo doit faire entre 2 et 30 caractères.' }],
+    ['?pseudo=lea&limite=0', { limite: 'Entre un nombre entier positif.' }],
+    ['?pseudo=lea&limite=201', { limite: 'Entre un nombre entier positif.' }],
+    ['?pseudo=lea&limite=dix', { limite: 'Entre un nombre entier positif.' }],
   ])('répond 400 pour « %s »', async (recherche, champs) => {
     const reponse = await lire(recherche)
 

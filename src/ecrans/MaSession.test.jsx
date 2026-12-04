@@ -6,7 +6,7 @@ const reponseJson = (corps, statut) =>
   new Response(JSON.stringify(corps), { status: statut, headers: { 'Content-Type': 'application/json' } })
 
 const saisir = (libelle, valeur) => fireEvent.change(screen.getByLabelText(libelle), { target: { value: valeur } })
-const MERCI = 'Merci ! Ta session est envoyée à Surfrider. Chaque réponse compte pour l’océan.'
+const MERCI = 'Merci ! Ta session est bien envoyée à Surfrider. Chaque réponse aide l’océan.'
 const enregistrer = () => fireEvent.click(screen.getByRole('button', { name: 'Enregistrer ma session' }))
 
 function remplirIdentite() {
@@ -65,7 +65,7 @@ describe('Ma session', () => {
 
     enregistrer()
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Vérifie les champs signalés.')
+    expect(screen.getByRole('alert')).toHaveTextContent('Vérifie les champs marqués.')
     const pseudo = screen.getByLabelText('Pseudo')
     expect(pseudo).toHaveAttribute('aria-invalid', 'true')
     expect(pseudo).toHaveAccessibleDescription(/Oups, il manque ce champ\./)
@@ -145,7 +145,7 @@ describe('Ma session', () => {
 
     enregistrer()
 
-    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Une erreur est survenue. Réessaie dans un instant.'))
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Un souci est survenu. Réessaie dans un instant.'))
   })
 
   it('suggère les villes et les spots connus', () => {

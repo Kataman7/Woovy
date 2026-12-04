@@ -63,7 +63,7 @@ describe('appelerApi', () => {
     const erreur = await appelerApi('/api/conditions').catch((e) => e)
 
     expect(erreur).toMatchObject({
-      message: 'Une erreur est survenue. Réessaie dans un instant.',
+      message: 'Un souci est survenu. Réessaie dans un instant.',
       statut: 502,
       champs: {},
     })
