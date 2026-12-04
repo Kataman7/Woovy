@@ -252,4 +252,15 @@ describe('Accessibilité (a11y)', () => {
     verifierHierarchieTitres(container)
     verifierTableaux(container)
   })
+
+  it('expose les repères ARIA principaux et le lien d’évitement sur App', async () => {
+    render(<App />)
+    await screen.findByRole('heading', { level: 1 })
+
+    expect(screen.getByRole('banner')).toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'contenu')
+    expect(screen.getByRole('navigation', { name: 'Navigation principale' })).toBeInTheDocument()
+    expect(screen.getByRole('contentinfo', { name: 'Pied de page' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Aller au contenu' })).toHaveAttribute('href', '#contenu')
+  })
 })
