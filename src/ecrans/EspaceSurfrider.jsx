@@ -1,4 +1,5 @@
 import { Suspense, lazy, useMemo } from 'react'
+import EtatChargement from '../composants/EtatChargement.jsx'
 import { TEXTES } from '../textes.js'
 import { formaterNombre, formaterTemps, libelleDate } from './surfrider/calculs.js'
 import Signalements from './surfrider/Signalements.jsx'
@@ -88,15 +89,7 @@ export default function EspaceSurfrider() {
         <span className="intro">{T.export_aide}</span>
       </p>
 
-      {phase === 'chargement' && <p role="status">{TEXTES.appli.chargement}</p>}
-      {phase === 'erreur' && (
-        <div className="message message-erreur" role="alert">
-          <p>{message}</p>
-          <button type="button" className="bouton" onClick={recharger}>
-            {TEXTES.appli.reessayer}
-          </button>
-        </div>
-      )}
+      <EtatChargement phase={phase} message={message} recharger={recharger} />
       {phase === 'pret' && <Tableau statistiques={statistiques} signalements={signalements} />}
     </section>
   )
