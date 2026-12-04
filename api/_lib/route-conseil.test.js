@@ -105,6 +105,17 @@ describe('POST /api/conseil', () => {
     expect((await (await demander({ produit_id: VELO.id, niveau: 'expert' })).json()).source).toBe('regles')
   })
 
+  it('répond avec Claude sans enregistrer en base si Supabase est absent', async () => {
+    obtenirClient.mockImplementationOnce(() => {
+      throw new Error('Variables SUPABASE_URL et SUPABASE_SECRET_KEY manquantes.')
+    })
+
+    const reponse = await demander({ produit_id: VELO.id, niveau: 'expert' })
+
+    await expect(reponse.json()).resolves.toMatchObject({ texte: 'Conseil de Claude.', source: 'ia', en_cache: false })
+    expect(enregistrerConseil).not.toHaveBeenCalled()
+  })
+
   it('répond 400 pour un produit inconnu ou un niveau invalide', async () => {
     const reponse = await demander({ produit_id: 'planche', niveau: 'moyen' })
 
