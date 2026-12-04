@@ -44,6 +44,7 @@ describe('Mon matériel : produit vendu par lot', () => {
       'Mon choix',
       'Guide des tailles',
       'Points forts',
+      'Avis clients',
       'Accessoires pour ton spot',
       'Caractéristiques',
       'Entretien',
@@ -108,6 +109,7 @@ describe('Mon matériel : produit technique', () => {
       'Composants et géométrie',
       'Caractéristiques',
       'Points forts',
+      'Avis clients',
       'Disponibilité en magasin et à l’atelier',
       'Accessoires pour ton spot',
       'Entretien',
@@ -472,5 +474,66 @@ describe('Mon matériel : conseil selon le niveau', () => {
 
     expect(await conseil().findByText('Deuxième essai réussi.')).toBeInTheDocument()
     expect(conseil().queryByRole('alert')).not.toBeInTheDocument()
+  })
+})
+
+describe('Mon matériel : avis clients', () => {
+  const avis = () => within(screen.getByRole('heading', { name: 'Avis clients' }).closest('section'))
+  const ordre = () => within(avis().getByRole('list', { name: 'Avis classés' })).getAllByRole('listitem')
+  const choisirTri = (nom) => fireEvent.click(avis().getByRole('radio', { name: nom }))
+
+  it('signale des avis de démonstration et les thèmes qui reviennent', () => {
+    render(<MonMateriel />)
+
+    expect(avis().getByText(/^Avis de démonstration, rédigés par l’équipe Woovy/)).toBeInTheDocument()
+    expect(avis().getByRole('heading', { level: 4, name: 'Ce qui revient le plus' })).toBeInTheDocument()
+    expect(avis().getByText('Bord de mer (4)')).toBeInTheDocument()
+    expect(ordre()).toHaveLength(6)
+  })
+
+  it('montre les plus récents sans niveau choisi, et invite à choisir un niveau', () => {
+    render(<MonMateriel />)
+
+    expect(avis().getByRole('radio', { name: 'Pour mon niveau' })).toBeDisabled()
+    expect(avis().getByRole('radio', { name: 'Plus récents' })).toBeChecked()
+    expect(avis().getByText(/^Choisis ton niveau dans « Conseil pour ton niveau »/)).toBeInTheDocument()
+    expect(ordre()[0]).toHaveTextContent('Tige haute appréciable')
+    expect(ordre()[0]).toHaveTextContent('4 sur 5 · Surfeur confirmé · 28 novembre 2026')
+    expect(avis().queryByText(/^Pourquoi ici/)).not.toBeInTheDocument()
+  })
+
+  it('remonte les avis utiles au niveau choisi, avec la raison', () => {
+    localStorage.setItem('woovy-niveau', 'debutant')
+    render(<MonMateriel />)
+
+    expect(avis().getByRole('radio', { name: 'Pour mon niveau' })).toBeChecked()
+    expect(ordre()[0]).toHaveTextContent('Je débute le surf')
+    expect(ordre()[0]).toHaveTextContent(
+      'Pourquoi ici : parle de la prise en main, parle de la taille, parle du confort, auteur de ton niveau, vécu en bord de mer, avis récent.',
+    )
+
+    fireEvent.click(conseil().getByRole('radio', { name: 'Expert' }))
+
+    expect(ordre()[0]).toHaveTextContent('Tige haute appréciable')
+    expect(ordre()[0]).toHaveTextContent('Pourquoi ici : détails techniques, parle de la solidité')
+  })
+
+  it('trie par note basse puis revient au tri par niveau', () => {
+    localStorage.setItem('woovy-niveau', 'expert')
+    render(<MonMateriel />)
+
+    choisirTri('Notes basses d’abord')
+    expect(ordre()[0]).toHaveTextContent('Le sable se coince')
+    expect(avis().queryByText(/^Pourquoi ici/)).not.toBeInTheDocument()
+
+    choisirTri('Pour mon niveau')
+    expect(ordre()[0]).toHaveTextContent('Tige haute appréciable')
+  })
+
+  it('n’apparaît pas en lecture épurée', () => {
+    render(<MonMateriel />)
+    fireEvent.click(screen.getByRole('button', { name: 'Lecture épurée' }))
+
+    expect(screen.queryByRole('heading', { name: 'Avis clients' })).not.toBeInTheDocument()
   })
 })

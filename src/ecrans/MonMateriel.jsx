@@ -73,7 +73,7 @@ function Fiche({ produit, preferences, onPreferences, niveau, onNiveau }) {
           return (
             <section key={section} aria-labelledby={`titre-${section}`}>
               <h3 id={`titre-${section}`}>{T.sections[section]}</h3>
-              <Contenu produit={produit} choix={choix} onChoix={choisir} epuree={preferences.epuree} />
+              <Contenu produit={produit} choix={choix} onChoix={choisir} epuree={preferences.epuree} niveau={niveau} />
             </section>
           )
         })}

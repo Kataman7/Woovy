@@ -704,6 +704,36 @@ a.bouton {
   white-space: pre-line;
 }
 
+.materiel-avis-demo {
+  border-left: 4px solid var(--couleur-accent);
+}
+
+.materiel-avis {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.materiel-avis li {
+  padding: 0.75rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.materiel-avis-entete {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  color: var(--couleur-texte-discret);
+}
+
+.materiel-avis-etoiles {
+  letter-spacing: 0.1em;
+  color: var(--couleur-primaire);
+}
+
 .materiel-fiche {
   display: grid;
   gap: 0;

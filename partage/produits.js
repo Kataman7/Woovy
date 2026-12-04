@@ -2,6 +2,7 @@
 // Le gabarit et ses sections se déduisent des données, jamais du nom du produit.
 import catalogue from './produits.json' with { type: 'json' }
 import { accessoiresDe } from './accessoires.js'
+import { avisDe } from './avis.js'
 import { guideTailles } from './guide-tailles.js'
 import { aDesDonneesSecondeVie } from './seconde-vie.js'
 
@@ -42,14 +43,15 @@ const SECTIONS = {
     'composants',
     'caracteristiques',
     'atouts',
+    'avis',
     'magasins',
     'accessoires',
     'entretien',
     'seconde_vie',
     'tests',
   ],
-  lot: ['choix', 'guide', 'atouts', 'accessoires', 'caracteristiques', 'entretien', 'seconde_vie', 'impact', 'tests'],
-  simple: ['choix', 'guide', 'atouts', 'accessoires', 'caracteristiques', 'entretien', 'seconde_vie', 'tests'],
+  lot: ['choix', 'guide', 'atouts', 'avis', 'accessoires', 'caracteristiques', 'entretien', 'seconde_vie', 'impact', 'tests'],
+  simple: ['choix', 'guide', 'atouts', 'avis', 'accessoires', 'caracteristiques', 'entretien', 'seconde_vie', 'tests'],
 }
 
 const A_DES_DONNEES = {
@@ -60,6 +62,7 @@ const A_DES_DONNEES = {
   composants: (produit) => produit.details.length > 0,
   caracteristiques: (produit) => produit.caracteristiques.length > 0,
   atouts: (produit) => produit.atouts.length > 0,
+  avis: (produit) => avisDe(produit.id).length > 0,
   magasins: (produit) => aUneTaille(produit, (taille) => taille.magasins > 0),
   entretien: (produit) => Boolean(produit.entretien.conseils),
   impact: (produit) => produit.impact_co2_kg !== null,
