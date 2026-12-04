@@ -595,8 +595,17 @@ a.bouton {
 }
 
 /* Conditions : cartes de mesures, détails sous la valeur et mention Open-Meteo. */
+.conditions-spot {
+  margin-bottom: var(--espace);
+}
+
 .conditions-cartes {
   margin-bottom: var(--espace);
+}
+
+/* La marée a le texte le plus long : sa carte prend toute la largeur. */
+.conditions-cartes > div:last-child {
+  grid-column: 1 / -1;
 }
 
 .chiffres .conditions-detail {

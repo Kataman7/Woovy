@@ -44,7 +44,7 @@ export default function Conditions() {
       <h1 id="titre-ecran">{T.titre}</h1>
       <p className="intro">{T.intro}</p>
 
-      <div className="champ">
+      <div className="champ conditions-spot">
         <label htmlFor={idSpot}>{T.choix_spot}</label>
         <select id={idSpot} value={SPOTS.indexOf(spot)} onChange={(evenement) => setSpot(SPOTS[evenement.target.value])}>
           {SPOTS.map((connu, rang) => (
