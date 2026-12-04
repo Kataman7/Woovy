@@ -1,17 +1,27 @@
-/* Thème Woovy. Toutes les couleurs de l'appli viennent de ces variables. */
+/* Thème Woovy, aux couleurs du pack Brandak (docs/brandak.md).
+   Toutes les couleurs de l'appli viennent de ces variables ; les nuances sont
+   des mélanges des quatre couleurs du pack avec le blanc.
+   Contrastes (WCAG AA) : texte foncé sur jaune (12,8:1) et sur bleu clair
+   (10,4:1) ; blanc sur violet (4,3:1) seulement en gras de 19 px ou plus. */
 :root {
-  --couleur-fond: #f4f8fa;
-  --couleur-surface: #ffffff;
-  --couleur-texte: #0d2233;
-  --couleur-texte-discret: #44586a;
-  --couleur-primaire: #0b4f6c;
-  --couleur-primaire-fonce: #083a50;
-  --couleur-sur-primaire: #ffffff;
-  --couleur-accent: #f2a541;
-  --couleur-bordure: #c9d6de;
+  --couleur-primaire: #7e64e8;
+  --couleur-accent: #fbe265;
+  --couleur-secondaire: #60dcfb;
+  --couleur-texte: #1b1b3a;
+  --couleur-blanc: #ffffff;
+
+  --couleur-fond: color-mix(in srgb, var(--couleur-primaire) 5%, var(--couleur-blanc));
+  --couleur-surface: var(--couleur-blanc);
+  --couleur-texte-discret: color-mix(in srgb, var(--couleur-texte) 78%, var(--couleur-blanc));
+  /* Violet assombri pour le texte et les liens sur fond clair (6,5:1). */
+  --couleur-primaire-fonce: color-mix(in srgb, var(--couleur-primaire) 70%, var(--couleur-texte));
+  --couleur-sur-primaire: var(--couleur-blanc);
+  --couleur-sur-accent: var(--couleur-texte);
+  --couleur-bordure: color-mix(in srgb, var(--couleur-primaire) 28%, var(--couleur-blanc));
   --couleur-erreur: #a4161a;
   --couleur-succes: #1b6b3a;
-  --couleur-focus: #b3541e;
+  --couleur-focus: var(--couleur-texte);
+  --texte-sur-primaire: 1.1875rem;
 
   --police: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --rayon: 0.75rem;
@@ -44,7 +54,7 @@ body {
 }
 
 a {
-  color: var(--couleur-primaire);
+  color: var(--couleur-primaire-fonce);
 }
 
 :focus-visible {
@@ -89,8 +99,12 @@ h1 {
 }
 
 .entete a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--couleur-sur-primaire);
-  padding: 0.5rem 0;
+  font-size: var(--texte-sur-primaire);
+  font-weight: 700;
 }
 
 .entete :focus-visible {
@@ -98,7 +112,7 @@ h1 {
 }
 
 .entete a[aria-current='page'] {
-  font-weight: 700;
+  text-decoration-color: var(--couleur-accent);
   text-decoration-thickness: 3px;
 }
 
@@ -163,6 +177,13 @@ main:focus {
   color: var(--couleur-primaire-fonce);
   font-weight: 700;
   border-top-color: var(--couleur-primaire);
+}
+
+.pied a,
+.conditions-source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 .intro {
@@ -259,6 +280,7 @@ main:focus {
   min-height: 3rem;
   padding: 0.75rem 1rem;
   font: inherit;
+  font-size: var(--texte-sur-primaire);
   font-weight: 700;
   color: var(--couleur-sur-primaire);
   background: var(--couleur-primaire);
@@ -391,8 +413,8 @@ main:focus {
 
 /* Espace Surfrider */
 :root {
-  --couleur-donnee: #1a7aa3;
-  --couleur-grille: #e2e9ee;
+  --couleur-donnee: var(--couleur-primaire);
+  --couleur-grille: color-mix(in srgb, var(--couleur-primaire) 12%, var(--couleur-blanc));
 }
 
 h2 {
@@ -510,7 +532,7 @@ a.bouton {
 }
 
 .graphique-barre.est-survolee {
-  fill: var(--couleur-primaire);
+  fill: var(--couleur-primaire-fonce);
 }
 
 .graphique-cible {
@@ -529,7 +551,7 @@ a.bouton {
   background: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon);
-  box-shadow: 0 2px 6px rgb(13 34 51 / 0.15);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--couleur-texte) 15%, transparent);
   pointer-events: none;
 }
 
@@ -538,7 +560,7 @@ a.bouton {
   display: flex;
   align-items: center;
   cursor: pointer;
-  color: var(--couleur-primaire);
+  color: var(--couleur-primaire-fonce);
   font-weight: 600;
 }
 
@@ -600,8 +622,8 @@ a.bouton {
   padding: 0.125rem 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--couleur-primaire-fonce);
-  background: var(--couleur-fond);
+  color: var(--couleur-sur-accent);
+  background: color-mix(in srgb, var(--couleur-secondaire) 30%, var(--couleur-blanc));
   border: 1px solid var(--couleur-bordure);
   border-radius: 999px;
 }
@@ -651,13 +673,13 @@ a.bouton {
   padding: 0.125rem 0.625rem;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--couleur-sur-primaire);
-  background: var(--couleur-primaire);
+  color: var(--couleur-sur-accent);
+  background: var(--couleur-secondaire);
   border-radius: 1rem;
 }
 
 .gabarit-technique .materiel-gabarit {
-  color: var(--couleur-texte);
+  color: var(--couleur-sur-accent);
   background: var(--couleur-accent);
 }
 
@@ -803,7 +825,7 @@ a.bouton {
   padding: 0.5rem 0.75rem;
   font: inherit;
   font-weight: 700;
-  color: var(--couleur-primaire);
+  color: var(--couleur-primaire-fonce);
   background: var(--couleur-surface);
   border: 2px solid var(--couleur-primaire);
   border-radius: var(--rayon);
@@ -811,8 +833,8 @@ a.bouton {
 }
 
 .bouton-secondaire[aria-pressed='true'] {
-  color: var(--couleur-sur-primaire);
-  background: var(--couleur-primaire);
+  color: var(--couleur-sur-accent);
+  background: var(--couleur-secondaire);
 }
 
 .bouton-secondaire:disabled {
