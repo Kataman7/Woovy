@@ -13,7 +13,6 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `appli.erreur` | Une erreur est survenue. Réessaie dans un instant. |
 | `appli.reessayer` | Réessayer |
 | `appli.aller_au_contenu` | Aller au contenu |
-| `appli.bientot` | Cet écran arrive bientôt. |
 
 ## Navigation
 
@@ -123,6 +122,26 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `validation.entier` | Nombre entier positif attendu. |
 | `validation.choix` | Choix non reconnu. |
 | `validation.coordonnee` | Coordonnée invalide. |
+
+## Mon carnet
+
+| Clé | Texte |
+|---|---|
+| `carnet.titre` | Mon carnet |
+| `carnet.intro` | Tes sessions et ton temps passé dans l'eau. |
+| `carnet.voir` | Voir mon carnet |
+| `carnet.sans_pseudo` | Indique ton pseudo pour retrouver tes sessions. |
+| `carnet.vide` | Aucune session pour ce pseudo. |
+| `carnet.premiere` | Enregistrer une session |
+| `carnet.bilan` | Mon bilan |
+| `carnet.periode` | Douze derniers mois |
+| `carnet.sessions` | Sessions |
+| `carnet.temps` | Temps dans l'eau |
+| `carnet.spots` | Spots fréquentés |
+| `carnet.exposition` | Mon temps dans l'eau par mois |
+| `carnet.liste` | Mes sessions |
+| `carnet.pollutions` | Pollution vue |
+| `carnet.symptomes` | Symptômes |
 
 ## Mon matériel
 
@@ -251,7 +270,3 @@ point cardinal d'où viennent la houle ou le vent, puis les degrés : « ONO (29
 
 Mention obligatoire partout où des conditions sont affichées :
 « Weather data by Open-Meteo.com », avec un lien vers https://open-meteo.com/.
-
-## Mon matériel, Mon carnet
-
-À compléter au début de chaque écran (étapes 2 à 5 du plan).
