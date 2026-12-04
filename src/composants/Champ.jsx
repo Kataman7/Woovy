@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useMemo } from 'react'
 
 /**
  * Champ de formulaire : libellé, saisie, aide et message d'erreur reliés pour
@@ -9,6 +9,10 @@ export default function Champ({ libelle, aide, erreur, suggestions, multiligne =
   const idAide = aide ? `${id}-aide` : undefined
   const idErreur = erreur ? `${id}-erreur` : undefined
   const idListe = suggestions ? `${id}-liste` : undefined
+  const suggestionsUniques = useMemo(
+    () => (suggestions ? [...new Set(suggestions)] : null),
+    [suggestions],
+  )
   const Saisie = multiligne ? 'textarea' : 'input'
 
   return (
@@ -21,9 +25,9 @@ export default function Champ({ libelle, aide, erreur, suggestions, multiligne =
         aria-describedby={[idAide, idErreur].filter(Boolean).join(' ') || undefined}
         {...saisie}
       />
-      {suggestions && (
+      {suggestionsUniques && (
         <datalist id={idListe}>
-          {suggestions.map((suggestion) => (
+          {suggestionsUniques.map((suggestion) => (
             <option key={suggestion} value={suggestion} />
           ))}
         </datalist>

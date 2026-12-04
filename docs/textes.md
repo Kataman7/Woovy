@@ -144,6 +144,44 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `carnet.pollutions` | Pollution vue |
 | `carnet.symptomes` | Symptômes |
 
+## Mon matériel
+
+Les textes des produits eux-mêmes viennent de `partage/produits.json`.
+
+| Clé | Texte |
+|---|---|
+| `materiel.titre` | Mon matériel |
+| `materiel.intro` | Deux équipements Decathlon autour de la session : la page s'adapte à chaque produit. |
+| `materiel.choix_produit` | Produit présenté |
+| `materiel.cote_surf` | Côté surf |
+| `materiel.gabarits.lot` | L'essentiel, vendu par lot |
+| `materiel.gabarits.technique` | Fiche technique |
+| `materiel.gabarits.simple` | L'essentiel |
+| `materiel.sections.choix` | Mon choix |
+| `materiel.sections.composants` | Composants et géométrie |
+| `materiel.sections.caracteristiques` | Caractéristiques |
+| `materiel.sections.atouts` | Points forts |
+| `materiel.sections.magasins` | Disponibilité en magasin et à l'atelier |
+| `materiel.sections.entretien` | Entretien |
+| `materiel.sections.impact` | Impact carbone |
+| `materiel.sections.tests` | Tests et garantie |
+| `materiel.couleur` | Couleur |
+| `materiel.taille` | Taille |
+| `materiel.indisponible` | indisponible |
+| `materiel.lot_de` | Lot de |
+| `materiel.unite` | l'unité |
+| `materiel.au_lieu_de` | au lieu de |
+| `materiel.en_stock` | En stock en ligne |
+| `materiel.en_rupture` | Indisponible en ligne |
+| `materiel.composition` | Composition |
+| `materiel.magasins_aide` | Nombre de magasins où la taille est disponible, pour l'essayer ou la faire régler à l'atelier. |
+| `materiel.stockage` | Rangement |
+| `materiel.restriction` | À respecter |
+| `materiel.notice` | Notice du produit (PDF) |
+| `materiel.impact_total` | Total sur le cycle de vie |
+| `materiel.garantie` | Garantie |
+| `materiel.source` | Voir le produit sur decathlon.fr |
+
 ## Messages du serveur
 
 Renvoyés par les routes `/api` dans le champ `erreur`.
@@ -233,7 +271,3 @@ point cardinal d'où viennent la houle ou le vent, puis les degrés : « ONO (29
 
 Mention obligatoire partout où des conditions sont affichées :
 « Weather data by Open-Meteo.com », avec un lien vers https://open-meteo.com/.
-
-## Mon matériel, Mon carnet
-
-À compléter au début de chaque écran (étapes 2 à 5 du plan).

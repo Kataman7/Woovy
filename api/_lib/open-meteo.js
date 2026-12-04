@@ -89,7 +89,7 @@ const VIDE = Object.fromEntries(
 export function fusionnerConditions(marine, meteo) {
   const parMarine = indexerParHeure(marine, VARIABLES_MARINE)
   const parMeteo = indexerParHeure(meteo, VARIABLES_METEO)
-  const heuresConnues = [...new Set([...parMeteo.keys(), ...parMarine.keys()])].sort()
+  const heuresConnues = [...new Set([...parMeteo.keys(), ...parMarine.keys()])].sort((a, b) => a.localeCompare(b))
 
   const heures = heuresConnues.slice(0, NOMBRE_HEURES).map((heure) => ({
     heure,
