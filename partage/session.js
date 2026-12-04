@@ -235,6 +235,42 @@ const REGLES = {
   observations: texteFacultatif('observations', 500),
 }
 
+// Champs qu'un texte libre peut remplir (POST /api/saisie) : ni le pseudo,
+// propre au surfeur, ni les coordonnées, tirées du spot. Plus la durée, que le
+// formulaire convertit en heure de début.
+const REGLES_PARTIELLES = {
+  ...Object.fromEntries(
+    Object.entries(REGLES).filter(([champ]) => !['pseudo', 'latitude', 'longitude'].includes(champ)),
+  ),
+  duree_minutes: (brut) => {
+    const valeur = brut.duree_minutes
+    const valide = Number.isInteger(valeur) && valeur > 0 && valeur < MINUTES_PAR_JOUR
+    return valide ? ok(valeur) : refus(MESSAGES.entier)
+  },
+}
+
+export const CHAMPS_PARTIELS = Object.freeze(Object.keys(REGLES_PARTIELLES))
+
+/**
+ * Garde, parmi les champs fournis, ceux qui passent leur validation : un champ
+ * inconnu, vide ou invalide est retiré, sans erreur.
+ * @param {object} brut champs proposés (par l'IA ou par le repli sans IA)
+ * @param {{ maintenant?: Date }} options comme pour validerSession
+ * @returns {Record<string, unknown>} champs nettoyés
+ */
+export function validerChampsPartiels(brut, options = {}) {
+  const source = brut !== null && typeof brut === 'object' && !Array.isArray(brut) ? brut : {}
+  const champs = {}
+  for (const [champ, regle] of Object.entries(REGLES_PARTIELLES)) {
+    if (estVide(source[champ])) continue
+    const resultat = regle(source, options)
+    const valeur = resultat.valeur
+    const rempli = !estVide(valeur) && !(Array.isArray(valeur) && valeur.length === 0)
+    if (!resultat.erreur && rempli) champs[champ] = valeur
+  }
+  return champs
+}
+
 /**
  * Valide et nettoie une session saisie.
  * @param {object} brut données du formulaire ou corps de la requête
