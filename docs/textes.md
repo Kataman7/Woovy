@@ -13,7 +13,6 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `appli.erreur` | Une erreur est survenue. Réessaie dans un instant. |
 | `appli.reessayer` | Réessayer |
 | `appli.aller_au_contenu` | Aller au contenu |
-| `appli.bientot` | Cet écran arrive bientôt. |
 
 ## Navigation
 
@@ -124,6 +123,64 @@ ce document mot pour mot. On ajoute ici les textes d'un écran avant de le coder
 | `validation.choix` | Choix non reconnu. |
 | `validation.coordonnee` | Coordonnée invalide. |
 
+## Mon carnet
+
+| Clé | Texte |
+|---|---|
+| `carnet.titre` | Mon carnet |
+| `carnet.intro` | Tes sessions et ton temps passé dans l'eau. |
+| `carnet.voir` | Voir mon carnet |
+| `carnet.sans_pseudo` | Indique ton pseudo pour retrouver tes sessions. |
+| `carnet.vide` | Aucune session pour ce pseudo. |
+| `carnet.premiere` | Enregistrer une session |
+| `carnet.bilan` | Mon bilan |
+| `carnet.periode` | Douze derniers mois |
+| `carnet.sessions` | Sessions |
+| `carnet.temps` | Temps dans l'eau |
+| `carnet.spots` | Spots fréquentés |
+| `carnet.exposition` | Mon temps dans l'eau par mois |
+| `carnet.liste` | Mes sessions |
+| `carnet.pollutions` | Pollution vue |
+| `carnet.symptomes` | Symptômes |
+
+## Mon matériel
+
+Les textes des produits eux-mêmes viennent de `partage/produits.json`.
+
+| Clé | Texte |
+|---|---|
+| `materiel.titre` | Mon matériel |
+| `materiel.intro` | Deux équipements Decathlon autour de la session : la page s'adapte à chaque produit. |
+| `materiel.choix_produit` | Produit présenté |
+| `materiel.cote_surf` | Côté surf |
+| `materiel.gabarits.lot` | L'essentiel, vendu par lot |
+| `materiel.gabarits.technique` | Fiche technique |
+| `materiel.gabarits.simple` | L'essentiel |
+| `materiel.sections.choix` | Mon choix |
+| `materiel.sections.composants` | Composants et géométrie |
+| `materiel.sections.caracteristiques` | Caractéristiques |
+| `materiel.sections.atouts` | Points forts |
+| `materiel.sections.magasins` | Disponibilité en magasin et à l'atelier |
+| `materiel.sections.entretien` | Entretien |
+| `materiel.sections.impact` | Impact carbone |
+| `materiel.sections.tests` | Tests et garantie |
+| `materiel.couleur` | Couleur |
+| `materiel.taille` | Taille |
+| `materiel.indisponible` | indisponible |
+| `materiel.lot_de` | Lot de |
+| `materiel.unite` | l'unité |
+| `materiel.au_lieu_de` | au lieu de |
+| `materiel.en_stock` | En stock en ligne |
+| `materiel.en_rupture` | Indisponible en ligne |
+| `materiel.composition` | Composition |
+| `materiel.magasins_aide` | Nombre de magasins où la taille est disponible, pour l'essayer ou la faire régler à l'atelier. |
+| `materiel.stockage` | Rangement |
+| `materiel.restriction` | À respecter |
+| `materiel.notice` | Notice du produit (PDF) |
+| `materiel.impact_total` | Total sur le cycle de vie |
+| `materiel.garantie` | Garantie |
+| `materiel.source` | Voir le produit sur decathlon.fr |
+
 ## Messages du serveur
 
 Renvoyés par les routes `/api` dans le champ `erreur`.
@@ -134,9 +191,82 @@ Renvoyés par les routes `/api` dans le champ `erreur`.
 | `http.methode` | Méthode non prise en charge. |
 | `http.interne` | Erreur du serveur. Réessaie dans un instant. |
 
-## Conditions, Espace Surfrider, Mon matériel, Mon carnet
+## Espace Surfrider
 
-À compléter au début de chaque écran (étapes 2 à 5 du plan).
+| Clé | Texte |
+|---|---|
+| `surfrider.titre` | Espace Surfrider |
+| `surfrider.intro` | Les sessions des surfeurs, réunies pour Surfrider : où et quand on passe du temps dans l'eau, et ce qui y a été signalé. |
+| `surfrider.periode` | Douze derniers mois |
+| `surfrider.chiffres` | En chiffres |
+| `surfrider.sessions` | Sessions |
+| `surfrider.surfeurs` | Surfeurs |
+| `surfrider.exposition_totale` | Temps d'exposition cumulé |
+| `surfrider.aucune_session` | Aucune session enregistrée sur la période. |
+| `surfrider.carte` | Carte des spots |
+| `surfrider.carte_aide` | Plus le cercle est grand, plus le temps d'exposition cumulé sur le spot est long. |
+| `surfrider.carte_libelle` | Carte des spots fréquentés |
+| `surfrider.carte_chargement` | Chargement de la carte… |
+| `surfrider.sans_position` | Spots sans position connue : |
+| `surfrider.exposition` | Temps d'exposition par mois |
+| `surfrider.choix_spot` | Spot |
+| `surfrider.tous_spots` | Tous les spots |
+| `surfrider.tableau` | Voir les données en tableau |
+| `surfrider.mois` | Mois |
+| `surfrider.temps` | Temps d'exposition |
+| `surfrider.signalements` | Signalements de pollution |
+| `surfrider.signalements_aide` | Les 50 plus récents, toutes périodes confondues. |
+| `surfrider.aucun_signalement` | Aucune pollution signalée pour l'instant. |
+| `surfrider.export` | Exporter toutes les sessions (CSV) |
+| `surfrider.export_aide` | Toutes les sessions depuis le début, dans un fichier lisible par un tableur. |
+
+La période s'affiche ainsi : « Douze derniers mois : du 1 janvier 2026 au
+4 décembre 2026 ». Textes composés par le code : « 1 session », « 3 sessions » ; un temps s'écrit
+« 45 min » sous une heure, « 3 h 05 » au-delà.
+
+## Conditions
+
+| Clé | Texte |
+|---|---|
+| `conditions.titre` | Conditions |
+| `conditions.intro` | Houle, vent et marée sur ton spot, pour préparer ta session. |
+| `conditions.choix_spot` | Spot |
+| `conditions.prevision` | Prévision pour |
+| `conditions.houle` | Houle |
+| `conditions.vagues` | Vagues |
+| `conditions.periode` | Période |
+| `conditions.direction` | Direction |
+| `conditions.vent` | Vent |
+| `conditions.rafales` | Rafales |
+| `conditions.meteo` | Météo |
+| `conditions.air` | Air |
+| `conditions.eau` | Eau |
+| `conditions.maree` | Marée |
+| `conditions.mer_monte` | La mer monte |
+| `conditions.mer_descend` | La mer descend |
+| `conditions.mer_etale` | Mer étale |
+| `conditions.pleine_mer` | Pleine mer vers |
+| `conditions.basse_mer` | Basse mer vers |
+| `conditions.maree_aide` | Estimation du niveau de la mer, pas un annuaire des marées officiel. |
+| `conditions.non_disponible` | Non disponible |
+| `conditions.j_y_vais` | J'y vais |
+| `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ce spot déjà rempli. |
+| `conditions.source` | Weather data by Open-Meteo.com |
+| `conditions.meteo_codes.degage` | Ciel dégagé |
+| `conditions.meteo_codes.plutot_degage` | Plutôt dégagé |
+| `conditions.meteo_codes.nuageux` | Partiellement nuageux |
+| `conditions.meteo_codes.couvert` | Couvert |
+| `conditions.meteo_codes.brouillard` | Brouillard |
+| `conditions.meteo_codes.bruine` | Bruine |
+| `conditions.meteo_codes.pluie` | Pluie |
+| `conditions.meteo_codes.neige` | Neige |
+| `conditions.meteo_codes.averses` | Averses |
+| `conditions.meteo_codes.averses_neige` | Averses de neige |
+| `conditions.meteo_codes.orage` | Orage |
+
+L'heure s'écrit « 14 h ». Une mesure s'écrit à la française avec son unité :
+« 1,5 m », « 11 s », « 7,1 nœuds », « 15,1 °C ». Une direction s'écrit avec le
+point cardinal d'où viennent la houle ou le vent, puis les degrés : « ONO (299°) ».
 
 Mention obligatoire partout où des conditions sont affichées :
 « Weather data by Open-Meteo.com », avec un lien vers https://open-meteo.com/.
