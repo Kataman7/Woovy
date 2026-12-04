@@ -4,30 +4,49 @@ import EtatChargement from '../composants/EtatChargement.jsx'
 import { hashDe } from '../navigation.js'
 import { TEXTES } from '../textes.js'
 import { useChargement } from '../useChargement.js'
-import { cartesConditions, formaterHeure, preparerSession, spotDeDepart } from './conditions/calculs.js'
+import { cartesConditions, formaterHeure, preparerSession, separerMaree, spotDeDepart } from './conditions/calculs.js'
 import { chargerConditions } from './conditions/charger.js'
 
 const T = TEXTES.conditions
 const SOURCE_URL = 'https://open-meteo.com/'
 
-function Cartes({ conditions }) {
+function Carte({ titre, valeur, details }) {
   return (
-    <>
-      <p className="intro">{`${T.prevision} ${formaterHeure(conditions.actuel.heure)}`}</p>
-      <dl className="chiffres conditions-cartes">
-        {cartesConditions(conditions).map(({ titre, valeur, details }) => (
-          <div key={titre}>
-            <dt>{titre}</dt>
-            <dd>{valeur}</dd>
-            {details.map((detail) => (
-              <dd key={detail} className="conditions-detail">
-                {detail}
-              </dd>
-            ))}
-          </div>
-        ))}
-      </dl>
-    </>
+    <div>
+      <dt>{titre}</dt>
+      <dd>{valeur}</dd>
+      {details.map((detail) => (
+        <dd key={detail} className="conditions-detail">
+          {detail}
+        </dd>
+      ))}
+    </div>
+  )
+}
+
+/** Mesures d'un côté ; marée et emplacement de la webcam de l'autre (côte à côte sur grand écran). */
+function Cartes({ conditions }) {
+  const { mesures, maree } = separerMaree(cartesConditions(conditions))
+  return (
+    <div className="conditions-grille">
+      <div className="conditions-mesures">
+        <p className="intro">{`${T.prevision} ${formaterHeure(conditions.actuel.heure)}`}</p>
+        <dl className="chiffres conditions-cartes">
+          {mesures.map((carte) => (
+            <Carte key={carte.titre} {...carte} />
+          ))}
+        </dl>
+      </div>
+      <div className="conditions-cote">
+        <dl className="chiffres conditions-maree">
+          <Carte {...maree} />
+        </dl>
+        <section className="conditions-webcam" aria-labelledby="titre-webcam">
+          <h2 id="titre-webcam">{TEXTES.webcam.titre}</h2>
+          <p>{TEXTES.webcam.texte}</p>
+        </section>
+      </div>
+    </div>
   )
 }
 

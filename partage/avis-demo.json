@@ -1,0 +1,98 @@
+[
+  {
+    "id": "chaussettes-1",
+    "produit_id": "chaussettes-rs-100",
+    "note": 5,
+    "date": "2026-11-22",
+    "auteur_niveau": "debutant",
+    "texte": "Je débute le surf et je les enfile en sortant de l’eau : les pieds sont au chaud tout de suite. Taille 39/42 parfaite pour moi, elles ne serrent pas."
+  },
+  {
+    "id": "chaussettes-2",
+    "produit_id": "chaussettes-rs-100",
+    "note": 4,
+    "date": "2026-10-30",
+    "auteur_niveau": "expert",
+    "texte": "Coton épais au talon, et les renforts tiennent bien après une saison de sessions d’hiver. Seul regret : elles sèchent lentement dans le van."
+  },
+  {
+    "id": "chaussettes-3",
+    "produit_id": "chaussettes-rs-100",
+    "note": 2,
+    "date": "2026-09-12",
+    "auteur_niveau": "debutant",
+    "texte": "Le sable se coince dans la bouclette et c’est pénible à rincer. Pour le prix, ça reste correct, mais je ne les mets plus sur la plage."
+  },
+  {
+    "id": "chaussettes-4",
+    "produit_id": "chaussettes-rs-100",
+    "note": 5,
+    "date": "2026-11-05",
+    "auteur_niveau": "debutant",
+    "texte": "Très simple : un lot de trois, j’en laisse une paire dans le sac de surf. Douces et confortables après la session."
+  },
+  {
+    "id": "chaussettes-5",
+    "produit_id": "chaussettes-rs-100",
+    "note": 3,
+    "date": "2026-08-20",
+    "auteur_niveau": "expert",
+    "texte": "Bon rapport qualité-prix. Après une dizaine de lavages à 30 °C, le coton bouloche un peu et l’élasthanne se détend au mollet."
+  },
+  {
+    "id": "chaussettes-6",
+    "produit_id": "chaussettes-rs-100",
+    "note": 4,
+    "date": "2026-11-28",
+    "auteur_niveau": "expert",
+    "texte": "Tige haute appréciable quand le vent souffle sur le parking du spot. Renforts à la pointe solides, rien à redire sur la tenue."
+  },
+  {
+    "id": "velo-1",
+    "produit_id": "velo-gravel-grvl-af",
+    "note": 5,
+    "date": "2026-11-25",
+    "auteur_niveau": "expert",
+    "texte": "Transmission 12 vitesses précise, freins à disque hydrauliques rassurants sous la pluie. Avec le porte-planche, je fais 15 km jusqu’au spot."
+  },
+  {
+    "id": "velo-2",
+    "produit_id": "velo-gravel-grvl-af",
+    "note": 4,
+    "date": "2026-10-14",
+    "auteur_niveau": "debutant",
+    "texte": "Premier vélo de ce type : la prise en main est simple et la position confortable. Choisis bien ta taille, j’ai dû passer en M."
+  },
+  {
+    "id": "velo-3",
+    "produit_id": "velo-gravel-grvl-af",
+    "note": 2,
+    "date": "2026-09-03",
+    "auteur_niveau": "expert",
+    "texte": "L’air salin attaque vite la chaîne : sans rinçage à l’eau douce après chaque sortie à la plage, la corrosion arrive. Cadre aluminium très bien, sinon."
+  },
+  {
+    "id": "velo-4",
+    "produit_id": "velo-gravel-grvl-af",
+    "note": 3,
+    "date": "2026-11-10",
+    "auteur_niveau": "debutant",
+    "texte": "Un peu cher pour moi, mais il tient bien la route. Le passage des vitesses m’a paru compliqué au début."
+  },
+  {
+    "id": "velo-5",
+    "produit_id": "velo-gravel-grvl-af",
+    "note": 5,
+    "date": "2026-11-30",
+    "auteur_niveau": "debutant",
+    "texte": "Facile à prendre en main, même avec la planche sur le côté : je vais au spot sans voiture. Confortable aussi sur les chemins de sable."
+  },
+  {
+    "id": "velo-6",
+    "produit_id": "velo-gravel-grvl-af",
+    "note": 4,
+    "date": "2026-07-18",
+    "auteur_niveau": "expert",
+    "texte": "Géométrie polyvalente et pneus larges qui passent bien sur la piste côtière. Un peu lourd chargé avec la planche, mais solide."
+  }
+]

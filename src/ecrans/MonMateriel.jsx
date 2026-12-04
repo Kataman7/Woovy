@@ -9,8 +9,11 @@ import {
 } from '../../partage/produits.js'
 import { TEXTES } from '../textes.js'
 import BarreLecture from './materiel/BarreLecture.jsx'
+import ConseilNiveau from './materiel/ConseilNiveau.jsx'
+import { ecrireNiveau, lireNiveau } from './materiel/conseil.js'
 import { ecrirePreferences, lirePreferences, sectionsAffichees } from './materiel/lecture.js'
 import { SECTIONS } from './materiel/Sections.jsx'
+import { useConseil } from './materiel/useConseil.js'
 
 const T = TEXTES.materiel
 
@@ -19,8 +22,10 @@ function choixInitial(produit) {
   return { variante, taille: tailleParDefaut(produit.variantes[variante]) }
 }
 
-function Fiche({ produit, preferences, onPreferences }) {
+function Fiche({ produit, preferences, onPreferences, niveau, onNiveau }) {
   const [choix, setChoix] = useState(() => choixInitial(produit))
+  const conseil = useConseil(produit.id, niveau)
+  const texteConseil = conseil.phase === 'pret' ? conseil.donnees?.texte : null
   // Gabarit et sections ne dépendent que du produit : inutile de les recalculer à chaque choix.
   const gabarit = useMemo(() => gabaritDe(produit), [produit])
   const sections = useMemo(() => sectionsDe(produit), [produit])
@@ -35,7 +40,13 @@ function Fiche({ produit, preferences, onPreferences }) {
 
   return (
     <>
-      <BarreLecture produit={produit} choix={choix} preferences={preferences} onPreferences={onPreferences} />
+      <BarreLecture
+        produit={produit}
+        choix={choix}
+        conseil={texteConseil}
+        preferences={preferences}
+        onPreferences={onPreferences}
+      />
       <article className={`materiel-fiche-produit gabarit-${gabarit}`} style={{ fontSize: `${preferences.taille}%` }}>
         <header>
           <p className="materiel-gabarit">{T.gabarits[gabarit]}</p>
@@ -55,12 +66,14 @@ function Fiche({ produit, preferences, onPreferences }) {
           )}
         </header>
 
+        <ConseilNiveau niveau={niveau} onNiveau={onNiveau} conseil={conseil} />
+
         {sectionsAffichees(sections, preferences.epuree).map((section) => {
           const Contenu = SECTIONS[section]
           return (
             <section key={section} aria-labelledby={`titre-${section}`}>
               <h3 id={`titre-${section}`}>{T.sections[section]}</h3>
-              <Contenu produit={produit} choix={choix} onChoix={choisir} epuree={preferences.epuree} />
+              <Contenu produit={produit} choix={choix} onChoix={choisir} epuree={preferences.epuree} niveau={niveau} />
             </section>
           )
         })}
@@ -84,6 +97,12 @@ export default function MonMateriel() {
     setPreferences(nouvelles)
     ecrirePreferences(globalThis.localStorage, nouvelles)
   }
+  // Le niveau (Débutant / Expert) vaut aussi pour tous les produits.
+  const [niveau, setNiveau] = useState(() => lireNiveau(globalThis.localStorage))
+  const changerNiveau = (nouveau) => {
+    setNiveau(nouveau)
+    ecrireNiveau(globalThis.localStorage, nouveau)
+  }
 
   return (
     <section aria-labelledby="titre-ecran" className="materiel">
@@ -100,7 +119,14 @@ export default function MonMateriel() {
         ))}
       </fieldset>
 
-      <Fiche key={produit.id} produit={produit} preferences={preferences} onPreferences={changerPreferences} />
+      <Fiche
+        key={produit.id}
+        produit={produit}
+        preferences={preferences}
+        onPreferences={changerPreferences}
+        niveau={niveau}
+        onNiveau={changerNiveau}
+      />
     </section>
   )
 }

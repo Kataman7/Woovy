@@ -49,63 +49,72 @@ export default function MaSession() {
       <p className="intro">{T.intro}</p>
       <RaconteSession preremplir={preremplir} />
 
-      <form className="formulaire" noValidate onSubmit={soumettre}>
-        <Champ
-          libelle={T.pseudo}
-          aide={T.pseudo_aide}
-          {...champ('pseudo', { type: 'text', autoComplete: 'nickname', autoCapitalize: 'none', maxLength: 30, required: true })}
-        />
-        <div className="rangee">
+      <form className="formulaire session-formulaire" noValidate onSubmit={soumettre}>
+        <div className="formulaire session-essentiel">
           <Champ
-            libelle={T.ville}
-            suggestions={villesConnues()}
-            {...champ('ville', { type: 'text', maxLength: 80, required: true })}
+            libelle={T.pseudo}
+            aide={T.pseudo_aide}
+            {...champ('pseudo', { type: 'text', autoComplete: 'nickname', autoCapitalize: 'none', maxLength: 30, required: true })}
           />
-          <Champ
-            libelle={T.spot}
-            suggestions={spotsDe(valeurs.ville)}
-            {...champ('spot', { type: 'text', maxLength: 80, required: true })}
-          />
-        </div>
-        <Champ libelle={T.date} {...champ('date_session', { type: 'date', required: true })} />
-        <div className="rangee">
-          <Champ libelle={T.heure_debut} {...champ('heure_debut', { type: 'time', required: true })} />
-          <Champ libelle={T.heure_fin} {...champ('heure_fin', { type: 'time', required: true })} />
-        </div>
-        <p className="duree">
-          {T.duree} : <output>{duree ? formaterDuree(duree) : '--:--'}</output>
-        </p>
-
-        <CasesACocher
-          legende={T.activite}
-          codes={ACTIVITES}
-          libelles={TEXTES.activites}
-          unique
-          nom="activite"
-          cochees={[valeurs.activite]}
-          onChange={(code) => modifier('activite', code)}
-        />
-        <Frequentation valeurs={valeurs} modifier={modifier} />
-        <CasesACocher
-          legende={T.produits}
-          codes={PRODUITS}
-          libelles={TEXTES.produits}
-          cochees={valeurs.produits}
-          onChange={(liste) => modifier('produits', liste)}
-        />
-        {valeurs.produits.includes('autre') && (
-          <Champ libelle={T.produit_autre} {...champ('produit_autre', { type: 'text', maxLength: 80, required: true })} />
-        )}
-        <Milieu valeurs={valeurs} erreurs={erreurs} modifier={modifier} />
-
-        {message && (
-          <p role="alert" className="message message-erreur">
-            {message}
+          <div className="rangee">
+            <Champ
+              libelle={T.ville}
+              suggestions={villesConnues()}
+              {...champ('ville', { type: 'text', maxLength: 80, required: true })}
+            />
+            <Champ
+              libelle={T.spot}
+              suggestions={spotsDe(valeurs.ville)}
+              {...champ('spot', { type: 'text', maxLength: 80, required: true })}
+            />
+          </div>
+          <Champ libelle={T.date} {...champ('date_session', { type: 'date', required: true })} />
+          <div className="rangee">
+            <Champ libelle={T.heure_debut} {...champ('heure_debut', { type: 'time', required: true })} />
+            <Champ libelle={T.heure_fin} {...champ('heure_fin', { type: 'time', required: true })} />
+          </div>
+          <p className="duree">
+            {T.duree} : <output>{duree ? formaterDuree(duree) : '--:--'}</output>
           </p>
-        )}
-        <button type="submit" className="bouton" disabled={envoiEnCours}>
-          {envoiEnCours ? T.envoi : T.enregistrer}
-        </button>
+
+          <CasesACocher
+            legende={T.activite}
+            codes={ACTIVITES}
+            libelles={TEXTES.activites}
+            unique
+            nom="activite"
+            cochees={[valeurs.activite]}
+            onChange={(code) => modifier('activite', code)}
+          />
+        </div>
+
+        {/* Champs facultatifs : sous l'essentiel sur téléphone, à côté sur grand écran. */}
+        <section className="formulaire session-details" aria-labelledby="titre-details">
+          <h2 id="titre-details">{TEXTES.details.titre}</h2>
+          <Frequentation valeurs={valeurs} modifier={modifier} />
+          <CasesACocher
+            legende={T.produits}
+            codes={PRODUITS}
+            libelles={TEXTES.produits}
+            cochees={valeurs.produits}
+            onChange={(liste) => modifier('produits', liste)}
+          />
+          {valeurs.produits.includes('autre') && (
+            <Champ libelle={T.produit_autre} {...champ('produit_autre', { type: 'text', maxLength: 80, required: true })} />
+          )}
+          <Milieu valeurs={valeurs} erreurs={erreurs} modifier={modifier} />
+        </section>
+
+        <div className="session-envoi">
+          {message && (
+            <p role="alert" className="message message-erreur">
+              {message}
+            </p>
+          )}
+          <button type="submit" className="bouton" disabled={envoiEnCours}>
+            {envoiEnCours ? T.envoi : T.enregistrer}
+          </button>
+        </div>
       </form>
     </section>
   )

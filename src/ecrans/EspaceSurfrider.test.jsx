@@ -73,6 +73,17 @@ describe('EspaceSurfrider', () => {
     expect(fetch).toHaveBeenCalledWith('/api/signalements', { method: 'GET' })
   })
 
+  it('groupe chiffres, carte et graphique, avec les signalements à part', async () => {
+    const { container } = render(<EspaceSurfrider />)
+    await screen.findByTestId('carte')
+
+    const grille = within(container.querySelector('.surfrider-grille'))
+    for (const titre of ['En chiffres', 'Carte du littoral', 'Temps d’exposition par mois']) {
+      expect(grille.getByRole('heading', { level: 2, name: titre })).toBeInTheDocument()
+    }
+    expect(grille.queryByRole('heading', { name: 'Signalements de pollution' })).not.toBeInTheDocument()
+  })
+
   it('place sur la carte les seuls spots qui ont une position, et cite les autres', async () => {
     render(<EspaceSurfrider />)
 

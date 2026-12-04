@@ -1,4 +1,5 @@
 import { Suspense, lazy, useMemo, useState } from 'react'
+import illustrationVide from '../../package_design/Brandak/ecran_vide_woovy.svg'
 import { dateDuJourParis } from '../../partage/session.js'
 import { appelerApi } from '../client-api.js'
 import Champ from '../composants/Champ.jsx'
@@ -70,6 +71,21 @@ function Vide({ texte }) {
   )
 }
 
+/** Écran vide illustré (design Brandak) : le carnet existe mais n'a encore aucune session. */
+function AucuneSession() {
+  const V = TEXTES.vide
+  return (
+    <div className="carnet-vide ecran-vide">
+      <img src={illustrationVide} alt="" width="160" height="160" loading="lazy" decoding="async" />
+      <h2>{V.titre}</h2>
+      <p>{V.texte}</p>
+      <a className="bouton" href={hashDe('session')}>
+        {V.bouton}
+      </a>
+    </div>
+  )
+}
+
 export default function MonCarnet() {
   const [memoire] = useState(() => lireMemoire(globalThis.localStorage))
   const [saisie, setSaisie] = useState(memoire.pseudo)
@@ -105,7 +121,7 @@ export default function MonCarnet() {
 
       <EtatChargement phase={phase} message={message} recharger={recharger} />
       {phase === 'pret' && pseudo === '' && <Vide texte={T.sans_pseudo} />}
-      {phase === 'pret' && pseudo !== '' && sessions.length === 0 && <Vide texte={T.vide} />}
+      {phase === 'pret' && pseudo !== '' && sessions.length === 0 && <AucuneSession />}
       {phase === 'pret' && sessions.length > 0 && (
         <>
           <Bilan sessions={sessions} />

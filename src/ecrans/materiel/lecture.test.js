@@ -94,4 +94,9 @@ describe('resumeVocal', () => {
 
     expect(resumeVocal(sobre, { variante: 0, taille: 'M' })).not.toMatch(/Points forts|Côté surf/)
   })
+
+  it('termine par le conseil du niveau quand il est arrivé', () => {
+    expect(resumeVocal(velo, { variante: 0, taille: 'L' }, 'Règle la selle.')).toMatch(/ Conseil pour ton niveau : Règle la selle\.$/)
+    expect(resumeVocal(velo, { variante: 0, taille: 'L' })).not.toContain('Conseil')
+  })
 })

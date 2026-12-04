@@ -191,7 +191,6 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `carnet.intro` | Tes sessions et ton temps passé dans l’eau. |
 | `carnet.voir` | Voir mon carnet |
 | `carnet.sans_pseudo` | Indique ton pseudo pour retrouver tes sessions. |
-| `carnet.vide` | Aucune session pour l’instant. Ta première vague t’attend. Démarre une session pour la noter ici. |
 | `carnet.premiere` | Démarrer ma session |
 | `carnet.bilan` | Mon bilan |
 | `carnet.periode` | Douze derniers mois |
@@ -227,6 +226,7 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.sections.entretien` | Entretien |
 | `materiel.sections.impact` | Impact carbone |
 | `materiel.sections.tests` | Tests et garantie |
+| `materiel.sections.avis` | Avis clients |
 | `materiel.couleur` | Couleur |
 | `materiel.taille` | Taille |
 | `materiel.indisponible` | indisponible |
@@ -299,6 +299,41 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.lecture.resume_note` | Noté {note} sur 5 par {avis} clients. |
 | `materiel.lecture.resume_atouts` | Points forts : {atouts}. |
 | `materiel.lecture.resume_surf` | Côté surf : {surf} |
+| `materiel.lecture.resume_conseil` | Conseil pour ton niveau : {texte} |
+| `materiel.conseil.titre` | Conseil pour ton niveau |
+| `materiel.conseil.niveau` | Ton niveau |
+| `materiel.conseil.debutant` | Débutant |
+| `materiel.conseil.expert` | Expert |
+| `materiel.conseil.invitation` | Choisis ton niveau : on t’explique ce produit avec les mots qui te parlent. |
+| `materiel.conseil.source_ia` | Conseil rédigé par l’IA |
+| `materiel.conseil.source_regles` | Conseil du moteur de règles |
+| `materiel.avis_clients.titre_liste` | Avis classés |
+| `materiel.avis_clients.demo` | Avis de démonstration, rédigés par l’équipe Woovy : ce ne sont pas de vrais avis Decathlon. |
+| `materiel.avis_clients.tri` | Trier les avis |
+| `materiel.avis_clients.tris.niveau` | Pour mon niveau |
+| `materiel.avis_clients.tris.recents` | Plus récents |
+| `materiel.avis_clients.tris.notes_basses` | Notes basses d’abord |
+| `materiel.avis_clients.sans_niveau` | Choisis ton niveau dans « Conseil pour ton niveau » pour voir d’abord les avis qui te concernent. |
+| `materiel.avis_clients.recurrents` | Ce qui revient le plus |
+| `materiel.avis_clients.recurrent` | {theme} ({nombre}) |
+| `materiel.avis_clients.themes.taille` | Taille |
+| `materiel.avis_clients.themes.confort` | Confort |
+| `materiel.avis_clients.themes.facilite` | Prise en main |
+| `materiel.avis_clients.themes.durabilite` | Solidité |
+| `materiel.avis_clients.themes.prix` | Prix |
+| `materiel.avis_clients.themes.mer` | Bord de mer |
+| `materiel.avis_clients.note` | {note} sur 5 |
+| `materiel.avis_clients.auteurs.debutant` | Surfeur débutant |
+| `materiel.avis_clients.auteurs.expert` | Surfeur confirmé |
+| `materiel.avis_clients.pourquoi` | Pourquoi ici : {raisons}. |
+| `materiel.avis_clients.raisons.facilite` | parle de la prise en main |
+| `materiel.avis_clients.raisons.taille` | parle de la taille |
+| `materiel.avis_clients.raisons.confort` | parle du confort |
+| `materiel.avis_clients.raisons.technique` | détails techniques |
+| `materiel.avis_clients.raisons.durabilite` | parle de la solidité |
+| `materiel.avis_clients.raisons.auteur` | auteur de ton niveau |
+| `materiel.avis_clients.raisons.mer` | vécu en bord de mer |
+| `materiel.avis_clients.raisons.recent` | avis récent |
 | `materiel.seconde_vie.indice` | Indice de durabilité Woovy : {remplis} critères sur {total} |
 | `materiel.seconde_vie.indice_aide` | Calculé par Woovy d’après la fiche du produit. Ce n’est pas l’indice officiel de réparabilité. |
 | `materiel.seconde_vie.rempli` | oui |
@@ -482,6 +517,27 @@ Lien en haut à droite : **Passer**
 - **Titre** : Besoin d'aide ?
 - **Texte** : Scanne ce code pour retrouver Woovy sur ton téléphone.
 - **Astuce** : Sur iPhone, ouvre Woovy dans Safari, puis « Sur l'écran d'accueil ». Sur Android, choisis « Installer l'application ».
+
+## Brandak et responsive
+
+Écran d'ouverture, écran vide, page d'aide avec le QR code et emplacements
+ajoutés pour l'affichage sur ordinateur. Ces textes remplacent, dans l'appli,
+ceux des maquettes « Écran vide » et « Page d'aide et QR code » ci-dessus.
+L'accroche de l'écran d'ouverture reste `appli.accroche`.
+
+| Clé | Texte |
+|---|---|
+| `ouverture.passer` | Passer |
+| `vide.titre` | Aucune session pour l’instant |
+| `vide.texte` | Ta première vague t’attend. Note-la ici pour suivre tes sorties. |
+| `vide.bouton` | Note ta première session |
+| `aide.titre` | Besoin d’aide ? |
+| `aide.texte` | Scanne ce code pour retrouver Woovy sur ton téléphone. |
+| `aide.qr` | QR code qui ouvre le site woovy.vercel.app |
+| `aide.astuce` | Sur iPhone, ouvre Woovy dans Safari, puis « Sur l’écran d’accueil ». Sur Android, choisis « Installer l’application ». |
+| `webcam.titre` | Webcam en direct |
+| `webcam.texte` | Emplacement réservé à la webcam du spot. Elle arrive bientôt. |
+| `details.titre` | Plus de détails (facultatif) |
 
 ## Raconte ta session
 
