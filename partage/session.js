@@ -44,7 +44,7 @@ export const COMPTEURS = {
 }
 
 export const MESSAGES = {
-  requis: 'Ce champ est obligatoire.',
+  requis: 'Oups, il manque ce champ.',
   pseudo: 'Le pseudo doit compter entre 2 et 30 caractères.',
   texte_long: 'Ce texte est trop long.',
   date: 'Date attendue au format AAAA-MM-JJ.',

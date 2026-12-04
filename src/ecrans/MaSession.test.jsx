@@ -68,7 +68,7 @@ describe('Ma session', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Vérifie les champs signalés.')
     const pseudo = screen.getByLabelText('Pseudo')
     expect(pseudo).toHaveAttribute('aria-invalid', 'true')
-    expect(pseudo).toHaveAccessibleDescription(/Ce champ est obligatoire\./)
+    expect(pseudo).toHaveAccessibleDescription(/Oups, il manque ce champ\./)
     expect(screen.getByLabelText('Date')).not.toHaveAttribute('aria-invalid')
     expect(faux).not.toHaveBeenCalled()
   })
@@ -213,7 +213,7 @@ describe('Ma session : fréquentation, produits et milieu', () => {
 
     remplirIdentite()
     enregistrer()
-    expect(screen.getByLabelText('Précise le produit')).toHaveAccessibleDescription('Ce champ est obligatoire.')
+    expect(screen.getByLabelText('Précise le produit')).toHaveAccessibleDescription('Oups, il manque ce champ.')
     expect(faux).not.toHaveBeenCalled()
 
     cocher('Autre')

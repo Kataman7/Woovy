@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import doc from '../docs/textes.md?raw'
 import {
   ACTIVITES,
   COMPTEURS,
@@ -291,5 +292,11 @@ describe('validerFiltreCarnet', () => {
       filtre: null,
       erreurs: { pseudo: MESSAGES.requis, limite: MESSAGES.entier },
     })
+  })
+})
+
+describe('MESSAGES', () => {
+  it.each(Object.entries(MESSAGES))('docs/textes.md donne MESSAGES.%s mot pour mot', (cle, texte) => {
+    expect(doc).toContain(`| \`MESSAGES.${cle}\` | ${texte} |`)
   })
 })
