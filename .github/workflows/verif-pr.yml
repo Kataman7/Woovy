@@ -2,7 +2,7 @@ name: "Vérification des pull requests"
 
 # Contrôle chaque branche avant sa fusion dans main : la chaîne Toyota, elle,
 # ne s'exécute qu'après la fusion. Ce fichier ne la remplace pas, il en reprend
-# les mesures (Quality Gate SonarCloud, couverture, vulnérabilités)
+# les mesures (Quality Gate SonarCloud, couverture, vulnérabilités et secrets)
 # pour qu'une branche ne fasse jamais rougir main.
 on:
   pull_request:
@@ -55,3 +55,21 @@ jobs:
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
             -Dsonar.qualitygate.wait=true
 
+  # Comme l'audit de la chaîne Toyota : Trivy cherche les vulnérabilités et les
+  # secrets (clés, jetons) HIGH ou CRITICAL dans le dépôt, sans node_modules.
+  vulnerabilites-et-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Trivy (vulnérabilités et secrets)
+        # Version publiée après la compromission de trivy-action de mars 2026,
+        # épinglée par SHA, avec un binaire Trivy lui aussi épinglé.
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.70.0
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          exit-code: '1'
