@@ -113,7 +113,7 @@ describe('Mon carnet', () => {
 
     await screen.findByRole('heading', { name: 'Mes sessions' })
     expect(faux).toHaveBeenLastCalledWith('/api/sessions?pseudo=tom_64&limite=200', { method: 'GET' })
-    expect(JSON.parse(localStorage.getItem('woovy.surfeur'))).toEqual({ pseudo: 'tom_64', ville: 'Hossegor', spot: 'La Nord' })
+    expect(JSON.parse(localStorage.getItem('woovy.surfeur'))).toEqual({ pseudo: 'tom_64', ville: 'Hossegor', spot: 'La Nord', activite: 'surf' })
   })
 
   it('propose de réessayer après une erreur', async () => {
