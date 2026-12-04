@@ -41,11 +41,8 @@ export function lireJson(texte) {
   const debut = texte.indexOf('{')
   const fin = texte.lastIndexOf('}')
   if (debut === -1 || fin < debut) throw new Error('API Claude : pas de JSON')
-  const objet = JSON.parse(texte.slice(debut, fin + 1))
-  if (objet === null || typeof objet !== 'object' || Array.isArray(objet)) {
-    throw new Error('API Claude : JSON inattendu')
-  }
-  return objet
+  // Du premier « { » au dernier « } » : JSON.parse rend un objet ou échoue.
+  return JSON.parse(texte.slice(debut, fin + 1))
 }
 
 /**

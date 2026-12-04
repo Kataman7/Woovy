@@ -76,5 +76,6 @@ describe('messageResultat', () => {
   it('a un libellé pour chaque champ qu’un récit peut remplir', () => {
     const formulaire = CHAMPS_PARTIELS.filter((champ) => champ !== 'duree_minutes')
     expect(formulaire.filter((champ) => libelleChamp(champ) === champ)).toEqual([])
+    expect(libelleChamp('inconnu')).toBe('inconnu')
   })
 })
