@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   CATALOGUE,
   gabaritDe,
@@ -19,6 +19,9 @@ function choixInitial(produit) {
 
 function Fiche({ produit }) {
   const [choix, setChoix] = useState(() => choixInitial(produit))
+  // Gabarit et sections ne dépendent que du produit : inutile de les recalculer à chaque choix.
+  const gabarit = useMemo(() => gabaritDe(produit), [produit])
+  const sections = useMemo(() => sectionsDe(produit), [produit])
 
   // Changer de couleur remet une taille valable pour cette couleur.
   const choisir = (modif) =>
@@ -29,9 +32,9 @@ function Fiche({ produit }) {
     )
 
   return (
-    <article className={`materiel-fiche-produit gabarit-${gabaritDe(produit)}`}>
+    <article className={`materiel-fiche-produit gabarit-${gabarit}`}>
       <header>
-        <p className="materiel-gabarit">{T.gabarits[gabaritDe(produit)]}</p>
+        <p className="materiel-gabarit">{T.gabarits[gabarit]}</p>
         <h2>{produit.nom}</h2>
         <p className="intro">
           {`${produit.marque} · ${produit.note.moyenne.toLocaleString('fr-FR')} ${T.note_sur} (${produit.note.nombre.toLocaleString('fr-FR')} ${T.avis})`}
@@ -44,7 +47,7 @@ function Fiche({ produit }) {
         </p>
       </header>
 
-      {sectionsDe(produit).map((section) => {
+      {sections.map((section) => {
         const Contenu = SECTIONS[section]
         return (
           <section key={section} aria-labelledby={`titre-${section}`}>
