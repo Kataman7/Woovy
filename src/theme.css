@@ -72,7 +72,8 @@ h1 {
   position: absolute;
   left: var(--espace);
   top: -4rem;
-  padding: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
   background: var(--couleur-surface);
   border-radius: var(--rayon);
   z-index: 2;
