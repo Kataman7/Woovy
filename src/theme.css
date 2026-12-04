@@ -398,13 +398,15 @@ a.bouton {
   text-decoration: none;
 }
 
-.export {
+.export,
+.conditions-action {
   display: grid;
   gap: 0.25rem;
   margin: 0 0 var(--espace);
 }
 
-.export .intro {
+.export .intro,
+.conditions-action .intro {
   margin: 0;
   font-size: 0.875rem;
 }
@@ -713,4 +715,27 @@ a.bouton {
 
 .materiel-fiche-produit tr[aria-current='true'] {
   font-weight: 700;
+
+/* Conditions : cartes de mesures, détails sous la valeur et mention Open-Meteo. */
+.conditions-spot {
+  margin-bottom: var(--espace);
+}
+
+.conditions-cartes {
+  margin-bottom: var(--espace);
+}
+
+/* La marée a le texte le plus long : sa carte prend toute la largeur. */
+.conditions-cartes > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.chiffres .conditions-detail {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--couleur-texte-discret);
+}
+
+.conditions-source {
+  font-size: 0.875rem;
 }
