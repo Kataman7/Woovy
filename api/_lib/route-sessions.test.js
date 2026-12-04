@@ -60,7 +60,7 @@ describe('POST /api/sessions', () => {
     await expect(reponse.json()).resolves.toEqual({
       erreur: 'Certains champs sont invalides.',
       champs: {
-        spot: 'Ce champ est obligatoire.',
+        spot: 'Oups, il manque ce champ.',
         heure_fin: 'Heure attendue au format HH:MM.',
       },
     })
@@ -114,7 +114,7 @@ describe('GET /api/sessions', () => {
   })
 
   it.each([
-    ['', { pseudo: 'Ce champ est obligatoire.' }],
+    ['', { pseudo: 'Oups, il manque ce champ.' }],
     ['?pseudo=a', { pseudo: 'Le pseudo doit compter entre 2 et 30 caractères.' }],
     ['?pseudo=lea&limite=0', { limite: 'Nombre entier positif attendu.' }],
     ['?pseudo=lea&limite=201', { limite: 'Nombre entier positif attendu.' }],
