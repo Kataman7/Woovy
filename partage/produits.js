@@ -1,6 +1,9 @@
 // Catalogue de « Mon matériel » et choix du gabarit de la page produit.
 // Le gabarit et ses sections se déduisent des données, jamais du nom du produit.
 import catalogue from './produits.json' with { type: 'json' }
+import { accessoiresDe } from './accessoires.js'
+import { guideTailles } from './guide-tailles.js'
+import { aDesDonneesSecondeVie } from './seconde-vie.js'
 
 export const CATALOGUE = catalogue
 
@@ -11,7 +14,7 @@ export function trouverProduit(id) {
   return PRODUITS_PAR_ID.get(id) ?? null
 }
 
-export const taillesDe = (produit) => produit.variantes.flatMap((variante) => variante.tailles)
+export { taillesDe } from './variantes.js'
 
 const aUneTaille = (produit, test) => produit.variantes.some((variante) => variante.tailles.some(test))
 
@@ -33,13 +36,27 @@ export function gabaritDe(produit) {
 
 // Ordre des sections de chaque gabarit : le discours change avec le produit.
 const SECTIONS = {
-  technique: ['choix', 'composants', 'caracteristiques', 'atouts', 'magasins', 'entretien', 'tests'],
-  lot: ['choix', 'atouts', 'caracteristiques', 'entretien', 'impact', 'tests'],
-  simple: ['choix', 'atouts', 'caracteristiques', 'entretien', 'tests'],
+  technique: [
+    'choix',
+    'guide',
+    'composants',
+    'caracteristiques',
+    'atouts',
+    'magasins',
+    'accessoires',
+    'entretien',
+    'seconde_vie',
+    'tests',
+  ],
+  lot: ['choix', 'guide', 'atouts', 'accessoires', 'caracteristiques', 'entretien', 'seconde_vie', 'impact', 'tests'],
+  simple: ['choix', 'guide', 'atouts', 'accessoires', 'caracteristiques', 'entretien', 'seconde_vie', 'tests'],
 }
 
 const A_DES_DONNEES = {
   choix: () => true,
+  guide: (produit) => guideTailles(produit) !== null,
+  accessoires: (produit) => accessoiresDe(produit, null).length > 0,
+  seconde_vie: aDesDonneesSecondeVie,
   composants: (produit) => produit.details.length > 0,
   caracteristiques: (produit) => produit.caracteristiques.length > 0,
   atouts: (produit) => produit.atouts.length > 0,
