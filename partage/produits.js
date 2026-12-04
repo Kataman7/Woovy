@@ -4,7 +4,6 @@ import catalogue from './produits.json' with { type: 'json' }
 import { accessoiresDe } from './accessoires.js'
 import { guideTailles } from './guide-tailles.js'
 import { aDesDonneesSecondeVie } from './seconde-vie.js'
-import { taillesDe } from './variantes.js'
 
 export const CATALOGUE = catalogue
 
