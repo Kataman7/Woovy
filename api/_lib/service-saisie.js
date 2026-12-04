@@ -1,11 +1,9 @@
 // Déroulé de POST /api/saisie (docs/api.md) : API Claude si la clé existe,
 // sinon ou en cas d'erreur, repli sans IA. Dans les deux cas, chaque champ
 // passe par validerChampsPartiels. Le récit n'est ni gardé ni journalisé.
-import { MESSAGES, dateDuJourParis, validerChampsPartiels } from '../../partage/session.js'
+import { MAX_RECIT, MESSAGES, dateDuJourParis, validerChampsPartiels } from '../../partage/session.js'
 import { demanderChampsIa } from './saisie-ia.js'
 import { champsParRegles } from './saisie-regles.js'
-
-export const MAX_RECIT = 500
 
 /** Lit le corps de la requête : { valide, texte } ou { valide: false, erreurs }. */
 export function lireDemandeSaisie(corps) {

@@ -105,6 +105,9 @@ function texteFacultatif(champ, longueurMax) {
   }
 }
 
+// Longueur maximale du récit de « Raconte ta session » (POST /api/saisie).
+export const MAX_RECIT = 500
+
 export const LIMITE_CARNET = { defaut: 50, max: 200 }
 
 /**
