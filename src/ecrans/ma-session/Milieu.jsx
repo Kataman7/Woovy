@@ -1,33 +1,26 @@
-import { useId } from 'react'
-import { ACTIVITES, POLLUTIONS, SYMPTOMES } from '../../../partage/session.js'
+import { useState } from 'react'
+import { POLLUTIONS, SYMPTOMES } from '../../../partage/session.js'
 import CasesACocher from '../../composants/CasesACocher.jsx'
 import Champ from '../../composants/Champ.jsx'
 import { TEXTES } from '../../textes.js'
 
 const T = TEXTES.session
+const CHAMPS = ['pollutions', 'symptomes', 'observations']
 
 /** Champs facultatifs, repliés par défaut pour garder une saisie de 30 secondes. */
 export default function Milieu({ valeurs, erreurs, modifier }) {
-  const idActivite = useId()
+  const [ouvert, setOuvert] = useState(false)
+  // Un champ en erreur ne doit jamais rester caché dans la partie repliée.
+  const enErreur = CHAMPS.some((champ) => erreurs[champ])
 
   return (
-    <details className="repli">
+    <details
+      className="repli"
+      open={ouvert || enErreur}
+      onToggle={(evenement) => setOuvert(evenement.currentTarget.open)}
+    >
       <summary>{T.milieu}</summary>
       <div className="formulaire">
-        <div className="champ">
-          <label htmlFor={idActivite}>{T.activite}</label>
-          <select
-            id={idActivite}
-            value={valeurs.activite}
-            onChange={(evenement) => modifier('activite', evenement.target.value)}
-          >
-            {ACTIVITES.map((code) => (
-              <option key={code} value={code}>
-                {TEXTES.activites[code]}
-              </option>
-            ))}
-          </select>
-        </div>
         <CasesACocher
           legende={T.pollutions}
           codes={POLLUTIONS}

@@ -76,10 +76,9 @@ export function spotDeDepart(stockage) {
   return trouverSpot(ville, spot) ?? SPOTS[0]
 }
 
-/** Prépare « Ma session » avec ce spot, en gardant le pseudo déjà retenu. */
+/** Prépare « Ma session » avec ce spot, en gardant le pseudo et l'activité déjà retenus. */
 export function preparerSession(stockage, { ville, spot }) {
-  const { pseudo } = lireMemoire(stockage)
-  ecrireMemoire(stockage, { pseudo, ville, spot })
+  ecrireMemoire(stockage, { ...lireMemoire(stockage), ville, spot })
 }
 
 /** 299 → « ONO (299°) ». */
