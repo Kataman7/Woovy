@@ -27,6 +27,10 @@ describe('cellule', () => {
 })
 
 describe('sessionsEnCsv', () => {
+  it('garde l’ordre des colonnes exportées non modifiable', () => {
+    expect(Object.isFrozen(COLONNES_EXPORT)).toBe(true)
+  })
+
   it('écrit le BOM et la ligne d’en-tête, même sans session', () => {
     expect(sessionsEnCsv([])).toBe(`${BOM}${COLONNES_EXPORT.join(';')}\r\n`)
   })

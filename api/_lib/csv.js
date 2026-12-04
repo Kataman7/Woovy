@@ -47,7 +47,13 @@ export function cellule(valeur) {
 export function sessionsEnCsv(sessions) {
   const lignes = [COLONNES_EXPORT.join(SEPARATEUR)]
   for (const session of sessions) {
-    lignes.push(COLONNES_EXPORT.map((colonne) => cellule(session[colonne])).join(SEPARATEUR))
+    // Construit la ligne directement : plus de tableau de 22 cellules alloué
+    // pour chaque session exportée.
+    let ligne = cellule(session[COLONNES_EXPORT[0]])
+    for (let rang = 1; rang < COLONNES_EXPORT.length; rang += 1) {
+      ligne += SEPARATEUR + cellule(session[COLONNES_EXPORT[rang]])
+    }
+    lignes.push(ligne)
   }
   return `${BOM}${lignes.join(FIN_DE_LIGNE)}${FIN_DE_LIGNE}`
 }
