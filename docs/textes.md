@@ -312,6 +312,7 @@ Lien en haut à droite : **Passer**
 - **Qualité de l'eau** (sous-titre : Envoi direct à Surfrider) : Eau claire • Algues • Déchets • Odeur • Mousse • Hydrocarbures
 - **Interrupteur** : Partager ce relevé avec Surfrider
 - **Plus de détails (facultatif)**
+- **Section dépliée « Produits »** : le titre de référence est « Produits utilisés aujourd'hui » (`session.produits`). La maquette affiche encore « Produits avant la session » : à corriger dans Stitch.
 - **Symptôme** : Aucun
 - **Consentement** : Tes réponses sont partagées avec Surfrider, de façon anonyme. Les symptômes sont des données de santé : on ne les envoie qu'avec ton accord.
 
@@ -343,6 +344,38 @@ Lien en haut à droite : **Passer**
 - **Compteurs** : Sessions • Heures à l'eau • Signalements • Symptômes
 - **Blocs** : Sessions par semaine • Temps moyen à l'eau • Derniers signalements (Spot, Constat, Date)
 - **Sans données pour un filtre** : Pas encore de données pour ce filtre. Essaie une autre période.
+
+### Écran vide « Aucune session »
+
+- **Titre** : Aucune session pour l'instant
+- **Texte de la maquette** : Note ta première session pour suivre tes sorties et tes défis.
+- **Bouton de la maquette** : Note ta première session
+- **À aligner** : le code utilise déjà `carnet.vide` (« Ta première vague t'attend. Démarre une session pour la noter ici. ») et `carnet.premiere` (« Démarrer ma session »). L'appli n'a pas de « défis » : mets le texte et le bouton de la maquette comme dans le code.
+
+### Connexion (maquette, pas encore dans l'appli)
+
+- **Titre** : Connexion
+- **Champs** : Adresse e-mail • Mot de passe (icône afficher / masquer)
+- **Bouton** : Se connecter
+- **Lien** : Mot de passe oublié ?
+- **Bas de page** : Pas encore de compte ? **Créer un compte**
+- Sans barre de navigation.
+
+### Créer un compte (maquette, pas encore dans l'appli)
+
+- **Titre** : Créer un compte
+- **Champs** : Prénom • Nom • Adresse e-mail • Mot de passe • Confirmer le mot de passe
+- **Case à cocher** : J'accepte les conditions d'utilisation
+- **Bouton** : Créer mon compte
+- **Bas de page** : Déjà un compte ? **Se connecter**
+- Sans barre de navigation.
+
+### En-tête de compte (prévu, pas encore dans les maquettes)
+
+- **Nom affiché en petit** : {prénom} {nom}
+- **Bouton** : Déconnexion
+- Sur tous les écrans sauf l'ouverture, la connexion et la création de compte.
+- **Attention** : `session.pseudo_aide` dit « Sans mot de passe » et le consentement parle de partage « anonyme ». À trancher avec le Pilote avant de coder les comptes.
 
 ### Messages d'erreur
 
