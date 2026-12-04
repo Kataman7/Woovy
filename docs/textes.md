@@ -167,9 +167,53 @@ La période s'affiche ainsi : « Douze derniers mois : du 1 janvier 2026 au
 4 décembre 2026 ». Textes composés par le code : « 1 session », « 3 sessions » ; un temps s'écrit
 « 45 min » sous une heure, « 3 h 05 » au-delà.
 
-## Conditions, Mon matériel, Mon carnet
+## Conditions
 
-À compléter au début de chaque écran (étapes 2 à 5 du plan).
+| Clé | Texte |
+|---|---|
+| `conditions.titre` | Conditions |
+| `conditions.intro` | Houle, vent et marée sur ton spot, pour préparer ta session. |
+| `conditions.choix_spot` | Spot |
+| `conditions.prevision` | Prévision pour |
+| `conditions.houle` | Houle |
+| `conditions.vagues` | Vagues |
+| `conditions.periode` | Période |
+| `conditions.direction` | Direction |
+| `conditions.vent` | Vent |
+| `conditions.rafales` | Rafales |
+| `conditions.meteo` | Météo |
+| `conditions.air` | Air |
+| `conditions.eau` | Eau |
+| `conditions.maree` | Marée |
+| `conditions.mer_monte` | La mer monte |
+| `conditions.mer_descend` | La mer descend |
+| `conditions.mer_etale` | Mer étale |
+| `conditions.pleine_mer` | Pleine mer vers |
+| `conditions.basse_mer` | Basse mer vers |
+| `conditions.maree_aide` | Estimation du niveau de la mer, pas un annuaire des marées officiel. |
+| `conditions.non_disponible` | Non disponible |
+| `conditions.j_y_vais` | J'y vais |
+| `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ce spot déjà rempli. |
+| `conditions.source` | Weather data by Open-Meteo.com |
+| `conditions.meteo_codes.degage` | Ciel dégagé |
+| `conditions.meteo_codes.plutot_degage` | Plutôt dégagé |
+| `conditions.meteo_codes.nuageux` | Partiellement nuageux |
+| `conditions.meteo_codes.couvert` | Couvert |
+| `conditions.meteo_codes.brouillard` | Brouillard |
+| `conditions.meteo_codes.bruine` | Bruine |
+| `conditions.meteo_codes.pluie` | Pluie |
+| `conditions.meteo_codes.neige` | Neige |
+| `conditions.meteo_codes.averses` | Averses |
+| `conditions.meteo_codes.averses_neige` | Averses de neige |
+| `conditions.meteo_codes.orage` | Orage |
+
+L'heure s'écrit « 14 h ». Une mesure s'écrit à la française avec son unité :
+« 1,5 m », « 11 s », « 7,1 nœuds », « 15,1 °C ». Une direction s'écrit avec le
+point cardinal d'où viennent la houle ou le vent, puis les degrés : « ONO (299°) ».
 
 Mention obligatoire partout où des conditions sont affichées :
 « Weather data by Open-Meteo.com », avec un lien vers https://open-meteo.com/.
+
+## Mon matériel, Mon carnet
+
+À compléter au début de chaque écran (étapes 2 à 5 du plan).
