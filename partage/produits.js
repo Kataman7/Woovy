@@ -69,9 +69,17 @@ const A_DES_DONNEES = {
   tests: (produit) => Boolean(produit.tests),
 }
 
+// Les sections d'un produit ne dépendent que de sa fiche : on les calcule une
+// fois, puis on les partage entre les rendus (couleur, taille, mode lecture).
+const SECTIONS_PAR_PRODUIT = new WeakMap()
+
 /** Sections à afficher, dans l'ordre du gabarit, sans celles qui n'ont pas de données. */
 export function sectionsDe(produit) {
-  return SECTIONS[gabaritDe(produit)].filter((section) => A_DES_DONNEES[section](produit))
+  const memoisees = SECTIONS_PAR_PRODUIT.get(produit)
+  if (memoisees) return memoisees
+  const sections = SECTIONS[gabaritDe(produit)].filter((section) => A_DES_DONNEES[section](produit))
+  SECTIONS_PAR_PRODUIT.set(produit, sections)
+  return sections
 }
 
 const FORMAT_PRIX = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })

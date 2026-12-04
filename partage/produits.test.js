@@ -151,6 +151,11 @@ describe('sectionsDe', () => {
       expect(sections).toEqual(expect.arrayContaining(['guide', 'accessoires', 'seconde_vie']))
     }
   })
+
+  it('garde les sections partagées non modifiables', () => {
+    const sections = sectionsDe(trouverProduit('velo-gravel-grvl-af'))
+    expect(Object.isFrozen(sections)).toBe(true)
+  })
 })
 
 describe('prix et choix par défaut', () => {
