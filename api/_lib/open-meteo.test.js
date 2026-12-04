@@ -116,6 +116,16 @@ describe('fusionnerConditions', () => {
     expect(conditions.heures[1].eau_c).toBeNull()
   })
 
+  it('range les heures dans l’ordre chronologique', () => {
+    const meteo = { hourly: { time: ['2026-12-04T10:00', '2026-12-04T09:00'], temperature_2m: [9, 8] } }
+    const marine = { hourly: { time: ['2026-12-04T08:00'], wave_height: [1] } }
+    expect(fusionnerConditions(marine, meteo).heures.map(({ heure }) => heure)).toEqual([
+      '2026-12-04T08:00',
+      '2026-12-04T09:00',
+      '2026-12-04T10:00',
+    ])
+  })
+
   it('garde au plus 48 heures', () => {
     const time = Array.from({ length: 60 }, (_, rang) => `2026-12-${String(4 + Math.floor(rang / 24)).padStart(2, '0')}T${String(rang % 24).padStart(2, '0')}:00`)
     expect(fusionnerConditions({ hourly: { time } }, {}).heures).toHaveLength(NOMBRE_HEURES)
