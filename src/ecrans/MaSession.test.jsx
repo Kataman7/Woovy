@@ -228,7 +228,23 @@ describe('Ma session : fréquentation, produits et milieu', () => {
     expect(repli).not.toHaveAttribute('open')
     expect(within(repli).getByRole('group', { name: 'Pollution visible' })).toBeInTheDocument()
     expect(within(repli).getByRole('group', { name: 'Symptômes après la session' })).toBeInTheDocument()
-    expect(within(repli).getByLabelText('Activité')).toHaveValue('surf')
+  })
+
+  it('choisit l’activité d’une touche, hors de la partie repliée, surf par défaut', () => {
+    render(<MaSession />)
+
+    const activite = screen.getByRole('group', { name: 'Activité' })
+    expect(activite.closest('details')).toBeNull()
+    expect(within(activite).getAllByRole('radio')).toHaveLength(7)
+    expect(within(activite).getByRole('radio', { name: 'Surf' })).toBeChecked()
+  })
+
+  it('reprend l’activité de la dernière session', () => {
+    localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea_40', activite: 'paddle' }))
+
+    render(<MaSession />)
+
+    expect(screen.getByRole('radio', { name: 'Stand up paddle' })).toBeChecked()
   })
 
   it('envoie la fréquentation, les produits et les observations', async () => {
@@ -242,7 +258,7 @@ describe('Ma session : fréquentation, produits et milieu', () => {
     cocher('Crème solaire')
     cocher('Autre')
     saisir('Précise le produit', 'wax')
-    saisir('Activité', 'bodyboard')
+    fireEvent.click(screen.getByRole('radio', { name: 'Bodyboard' }))
     cocher('Déchets')
     cocher('Mousse')
     cocher('Mousse')

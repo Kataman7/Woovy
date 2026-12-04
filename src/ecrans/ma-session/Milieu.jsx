@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import { ACTIVITES, POLLUTIONS, SYMPTOMES } from '../../../partage/session.js'
+import { POLLUTIONS, SYMPTOMES } from '../../../partage/session.js'
 import CasesACocher from '../../composants/CasesACocher.jsx'
 import Champ from '../../composants/Champ.jsx'
 import { TEXTES } from '../../textes.js'
@@ -8,26 +7,10 @@ const T = TEXTES.session
 
 /** Champs facultatifs, repliés par défaut pour garder une saisie de 30 secondes. */
 export default function Milieu({ valeurs, erreurs, modifier }) {
-  const idActivite = useId()
-
   return (
     <details className="repli">
       <summary>{T.milieu}</summary>
       <div className="formulaire">
-        <div className="champ">
-          <label htmlFor={idActivite}>{T.activite}</label>
-          <select
-            id={idActivite}
-            value={valeurs.activite}
-            onChange={(evenement) => modifier('activite', evenement.target.value)}
-          >
-            {ACTIVITES.map((code) => (
-              <option key={code} value={code}>
-                {TEXTES.activites[code]}
-              </option>
-            ))}
-          </select>
-        </div>
         <CasesACocher
           legende={T.pollutions}
           codes={POLLUTIONS}
