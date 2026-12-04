@@ -81,3 +81,51 @@ export function preparerSession(stockage, { ville, spot }) {
   const { pseudo } = lireMemoire(stockage)
   ecrireMemoire(stockage, { pseudo, ville, spot })
 }
+
+/** 299 → « ONO (299°) ». */
+export function formaterDirection(degres) {
+  return degres == null ? T.non_disponible : `${pointCardinal(degres)} (${Math.round(degres)}°)`
+}
+
+const TEXTES_TENDANCE = { monte: T.mer_monte, descend: T.mer_descend, etale: T.mer_etale }
+
+function lignesMaree(heures) {
+  const extreme = prochainExtreme(heures)
+  const details = []
+  if (extreme) {
+    const libelle = extreme.type === 'haute' ? T.pleine_mer : T.basse_mer
+    details.push(`${libelle} ${formaterHeure(extreme.heure)}`)
+  }
+  details.push(T.maree_aide)
+  return { titre: T.maree, valeur: TEXTES_TENDANCE[tendanceMer(heures)] ?? T.non_disponible, details }
+}
+
+/** Contenu des cartes de l'écran : un titre, la valeur principale et ses détails. */
+export function cartesConditions({ actuel, heures }) {
+  return [
+    {
+      titre: T.houle,
+      valeur: formaterMesure(actuel.houle_m, 'm'),
+      details: [
+        `${T.periode} : ${formaterMesure(actuel.houle_periode_s, 's', 0)}`,
+        `${T.direction} : ${formaterDirection(actuel.houle_direction)}`,
+        `${T.vagues} : ${formaterMesure(actuel.vagues_m, 'm')}`,
+      ],
+    },
+    {
+      titre: T.vent,
+      valeur: formaterMesure(actuel.vent_noeuds, 'nœuds', 0),
+      details: [
+        `${T.rafales} : ${formaterMesure(actuel.rafales_noeuds, 'nœuds', 0)}`,
+        `${T.direction} : ${formaterDirection(actuel.vent_direction)}`,
+      ],
+    },
+    {
+      titre: T.meteo,
+      valeur: texteMeteo(actuel.code_meteo),
+      details: [`${T.air} : ${formaterMesure(actuel.air_c, '°C')}`],
+    },
+    { titre: T.eau, valeur: formaterMesure(actuel.eau_c, '°C'), details: [] },
+    lignesMaree(heures),
+  ]
+}

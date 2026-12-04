@@ -398,13 +398,15 @@ a.bouton {
   text-decoration: none;
 }
 
-.export {
+.export,
+.conditions-action {
   display: grid;
   gap: 0.25rem;
   margin: 0 0 var(--espace);
 }
 
-.export .intro {
+.export .intro,
+.conditions-action .intro {
   margin: 0;
   font-size: 0.875rem;
 }
@@ -590,4 +592,19 @@ a.bouton {
 
 .message-erreur p {
   margin: 0 0 0.75rem;
+}
+
+/* Conditions : cartes de mesures, détails sous la valeur et mention Open-Meteo. */
+.conditions-cartes {
+  margin-bottom: var(--espace);
+}
+
+.chiffres .conditions-detail {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--couleur-texte-discret);
+}
+
+.conditions-source {
+  font-size: 0.875rem;
 }

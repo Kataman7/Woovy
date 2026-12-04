@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { SPOTS } from '../../donnees/spots.js'
 import { lireMemoire } from '../ma-session/formulaire.js'
 import {
+  cartesConditions,
   formaterHeure,
   formaterMesure,
   pointCardinal,
@@ -121,5 +122,52 @@ describe('preparerSession', () => {
     preparerSession(stockage, { ville: 'Plomeur', spot: 'La Torche', latitude: 47.838 })
 
     expect(lireMemoire(stockage)).toEqual({ pseudo: 'lea', ville: 'Plomeur', spot: 'La Torche' })
+  })
+})
+
+describe('cartesConditions', () => {
+  const ACTUEL = {
+    heure: '2026-12-04T00:00',
+    vagues_m: 1.52,
+    vagues_direction: 299,
+    vagues_periode_s: 11.3,
+    houle_m: 1.5,
+    houle_direction: 299,
+    houle_periode_s: 9.4,
+    eau_c: 15.1,
+    niveau_mer_m: 0.6,
+    air_c: 7.4,
+    vent_noeuds: 7.1,
+    vent_direction: 119,
+    rafales_noeuds: 7.6,
+    code_meteo: 0,
+  }
+
+  it('décrit houle, vent, météo, eau et marée', () => {
+    const heures = [ACTUEL, ...niveaux(0.6, 0.23, -0.31, -0.9, -0.5).slice(1)]
+    expect(cartesConditions({ actuel: ACTUEL, heures })).toEqual([
+      { titre: 'Houle', valeur: '1,5 m', details: ['Période : 9 s', 'Direction : ONO (299°)', 'Vagues : 1,5 m'] },
+      { titre: 'Vent', valeur: '7 nœuds', details: ['Rafales : 8 nœuds', 'Direction : ESE (119°)'] },
+      { titre: 'Météo', valeur: 'Ciel dégagé', details: ['Air : 7,4 °C'] },
+      { titre: 'Eau', valeur: '15,1 °C', details: [] },
+      {
+        titre: 'Marée',
+        valeur: 'La mer descend',
+        details: ['Basse mer vers 3 h', 'Estimation du niveau de la mer, pas un annuaire des marées officiel.'],
+      },
+    ])
+  })
+
+  it('reste lisible quand des mesures manquent', () => {
+    const vide = Object.fromEntries(Object.keys(ACTUEL).map((cle) => [cle, null]))
+    const cartes = cartesConditions({ actuel: vide, heures: [vide] })
+
+    expect(cartes[0].details[1]).toBe('Direction : Non disponible')
+    expect(cartes[4]).toMatchObject({ valeur: 'Non disponible', details: [expect.stringContaining('Estimation')] })
+  })
+
+  it('annonce la pleine mer', () => {
+    const heures = niveaux(0.1, 0.8, 1.4, 1.1)
+    expect(cartesConditions({ actuel: { ...ACTUEL, ...heures[0] }, heures })[4].details[0]).toBe('Pleine mer vers 2 h')
   })
 })
