@@ -152,7 +152,7 @@ describe('cartesConditions', () => {
       { titre: 'Eau', valeur: '15,1 °C', details: [] },
       {
         titre: 'Marée',
-        valeur: 'La mer descend',
+        valeur: 'Marée descendante',
         details: ['Basse mer vers 3 h', 'Estimation du niveau de la mer, pas un annuaire des marées officiel.'],
       },
     ])

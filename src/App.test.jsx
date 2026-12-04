@@ -17,7 +17,7 @@ describe('App', () => {
   it('ouvre « Ma session » par défaut', async () => {
     render(<App />)
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Ma session' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Note ta session' })).toBeInTheDocument()
   })
 
   it('propose les quatre onglets et signale l’onglet courant', async () => {

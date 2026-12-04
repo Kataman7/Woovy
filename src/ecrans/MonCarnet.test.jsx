@@ -7,6 +7,7 @@ const reponseJson = (corps, statut = 200) =>
   new Response(JSON.stringify(corps), { status: statut, headers: { 'Content-Type': 'application/json' } })
 
 const aujourdhui = dateDuJourParis()
+const VIDE = 'Aucune session pour l’instant. Ta première vague t’attend. Démarre une session pour la noter ici.'
 
 const session = (id, modifs = {}) => ({
   id,
@@ -43,7 +44,7 @@ describe('Mon carnet', () => {
     render(<MonCarnet />)
 
     expect(await screen.findByText('Indique ton pseudo pour retrouver tes sessions.')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Enregistrer une session' })).toHaveAttribute('href', '#/session')
+    expect(screen.getByRole('link', { name: 'Démarrer ma session' })).toHaveAttribute('href', '#/session')
     expect(faux).not.toHaveBeenCalled()
   })
 
@@ -97,7 +98,7 @@ describe('Mon carnet', () => {
 
     render(<MonCarnet />)
 
-    expect(await screen.findByText('Aucune session pour ce pseudo.')).toBeInTheDocument()
+    expect(await screen.findByText(VIDE)).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Mon bilan' })).not.toBeInTheDocument()
   })
 
@@ -105,7 +106,7 @@ describe('Mon carnet', () => {
     retenirPseudo('lea_40')
     faux.mockResolvedValue(reponseJson({ sessions: [] }))
     render(<MonCarnet />)
-    await screen.findByText('Aucune session pour ce pseudo.')
+    await screen.findByText(VIDE)
 
     fireEvent.change(screen.getByLabelText('Pseudo'), { target: { value: '  Tom_64 ' } })
     faux.mockResolvedValue(reponseJson({ sessions: [session('9', { pseudo: 'tom_64' })] }))

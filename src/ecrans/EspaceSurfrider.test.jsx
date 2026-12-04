@@ -57,7 +57,7 @@ describe('EspaceSurfrider', () => {
   it('propose l’export CSV de toutes les sessions', () => {
     render(<EspaceSurfrider />)
 
-    const lien = screen.getByRole('link', { name: 'Exporter toutes les sessions (CSV)' })
+    const lien = screen.getByRole('link', { name: 'Exporter en CSV' })
     expect(lien).toHaveAttribute('href', '/api/export')
     expect(lien).toHaveAttribute('download')
   })
@@ -111,7 +111,7 @@ describe('EspaceSurfrider', () => {
 
     render(<EspaceSurfrider />)
 
-    expect(await screen.findByText('Aucune session enregistrée sur la période.')).toBeInTheDocument()
+    expect(await screen.findByText('Pas encore de données pour cette période.')).toBeInTheDocument()
     expect(screen.getByText('Aucune pollution signalée pour l’instant.')).toBeInTheDocument()
     expect(screen.queryByTestId('carte')).not.toBeInTheDocument()
   })
