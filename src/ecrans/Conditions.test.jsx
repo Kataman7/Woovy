@@ -82,7 +82,7 @@ describe('Conditions', () => {
   })
 
   it('« J’y vais » ouvre Ma session avec le spot choisi, sans perdre le pseudo', async () => {
-    localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord' }))
+    localStorage.setItem('woovy.surfeur', JSON.stringify({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord', activite: 'nage' }))
     render(<Conditions />)
     fireEvent.change(screen.getByLabelText('Spot'), { target: { value: '13' } })
 
@@ -90,7 +90,7 @@ describe('Conditions', () => {
     expect(bouton).toHaveAttribute('href', '#/session')
     fireEvent.click(bouton)
 
-    expect(lireMemoire(localStorage)).toEqual({ pseudo: 'lea', ville: 'Plomeur', spot: 'La Torche' })
+    expect(lireMemoire(localStorage)).toEqual({ pseudo: 'lea', ville: 'Plomeur', spot: 'La Torche', activite: 'nage' })
     await screen.findByText('Prévision pour 14 h')
   })
 

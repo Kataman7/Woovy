@@ -1,4 +1,4 @@
-import { PRODUITS, calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
+import { ACTIVITES, PRODUITS, calculerDureeMinutes, formaterDuree } from '../../partage/session.js'
 import CasesACocher from '../composants/CasesACocher.jsx'
 import Champ from '../composants/Champ.jsx'
 import { spotsDe, villesConnues } from '../donnees/spots.js'
@@ -74,6 +74,15 @@ export default function MaSession() {
           {T.duree} : <output>{duree ? formaterDuree(duree) : '--:--'}</output>
         </p>
 
+        <CasesACocher
+          legende={T.activite}
+          codes={ACTIVITES}
+          libelles={TEXTES.activites}
+          unique
+          nom="activite"
+          cochees={[valeurs.activite]}
+          onChange={(code) => modifier('activite', code)}
+        />
         <Frequentation valeurs={valeurs} modifier={modifier} />
         <CasesACocher
           legende={T.produits}

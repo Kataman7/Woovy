@@ -116,12 +116,12 @@ describe('spotDeDepart', () => {
 })
 
 describe('preparerSession', () => {
-  it('retient le spot choisi en gardant le pseudo', () => {
-    const stockage = stockageDeTest({ 'woovy.surfeur': JSON.stringify({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord' }) })
+  it('retient le spot choisi en gardant le pseudo et l’activité', () => {
+    const stockage = stockageDeTest({ 'woovy.surfeur': JSON.stringify({ pseudo: 'lea', ville: 'Hossegor', spot: 'La Nord', activite: 'nage' }) })
 
     preparerSession(stockage, { ville: 'Plomeur', spot: 'La Torche', latitude: 47.838 })
 
-    expect(lireMemoire(stockage)).toEqual({ pseudo: 'lea', ville: 'Plomeur', spot: 'La Torche' })
+    expect(lireMemoire(stockage)).toEqual({ pseudo: 'lea', ville: 'Plomeur', spot: 'La Torche', activite: 'nage' })
   })
 })
 
