@@ -1,16 +1,16 @@
 # Woovy : textes de l'interface
 
-Référence des textes affichés. Le code les lit dans `src/textes.js`, qui reprend
-ce document mot pour mot (un test le vérifie). On ajoute ici les textes d'un écran
-avant de le coder.
+Voici tous les textes que l'appli affiche. `src/textes.js` en est la copie exacte,
+mot pour mot, et un test le vérifie. Avant de coder un nouvel écran, on écrit
+d'abord ses textes ici.
 
-Ton : chaleureux, tutoiement, phrases très courtes. Formulations de Rémi, reprises
-des maquettes.
+Ton : chaleureux, avec tutoiement et des phrases très courtes. Les formulations
+viennent de Rémi et des maquettes.
 
 ## Aperçu du lien (index.html)
 
 - **Titre** : Woovy : surfe, note, protège l'océan
-- **Description** : Les conditions de ton spot, ta session en 30 secondes, et ton aide pour la qualité de l'eau.
+- **Description** : Les conditions de ton spot, ta session en 30 secondes, et un coup de main pour la qualité de l'eau.
 
 ## Général
 
@@ -19,7 +19,7 @@ des maquettes.
 | `appli.nom` | Woovy |
 | `appli.accroche` | Surfe. Note. Protège l’océan. |
 | `appli.chargement` | Chargement… |
-| `appli.erreur` | Une erreur est survenue. Réessaie dans un instant. |
+| `appli.erreur` | Un souci est survenu. Réessaie dans un instant. |
 | `appli.reessayer` | Réessayer |
 | `appli.aller_au_contenu` | Aller au contenu |
 
@@ -47,7 +47,7 @@ des maquettes.
 | Clé | Texte |
 |---|---|
 | `conditions.titre` | Conditions |
-| `conditions.intro` | Houle, vent et marée de ton spot. Fini de jongler entre cinq sites. |
+| `conditions.intro` | Houle, vent et marée de ton spot, au même endroit. Plus besoin de jongler entre cinq sites. |
 | `conditions.choix_spot` | Spot |
 | `conditions.prevision` | Prévision pour |
 | `conditions.houle` | Houle |
@@ -65,10 +65,10 @@ des maquettes.
 | `conditions.mer_etale` | Mer étale |
 | `conditions.pleine_mer` | Pleine mer vers |
 | `conditions.basse_mer` | Basse mer vers |
-| `conditions.maree_aide` | Estimation du niveau de la mer, pas un annuaire des marées officiel. |
+| `conditions.maree_aide` | Estimation du niveau de la mer. Ce n’est pas un annuaire officiel des marées. |
 | `conditions.non_disponible` | Non disponible |
 | `conditions.j_y_vais` | Démarrer ma session |
-| `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ce spot déjà rempli. |
+| `conditions.j_y_vais_aide` | Ouvre « Ma session » avec ton spot déjà choisi. |
 | `conditions.source` | Weather data by Open-Meteo.com |
 | `conditions.meteo_codes.degage` | Ciel dégagé |
 | `conditions.meteo_codes.plutot_degage` | Plutôt dégagé |
@@ -87,10 +87,10 @@ des maquettes.
 | Clé | Texte |
 |---|---|
 | `session.titre` | Note ta session |
-| `session.intro` | Enregistre ton temps à l’eau et aide Surfrider à protéger la qualité de l’eau. |
+| `session.intro` | Note ton temps dans l’eau et aide Surfrider à protéger la qualité de l’eau. |
 | `session.identification` | Ma session |
 | `session.pseudo` | Pseudo |
-| `session.pseudo_aide` | Sans mot de passe. Garde le même pour retrouver ton carnet. |
+| `session.pseudo_aide` | Pas de mot de passe. Garde le même pseudo pour retrouver ton carnet. |
 | `session.ville` | Ville |
 | `session.spot` | Spot |
 | `session.date` | Date |
@@ -115,27 +115,27 @@ des maquettes.
 | `session.observations` | Remarques |
 | `session.enregistrer` | Enregistrer ma session |
 | `session.envoi` | Enregistrement… |
-| `session.succes` | Merci ! Ta session est envoyée à Surfrider. Chaque réponse compte pour l’océan. |
+| `session.succes` | Merci ! Ta session est bien envoyée à Surfrider. Chaque réponse aide l’océan. |
 | `session.nouvelle` | Enregistrer une autre session |
-| `session.erreur_champs` | Vérifie les champs signalés. |
+| `session.erreur_champs` | Vérifie les champs marqués. |
 
 ## Messages de validation
 
-Messages sous les champs de « Ma session », renvoyés aussi par l'API. Le code
-les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
+Messages affichés sous les champs de « Ma session », et renvoyés aussi par l'API.
+Le code les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 
 | Clé | Texte |
 |---|---|
 | `MESSAGES.requis` | Oups, il manque ce champ. |
-| `MESSAGES.pseudo` | Le pseudo doit compter entre 2 et 30 caractères. |
+| `MESSAGES.pseudo` | Ton pseudo doit faire entre 2 et 30 caractères. |
 | `MESSAGES.texte_long` | Ce texte est trop long. |
-| `MESSAGES.date` | Date attendue au format AAAA-MM-JJ. |
+| `MESSAGES.date` | Écris la date au format AAAA-MM-JJ. |
 | `MESSAGES.date_future` | La date ne peut pas être dans le futur. |
-| `MESSAGES.heure` | Heure attendue au format HH:MM. |
-| `MESSAGES.duree` | L'heure de fin doit être différente de l'heure de début. |
-| `MESSAGES.entier` | Nombre entier positif attendu. |
-| `MESSAGES.choix` | Choix non reconnu. |
-| `MESSAGES.coordonnee` | Coordonnée invalide. |
+| `MESSAGES.heure` | Écris l'heure au format HH:MM. |
+| `MESSAGES.duree` | L'heure de fin doit être différente de celle de début. |
+| `MESSAGES.entier` | Entre un nombre entier positif. |
+| `MESSAGES.choix` | Ce choix n'existe pas. |
+| `MESSAGES.coordonnee` | Cette coordonnée n'est pas valide. |
 
 ## Activités
 
@@ -188,10 +188,10 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | Clé | Texte |
 |---|---|
 | `carnet.titre` | Mon carnet |
-| `carnet.intro` | Tes sessions et ton temps passé dans l’eau. |
+| `carnet.intro` | Retrouve tes sessions et le temps que tu passes dans l’eau. |
 | `carnet.voir` | Voir mon carnet |
-| `carnet.sans_pseudo` | Indique ton pseudo pour retrouver tes sessions. |
-| `carnet.vide` | Aucune session pour l’instant. Ta première vague t’attend. Démarre une session pour la noter ici. |
+| `carnet.sans_pseudo` | Entre ton pseudo pour retrouver tes sessions. |
+| `carnet.vide` | Aucune session pour l’instant. Ta première vague t’attend : démarre une session et elle apparaîtra ici. |
 | `carnet.premiere` | Démarrer ma session |
 | `carnet.bilan` | Mon bilan |
 | `carnet.periode` | Douze derniers mois |
@@ -208,7 +208,7 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | Clé | Texte |
 |---|---|
 | `materiel.titre` | Mon matériel |
-| `materiel.intro` | Deux équipements Decathlon autour de la session : la page s’adapte à chaque produit. |
+| `materiel.intro` | Deux équipements Decathlon pour ta session : la page s’adapte à chaque produit. |
 | `materiel.choix_produit` | Produit présenté |
 | `materiel.avis` | avis |
 | `materiel.note_sur` | sur 5 |
@@ -236,7 +236,7 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.en_stock` | En stock en ligne |
 | `materiel.en_rupture` | Indisponible en ligne |
 | `materiel.composition` | Composition |
-| `materiel.magasins_aide` | Nombre de magasins où la taille est disponible, pour l’essayer ou la faire régler à l’atelier. |
+| `materiel.magasins_aide` | Nombre de magasins où cette taille est en stock, pour l’essayer ou la faire régler à l’atelier. |
 | `materiel.colonne_taille` | Taille |
 | `materiel.colonne_ligne` | En ligne |
 | `materiel.colonne_magasins` | Magasins |
@@ -259,34 +259,34 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.guide.aide` | D’après la fiche Decathlon : de {min} à {max}. |
 | `materiel.guide.conseil` | Taille conseillée : {taille} |
 | `materiel.guide.entre` | Tu es entre {petite} et {grande} : on te conseille la plus petite. |
-| `materiel.guide.hors_plage` | Aucune taille de ce produit ne correspond. Demande conseil en magasin. |
+| `materiel.guide.hors_plage` | Aucune taille de ce produit ne te correspond. Demande conseil en magasin. |
 | `materiel.guide.magasins` | Disponible dans {nombre} magasin(s) pour l’essayer. |
 | `materiel.guide.choisir` | Choisir la taille {taille} |
-| `materiel.guide.deja_choisie` | C’est la taille choisie dans « Mon choix ». |
-| `materiel.accessoires.intro` | Ce qui va bien avec ce produit pour aller à ton spot, d’après les conditions du moment. |
+| `materiel.guide.deja_choisie` | C’est déjà la taille choisie dans « Mon choix ». |
+| `materiel.accessoires.intro` | Ce qui va bien avec ce produit pour aller à ton spot, selon les conditions du moment. |
 | `materiel.accessoires.spot` | Spot |
 | `materiel.accessoires.sans_conditions` | Conditions indisponibles : voici l’essentiel, sans la météo du jour. |
-| `materiel.accessoires.familles` | Des familles d’accessoires, à choisir en magasin ou sur decathlon.fr. |
+| `materiel.accessoires.familles` | Des types d’accessoires, à choisir en magasin ou sur decathlon.fr. |
 | `materiel.accessoires.regles.porte_planche.nom` | Porte-planche latéral |
-| `materiel.accessoires.regles.porte_planche.pourquoi` | La planche sur le côté, les mains sur le cintre. Charge maximale du vélo : {charge} kg, toi et la planche compris. |
+| `materiel.accessoires.regles.porte_planche.pourquoi` | La planche reste sur le côté et tes mains sur le cintre. Le vélo supporte {charge} kg au maximum, toi et la planche compris. |
 | `materiel.accessoires.regles.antivol.nom` | Antivol |
-| `materiel.accessoires.regles.antivol.pourquoi` | Le vélo reste seul sur le parking pendant toute ta session. |
+| `materiel.accessoires.regles.antivol.pourquoi` | Ton vélo reste seul sur le parking pendant toute ta session. |
 | `materiel.accessoires.regles.eclairage.nom` | Éclairage avant et arrière |
-| `materiel.accessoires.regles.eclairage.pourquoi` | Le soleil se couche vers {heure} h : le retour du spot se fera de nuit. |
+| `materiel.accessoires.regles.eclairage.pourquoi` | Le soleil se couche vers {heure} h : tu rentreras de nuit. |
 | `materiel.accessoires.regles.eclairage_fourni.nom` | Éclairage livré avec le vélo |
-| `materiel.accessoires.regles.eclairage_fourni.pourquoi` | Le soleil se couche vers {heure} h : installe-le avant de partir, le retour du spot se fera de nuit. |
+| `materiel.accessoires.regles.eclairage_fourni.pourquoi` | Le soleil se couche vers {heure} h : installe-le avant de partir, tu rentreras de nuit. |
 | `materiel.accessoires.regles.garde_boue.nom` | Garde-boue |
 | `materiel.accessoires.regles.garde_boue.pourquoi` | Il pleut sur le spot : la route du retour sera mouillée. |
 | `materiel.accessoires.regles.gants.nom` | Gants et coupe-vent |
-| `materiel.accessoires.regles.gants.pourquoi` | Air à {air} °C et vent à {vent} nœuds : tu rentres mouillé, le froid se sent vite. |
+| `materiel.accessoires.regles.gants.pourquoi` | Il fait {air} °C et le vent souffle à {vent} nœuds : tu rentres mouillé, et le froid se sent vite. |
 | `materiel.accessoires.regles.anti_corrosion.nom` | Lubrifiant anti-corrosion |
 | `materiel.accessoires.regles.anti_corrosion.pourquoi` | La fiche d’entretien met en garde contre l’air salin, et ton spot est au bord de la mer. |
 | `materiel.accessoires.regles.chaussons.nom` | Chaussons en néoprène |
-| `materiel.accessoires.regles.chaussons.pourquoi` | Eau à {eau} °C : les chaussons pendant la session, les chaussettes après. |
+| `materiel.accessoires.regles.chaussons.pourquoi` | L’eau est à {eau} °C : chaussons pendant la session, chaussettes après. |
 | `materiel.accessoires.regles.poncho.nom` | Poncho de bain |
-| `materiel.accessoires.regles.poncho.pourquoi` | Air à {air} °C, eau à {eau} °C : tu te changes au chaud et à l’abri. |
+| `materiel.accessoires.regles.poncho.pourquoi` | L’air est à {air} °C et l’eau à {eau} °C : change-toi au chaud et à l’abri. |
 | `materiel.accessoires.regles.sac_etanche.nom` | Sac étanche |
-| `materiel.accessoires.regles.sac_etanche.pourquoi` | La combinaison mouillée d’un côté, les affaires sèches de l’autre. |
+| `materiel.accessoires.regles.sac_etanche.pourquoi` | Combinaison mouillée d’un côté, affaires sèches de l’autre. |
 | `materiel.lecture.titre` | Confort de lecture |
 | `materiel.lecture.epuree` | Lecture épurée |
 | `materiel.lecture.plus_petit` | Réduire le texte |
@@ -300,28 +300,28 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `materiel.lecture.resume_atouts` | Points forts : {atouts}. |
 | `materiel.lecture.resume_surf` | Côté surf : {surf} |
 | `materiel.seconde_vie.indice` | Indice de durabilité Woovy : {remplis} critères sur {total} |
-| `materiel.seconde_vie.indice_aide` | Calculé par Woovy d’après la fiche du produit. Ce n’est pas l’indice officiel de réparabilité. |
+| `materiel.seconde_vie.indice_aide` | Calculé par Woovy à partir de la fiche du produit. Ce n’est pas l’indice officiel de réparabilité. |
 | `materiel.seconde_vie.rempli` | oui |
 | `materiel.seconde_vie.manquant` | non |
 | `materiel.seconde_vie.criteres.notice` | Notice de montage et d’entretien en ligne |
-| `materiel.seconde_vie.criteres.pieces` | Composants décrits un par un ({nombre}) : les pièces se retrouvent facilement |
+| `materiel.seconde_vie.criteres.pieces` | Composants décrits un par un ({nombre}) : faciles à retrouver |
 | `materiel.seconde_vie.criteres.atelier` | Réglage et réparation en atelier Decathlon |
 | `materiel.seconde_vie.criteres.garantie` | Garantie d’au moins 2 ans (ici : {annees} an(s)) |
 | `materiel.seconde_vie.criteres.entretien` | Conseils d’entretien fournis |
-| `materiel.seconde_vie.carbone` | Le garder longtemps divise son poids carbone par année d’usage : |
+| `materiel.seconde_vie.carbone` | Le garder longtemps réduit son poids carbone par année d’usage : |
 | `materiel.seconde_vie.carbone_ligne` | Gardé {annees} an(s) : {kg} kg CO₂e par an |
 | `materiel.seconde_vie.gestes` | Pour le faire durer |
 | `materiel.seconde_vie.gestes_liste.lavage` | Ne dépasse pas {temperature} °C au lavage, comme l’indique l’étiquette. |
 | `materiel.seconde_vie.gestes_liste.rincage` | Rince à l’eau douce après chaque sortie en bord de mer. |
 | `materiel.seconde_vie.gestes_liste.restriction` | {texte} |
-| `materiel.seconde_vie.gestes_liste.occasion` | Plus utilisé ? Le programme Seconde Vie de Decathlon reprend et revend le matériel d’occasion. |
+| `materiel.seconde_vie.gestes_liste.occasion` | Tu ne l’utilises plus ? Le programme Seconde Vie de Decathlon reprend et revend le matériel d’occasion. |
 
 ## Espace Surfrider
 
 | Clé | Texte |
 |---|---|
 | `surfrider.titre` | Espace Surfrider |
-| `surfrider.intro` | Suivi des sessions et de la qualité de l’eau sur le littoral. |
+| `surfrider.intro` | Les sessions et la qualité de l’eau, suivies sur tout le littoral. |
 | `surfrider.periode` | Douze derniers mois |
 | `surfrider.chiffres` | En chiffres |
 | `surfrider.sessions` | Sessions |
@@ -329,7 +329,7 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `surfrider.exposition_totale` | Temps d’exposition cumulé |
 | `surfrider.aucune_session` | Pas encore de données pour cette période. |
 | `surfrider.carte` | Carte du littoral |
-| `surfrider.carte_aide` | Plus le cercle est grand, plus le temps d’exposition cumulé sur le spot est long. |
+| `surfrider.carte_aide` | Plus le cercle est grand, plus le temps d’exposition cumulé sur ce spot est long. |
 | `surfrider.carte_libelle` | Carte des spots fréquentés |
 | `surfrider.carte_chargement` | Chargement de la carte… |
 | `surfrider.sans_position` | Spots sans position connue : |
@@ -343,14 +343,14 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `surfrider.signalements_aide` | Les 50 plus récents, toutes périodes confondues. |
 | `surfrider.aucun_signalement` | Aucune pollution signalée pour l’instant. |
 | `surfrider.export` | Exporter en CSV |
-| `surfrider.export_aide` | Toutes les sessions depuis le début, dans un fichier lisible par un tableur. |
+| `surfrider.export_aide` | Toutes les sessions depuis le début, dans un fichier que ton tableur sait ouvrir. |
 
 ## Légèreté et mémoire
 
 | Clé | Texte |
 |---|---|
 | `legerete.titre` | Légèreté et mémoire |
-| `legerete.intro` | Woovy est conçu pour rester largement sous la limite de 300 Mo de mémoire sur téléphone comme sur ordinateur. |
+| `legerete.intro` | Woovy est conçu pour rester très en dessous de la limite de 300 Mo de mémoire, sur téléphone comme sur ordinateur. |
 | `legerete.budget_titre` | Budget mémoire |
 | `legerete.limite` | Limite Red Bull |
 | `legerete.pic_mesure` | Pic Chrome mesuré |
@@ -358,7 +358,7 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `legerete.non_mesure` | Non mesuré |
 | `legerete.techniques_titre` | Techniques appliquées dans le code |
 | `legerete.mesures_titre` | Mesures par écran |
-| `legerete.mesures_aide` | Tailles issues du build de production et relevés mémoire Chrome (Maj+Échap) archivés dans docs/memoire.md. |
+| `legerete.mesures_aide` | Tailles issues du build de production et relevés mémoire de Chrome (Maj+Échap), archivés dans docs/memoire.md. |
 | `legerete.colonne_ecran` | Écran |
 | `legerete.colonne_memoire` | Mémoire Chrome |
 | `legerete.colonne_bundle` | Chunk (gzip) |
@@ -366,11 +366,11 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 
 ## Textes des maquettes pas encore dans l'appli
 
-Textes rédigés par Rémi pour des écrans ou des éléments que le code n'affiche
-pas encore. Ils reçoivent une clé quand l'écran est codé. Les maquettes
-contiennent des noms et des chiffres de démonstration : ils ne sont pas repris
-ici et ne doivent jamais être présentés comme réels. Les `{…}` sont remplacés
-par de vraies valeurs.
+Ce sont les textes de Rémi pour des écrans ou des éléments que le code n'affiche
+pas encore. Chacun recevra une clé au moment où l'écran sera codé. Les maquettes
+montrent des noms et des chiffres de démonstration : ils ne sont pas repris ici
+et ne doivent jamais passer pour réels. Les `{…}` sont remplacés par de vraies
+valeurs.
 
 ### Identité
 
@@ -380,7 +380,7 @@ par de vraies valeurs.
 
 | # | Titre | Texte | Bouton |
 |---|---|---|---|
-| 1 | Les conditions, au même endroit | Houle, vent et marée de ton spot. Fini de jongler entre cinq sites. | Suivant |
+| 1 | Les conditions, au même endroit | Houle, vent et marée de ton spot, au même endroit. Plus besoin de jongler entre cinq sites. | Suivant |
 | 2 | Ta session en 30 secondes | Un tap au départ, un tap à la fin. On remplit le reste pour toi. | Suivant |
 | 3 | Ensemble pour l'eau | Ce que tu notes aide Surfrider à protéger la qualité de l'eau, toute l'année. | Commencer |
 
@@ -394,9 +394,9 @@ Lien en haut à droite : **Passer**
 - **Qualité de l'eau** (sous-titre : Envoi direct à Surfrider) : Eau claire • Algues • Déchets • Odeur • Mousse • Hydrocarbures
 - **Interrupteur** : Partager ce relevé avec Surfrider
 - **Plus de détails (facultatif)**
-- **Section dépliée « Produits »** : le titre de référence est « Produits utilisés aujourd'hui » (`session.produits`). La maquette affiche encore « Produits avant la session » : à corriger dans Stitch.
+- **Section dépliée « Produits »** : le titre de référence est « Produits utilisés aujourd'hui » (`session.produits`). La maquette affiche encore « Produits avant la session » : il faut la corriger dans Stitch.
 - **Symptôme** : Aucun
-- **Consentement** : Tes réponses sont partagées avec Surfrider, de façon anonyme. Les symptômes sont des données de santé : on ne les envoie qu'avec ton accord.
+- **Consentement** : Tes réponses sont partagées de façon anonyme avec Surfrider. Les symptômes sont des données de santé : on ne les envoie qu'avec ton accord.
 
 ### Conditions
 
@@ -411,7 +411,7 @@ Lien en haut à droite : **Passer**
 
 - **Titre** : Qualité de l'eau
 - **Badge** : Surfrider
-- **Intro** : Signale ce que tu observes sur le spot pour protéger l'océan.
+- **Intro** : Signale ce que tu vois sur le spot pour protéger l'océan.
 - **Résumé** : {n} relevés cette semaine • {x} % eau claire sur ce spot
 - **Question** : Qu'est-ce que tu vois ? Eau claire • Algues • Déchets • Odeur • Mousse • Hydrocarbures
 - **Intensité** : Faible • Modérée • Forte
@@ -432,7 +432,7 @@ Lien en haut à droite : **Passer**
 - **Titre** : Aucune session pour l'instant
 - **Texte de la maquette** : Note ta première session pour suivre tes sorties et tes défis.
 - **Bouton de la maquette** : Note ta première session
-- **À aligner** : le code utilise déjà `carnet.vide` (« Ta première vague t'attend. Démarre une session pour la noter ici. ») et `carnet.premiere` (« Démarrer ma session »). L'appli n'a pas de « défis » : mets le texte et le bouton de la maquette comme dans le code.
+- **À aligner** : le code utilise déjà `carnet.vide` (« Ta première vague t'attend : démarre une session et elle apparaîtra ici. ») et `carnet.premiere` (« Démarrer ma session »). L'appli n'a pas de « défis » : reprends dans la maquette le texte et le bouton du code.
 
 ### Connexion (maquette, pas encore dans l'appli)
 
@@ -456,8 +456,8 @@ Lien en haut à droite : **Passer**
 
 - **Nom affiché en petit** : {prénom} {nom}
 - **Bouton** : Déconnexion
-- Sur tous les écrans sauf l'ouverture, la connexion et la création de compte.
-- **Attention** : `session.pseudo_aide` dit « Sans mot de passe » et le consentement parle de partage « anonyme ». À trancher avec le Pilote avant de coder les comptes.
+- À afficher sur tous les écrans, sauf l'ouverture, la connexion et la création de compte.
+- **Attention** : `session.pseudo_aide` dit « Pas de mot de passe » et le consentement parle de partage « anonyme ». Il faut en discuter avec le Pilote avant de coder les comptes.
 
 ### Messages d'erreur
 
@@ -465,10 +465,10 @@ Lien en haut à droite : **Passer**
 |---|---|
 | Pas de réseau | Pas de connexion. On réessaie dès que possible. |
 | Envoi impossible | On garde ta session sur ton téléphone et on réessaie plus tard. |
-| Conditions indisponibles | On n'arrive pas à charger les conditions. Réessaie dans un instant. |
+| Conditions indisponibles | Impossible de charger les conditions pour le moment. Réessaie dans un instant. |
 | Webcam indisponible | La webcam ne répond pas pour le moment. |
 | Consentement manquant | Coche la case pour envoyer ton relevé à Surfrider. |
-| Export impossible | L'export n'a pas marché. Réessaie dans un instant. |
+| Export impossible | L'export n'a pas fonctionné. Réessaie dans un instant. |
 
 ### Carte de session à partager
 
@@ -481,4 +481,4 @@ Lien en haut à droite : **Passer**
 
 - **Titre** : Besoin d'aide ?
 - **Texte** : Scanne ce code pour retrouver Woovy sur ton téléphone.
-- **Astuce** : Sur iPhone, ouvre Woovy dans Safari, puis « Sur l'écran d'accueil ». Sur Android, choisis « Installer l'application ».
+- **Astuce** : Sur iPhone, ouvre Woovy dans Safari, puis choisis « Sur l'écran d'accueil ». Sur Android, choisis « Installer l'application ».
