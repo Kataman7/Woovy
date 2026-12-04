@@ -3,18 +3,37 @@
 // - des tailles en fourchette (« 39/42 ») → on demande la pointure.
 import { taillesDe } from './variantes.js'
 
-const PLAGE_CM = /^\s*([A-Z0-9]{1,4})\s*:\s*(\d{2,3})\s*-\s*(\d{2,3})\s*cm\b/gim
+const PLAGE_CM = /^([A-Z0-9]{1,4})[ \t]{0,4}:[ \t]{0,4}(\d{2,3})[ \t]{0,4}-[ \t]{0,4}(\d{2,3})[ \t]{0,4}cm\b/i
 const FOURCHETTE = /^(\d{2})\/(\d{2})$/
-const ENTRE_DEUX = /[^.\n]*entre (?:2|deux) tailles[^.\n]*\./i
+const ENTRE_DEUX = /entre (?:2|deux) tailles/i
 
 const sansDoublon = (valeurs) => [...new Set(valeurs)]
 
+function lirePlage(ligne) {
+  const correspondance = PLAGE_CM.exec(ligne.trim())
+  if (!correspondance) return null
+  const [, taille, min, max] = correspondance
+  return { taille, min: Number(min), max: Number(max) }
+}
+
+function trouverConseil(texte) {
+  for (const ligne of texte.split('\n')) {
+    const phrases = ligne.split('.')
+    for (let i = 0; i < phrases.length - 1; i += 1) {
+      const phrase = phrases[i].trim()
+      if (ENTRE_DEUX.test(phrase)) return `${phrase}.`
+    }
+  }
+  return null
+}
+
 function plagesEnCm(produit, connues) {
   for (const { texte } of produit.details) {
-    const plages = [...texte.matchAll(PLAGE_CM)]
-      .map(([, taille, min, max]) => ({ taille, min: Number(min), max: Number(max) }))
-      .filter(({ taille }) => connues.includes(taille))
-    if (plages.length > 1) return { unite: 'cm', plages, conseil: texte.match(ENTRE_DEUX)?.[0].trim() ?? null }
+    const plages = texte
+      .split('\n')
+      .map(lirePlage)
+      .filter((plage) => plage && connues.includes(plage.taille))
+    if (plages.length > 1) return { unite: 'cm', plages, conseil: trouverConseil(texte) }
   }
   return null
 }
