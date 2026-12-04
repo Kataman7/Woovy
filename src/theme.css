@@ -98,7 +98,7 @@ h1 {
   font-weight: 700;
 }
 
-.entete a {
+.entete > a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -111,7 +111,7 @@ h1 {
   outline-color: var(--couleur-accent);
 }
 
-.entete a[aria-current='page'] {
+.entete > a[aria-current='page'] {
   text-decoration-color: var(--couleur-accent);
   text-decoration-thickness: 3px;
 }
@@ -852,9 +852,10 @@ a.bouton {
   margin-bottom: var(--espace);
 }
 
-/* La marée a le texte le plus long : sa carte prend toute la largeur. */
-.conditions-cartes > div:last-child {
-  grid-column: 1 / -1;
+/* La marée a sa propre colonne : sa carte prend toute la largeur. */
+.conditions-maree {
+  grid-template-columns: 1fr;
+  margin-bottom: var(--espace);
 }
 
 .chiffres .conditions-detail {
@@ -979,4 +980,193 @@ a.bouton {
 
 .ecran-vide .bouton {
   justify-self: stretch;
+}
+
+/* Brandak : écran d'ouverture, à la première visite seulement. */
+.ouverture {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: var(--espace);
+  text-align: center;
+  color: var(--couleur-sur-primaire);
+  background: var(--couleur-primaire);
+}
+
+.ouverture img {
+  width: 10rem;
+  height: auto;
+}
+
+/* Blanc sur violet : texte gras et grand pour garder le contraste AA. */
+.ouverture-accroche {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ouverture-passer {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-size: var(--texte-sur-primaire);
+  font-weight: 700;
+  color: var(--couleur-sur-accent);
+  background: var(--couleur-accent);
+  border: 0;
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+.ouverture :focus-visible {
+  outline-color: var(--couleur-accent);
+}
+
+/* Brandak : page d'aide et QR code. */
+.aide {
+  display: grid;
+  gap: var(--espace);
+}
+
+.aide p {
+  margin: 0;
+}
+
+.aide-qr {
+  justify-self: center;
+  width: min(15rem, 100%);
+  height: auto;
+  padding: 0.5rem;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.5rem;
+}
+
+/* Emplacement réservé à la webcam du spot. */
+.conditions-webcam {
+  display: grid;
+  place-content: center;
+  min-height: 10rem;
+  margin-bottom: var(--espace);
+  padding: var(--espace);
+  text-align: center;
+  background: color-mix(in srgb, var(--couleur-secondaire) 18%, var(--couleur-blanc));
+  border: 2px dashed var(--couleur-primaire);
+  border-radius: var(--rayon);
+}
+
+.conditions-webcam h2 {
+  margin: 0 0 0.25rem;
+}
+
+.conditions-webcam p {
+  margin: 0;
+  color: var(--couleur-texte-discret);
+}
+
+.session-details h2 {
+  margin: var(--espace) 0 0;
+}
+
+.session-envoi {
+  display: grid;
+  gap: var(--espace);
+}
+
+/* Responsive : mobile d'abord, mise en page large à partir de 900 px. */
+@media (min-width: 56.25em) {
+  :root {
+    --largeur-max: 72rem;
+  }
+
+  /* Les onglets du bas deviennent la navigation de l'en-tête. */
+  .entete {
+    padding-inline: max(var(--espace), calc((100% - var(--largeur-max)) / 2 + var(--espace)));
+  }
+
+  .entete .onglets {
+    position: static;
+    flex: 1;
+    background: none;
+    border: 0;
+  }
+
+  .entete .onglets ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    max-width: none;
+  }
+
+  .entete .onglets a {
+    min-height: 2.75rem;
+    padding: 0;
+    font-size: var(--texte-sur-primaire);
+    font-weight: 700;
+    color: var(--couleur-sur-primaire);
+    border-top: 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  .entete .onglets a[aria-current='page'] {
+    color: var(--couleur-sur-primaire);
+    border-bottom-color: var(--couleur-accent);
+  }
+
+  .pied {
+    margin-bottom: 0;
+  }
+
+  /* Conditions : mesures | marée et webcam. */
+  .conditions-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .conditions-cote {
+    padding-top: 2.25rem;
+  }
+
+  /* Espace Surfrider : chiffres, carte et graphique côte à côte. */
+  .surfrider-grille {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .surfrider-grille .chiffres {
+    grid-template-columns: 1fr;
+  }
+
+  /* Ma session : essentiel | plus de détails, envoi sur toute la largeur. */
+  .session-formulaire {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--espace) 2rem;
+    align-items: start;
+  }
+
+  .session-details h2 {
+    margin: 0;
+  }
+
+  .session-envoi {
+    grid-column: 1 / -1;
+  }
 }
