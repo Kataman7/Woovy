@@ -1,0 +1,46 @@
+/* Bloc « Raconte ta session », en haut de Ma session. Couleurs du thème. */
+.raconte {
+  margin-block-end: calc(var(--espace) * 1.5);
+  padding: var(--espace);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.raconte h2 {
+  margin-block: 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.raconte .intro {
+  margin-block-end: 0.75rem;
+}
+
+.raconte textarea {
+  resize: vertical;
+}
+
+.raconte .bouton {
+  width: 100%;
+  margin-block-start: 0.5rem;
+}
+
+.raconte-confidentialite {
+  margin-block: 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--couleur-texte-discret);
+}
+
+.raconte-resultat {
+  margin: 0;
+  font-weight: 600;
+  color: var(--couleur-succes);
+}
+
+.raconte-resultat:not(:empty) {
+  margin-block-start: 0.75rem;
+}
+
+.raconte-resultat.raconte-erreur {
+  color: var(--couleur-erreur);
+}

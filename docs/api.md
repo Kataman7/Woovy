@@ -253,3 +253,30 @@ limité à 1000 caractères), puis enregistrement en base. Sans clé ou en cas
 d'erreur, le moteur de règles répond ; sa réponse n'est pas enregistrée.
 Une base injoignable ne bloque pas le conseil : on saute le cache. Une réponse
 de Claude refusée ou coupée par la limite de jetons compte comme une erreur.
+
+### `POST /api/saisie` : remplir Ma session à partir d'un récit
+
+Corps : `{ "texte": "Session à la Gravière, 1h30, beaucoup de mousse." }`,
+avec `texte` non vide et de 500 caractères au plus.
+
+- `200` : `{ "champs": { "ville": "Hossegor", "spot": "La Gravière", "duree_minutes": 90 }, "source": "ia" }`.
+  - `champs` ne contient que les champs reconnus, au format de l'objet
+    `session` : `ville`, `spot`, `date_session`, `heure_debut`, `heure_fin`,
+    `activite`, les compteurs, `produits`, `produit_autre`, `pollutions`,
+    `symptomes`, `observations`, plus `duree_minutes` (entier, 1 à 1439),
+    que le formulaire convertit en heure de début. Jamais `pseudo` ni les
+    coordonnées.
+  - `source` vaut `ia` (API Claude) ou `regles` (repli sans IA).
+- `400` : `texte` absent, vide ou trop long (`champs.texte`).
+
+Déroulé : si `ANTHROPIC_API_KEY` existe, appel à l'API Claude (modèle
+`claude-haiku-5-5`, `max_tokens` 300) avec une consigne qui liste les champs,
+les valeurs permises (`ACTIVITES`, `PRODUITS`, `POLLUTIONS`, `SYMPTOMES`,
+`COMPTEURS`) et les spots de `src/donnees/spots.js`. Sa réponse doit être un
+objet JSON. Sans clé, en cas d'erreur ou sans JSON lisible : repli sans IA,
+qui reconnaît un spot ou une ville de la liste, une durée (« 1h30 »,
+« 45 min », « une heure et demie ») ou des heures (« de 8h à 9h30 »).
+Dans les deux cas, chaque champ passe par `validerChampsPartiels`
+(`partage/session.js`) : un champ inconnu ou invalide est retiré. Le récit
+n'est ni gardé en base ni journalisé. Le formulaire est seulement
+prérempli : rien n'est enregistré avant « Enregistrer ma session ».

@@ -6,10 +6,12 @@ import {
   MESSAGES,
   POLLUTIONS,
   PRODUITS,
+  CHAMPS_PARTIELS,
   SYMPTOMES,
   calculerDureeMinutes,
   dateDuJourParis,
   formaterDuree,
+  validerChampsPartiels,
   validerFiltreCarnet,
   validerSession,
 } from './session.js'
@@ -298,5 +300,74 @@ describe('validerFiltreCarnet', () => {
 describe('MESSAGES', () => {
   it.each(Object.entries(MESSAGES))('docs/textes.md donne MESSAGES.%s mot pour mot', (cle, texte) => {
     expect(doc).toContain(`| \`MESSAGES.${cle}\` | ${texte} |`)
+  })
+})
+
+describe('validerChampsPartiels', () => {
+  const maintenant = new Date('2026-12-04T12:00:00Z')
+
+  it('garde les champs valides et nettoie leur valeur', () => {
+    const champs = validerChampsPartiels(
+      {
+        ville: ' Hossegor ',
+        spot: 'La Nord',
+        date_session: '2026-12-03',
+        heure_debut: '08:15',
+        activite: 'bodyboard',
+        baigneurs: '12',
+        produits: ['creme_solaire', 'creme_solaire'],
+        duree_minutes: 90,
+      },
+      { maintenant },
+    )
+    expect(champs).toEqual({
+      ville: 'Hossegor',
+      spot: 'La Nord',
+      date_session: '2026-12-03',
+      heure_debut: '08:15',
+      activite: 'bodyboard',
+      baigneurs: 12,
+      produits: ['creme_solaire'],
+      duree_minutes: 90,
+    })
+  })
+
+  it('retire les champs inconnus, invalides ou vides, sans erreur', () => {
+    const champs = validerChampsPartiels(
+      {
+        pseudo: 'lea_40',
+        latitude: 43.6,
+        couleur: 'bleu',
+        activite: 'ski',
+        date_session: '2027-01-01',
+        heure_fin: '25:00',
+        pollutions: ['petrole'],
+        symptomes: [],
+        observations: '',
+        bateaux_peche: 5000,
+        duree_minutes: 1440,
+        spot: 'La Gravière',
+      },
+      { maintenant },
+    )
+    expect(champs).toEqual({ spot: 'La Gravière' })
+  })
+
+  it('ne garde la précision du produit que si « autre » est coché', () => {
+    expect(validerChampsPartiels({ produit_autre: 'Huile' })).toEqual({})
+    expect(validerChampsPartiels({ produits: ['autre'], produit_autre: 'Huile' })).toEqual({
+      produits: ['autre'],
+      produit_autre: 'Huile',
+    })
+  })
+
+  it('accepte n’importe quelle entrée', () => {
+    for (const entree of [null, 'texte', 42, ['spot']]) expect(validerChampsPartiels(entree)).toEqual({})
+  })
+
+  it('liste les champs qu’un texte libre peut remplir', () => {
+    expect(CHAMPS_PARTIELS).toContain('duree_minutes')
+    expect(CHAMPS_PARTIELS).not.toContain('pseudo')
+    expect(CHAMPS_PARTIELS).not.toContain('latitude')
   })
 })

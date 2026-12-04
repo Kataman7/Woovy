@@ -3,6 +3,7 @@ import { validerSession } from '../../../partage/session.js'
 import { appelerApi } from '../../client-api.js'
 import { TEXTES } from '../../textes.js'
 import { avecCoordonnees, ecrireMemoire, lireMemoire, valeursInitiales } from './formulaire.js'
+import { appliquerChamps } from './raconte.js'
 
 const nouvellesValeurs = () => valeursInitiales(new Date(), lireMemoire(globalThis.localStorage))
 
@@ -38,6 +39,13 @@ export function useFormulaireSession() {
     }
   }
 
+  /** Préremplit le formulaire avec les champs reconnus, sans l'envoyer. Renvoie les champs remplis. */
+  function preremplir(champs) {
+    const { valeurs: suivantes, remplis } = appliquerChamps(valeurs, champs)
+    setValeurs(suivantes)
+    return remplis
+  }
+
   function recommencer() {
     setValeurs(nouvellesValeurs())
     setErreurs({})
@@ -45,5 +53,5 @@ export function useFormulaireSession() {
     setEtat('saisie')
   }
 
-  return { valeurs, erreurs, etat, message, modifier, envoyer, recommencer }
+  return { valeurs, erreurs, etat, message, modifier, preremplir, envoyer, recommencer }
 }

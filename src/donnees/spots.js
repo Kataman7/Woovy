@@ -21,7 +21,8 @@ export const SPOTS = [
   { ville: 'Marseille', spot: 'Le Prado', latitude: 43.257, longitude: 5.374 },
 ]
 
-const normaliser = (texte) =>
+/** Texte sans casse, sans accents ni espaces autour, pour comparer des saisies. */
+export const normaliser = (texte) =>
   String(texte ?? '')
     .trim()
     .toLowerCase()

@@ -5,12 +5,13 @@ import { spotsDe, villesConnues } from '../donnees/spots.js'
 import { TEXTES } from '../textes.js'
 import Frequentation from './ma-session/Frequentation.jsx'
 import Milieu from './ma-session/Milieu.jsx'
+import RaconteSession from './ma-session/RaconteSession.jsx'
 import { useFormulaireSession } from './ma-session/useFormulaireSession.js'
 
 const T = TEXTES.session
 
 export default function MaSession() {
-  const { valeurs, erreurs, etat, message, modifier, envoyer, recommencer } = useFormulaireSession()
+  const { valeurs, erreurs, etat, message, modifier, preremplir, envoyer, recommencer } = useFormulaireSession()
 
   if (etat === 'succes') {
     return (
@@ -46,6 +47,7 @@ export default function MaSession() {
     <section aria-labelledby="titre-ecran">
       <h1 id="titre-ecran">{T.titre}</h1>
       <p className="intro">{T.intro}</p>
+      <RaconteSession preremplir={preremplir} />
 
       <form className="formulaire session-formulaire" noValidate onSubmit={soumettre}>
         <div className="formulaire session-essentiel">

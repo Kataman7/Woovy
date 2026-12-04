@@ -24,11 +24,16 @@
 - Hébergement : Vercel pour le front et le back.
 - Aucune clé dans le front. Les clés sont des variables d'environnement
   Vercel, lues seulement dans api/.
-- Tout est gratuit en ligne, à une exception près : la fonction IA de la
-  page produit appelle l'API Claude (modèle claude-haiku-5-5) avec fetch
-  si la variable ANTHROPIC_API_KEY existe. Réponse gardée en base par
-  produit et par niveau, max_tokens 400, entrée limitée à 1000 caractères.
-  Sans clé ou en cas d'erreur : moteur de règles avec les textes préparés.
+- Tout est gratuit en ligne, à deux exceptions près, qui appellent l'API
+  Claude (modèle claude-haiku-5-5) avec fetch si la variable
+  ANTHROPIC_API_KEY existe :
+  - la fonction IA de la page produit. Réponse gardée en base par
+    produit et par niveau, max_tokens 400, entrée limitée à 1000
+    caractères. Sans clé ou en cas d'erreur : moteur de règles avec les
+    textes préparés ;
+  - la saisie « Raconte ta session » de Ma session. max_tokens 300,
+    texte limité à 500 caractères, ni gardé ni journalisé. Sans clé ou
+    en cas d'erreur : repli sans IA (règles simples).
 - La voix est la synthèse vocale du navigateur.
 - Le site est adapté au téléphone et installable. Pas de mode hors ligne
   complet, sauf demande explicite.

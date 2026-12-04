@@ -1,12 +1,9 @@
 // Conseil de la page produit par l'API Claude (POST /api/conseil, docs/api.md).
-// Appel avec fetch, sans SDK : aucune dépendance de plus.
+import { appelerClaude } from './client-claude.js'
 
-export const MODELE = 'claude-haiku-5-5'
+export { MODELE } from './client-claude.js'
 export const MAX_TOKENS = 400
 export const MAX_ENTREE = 1000
-
-const URL_API = 'https://api.anthropic.com/v1/messages'
-const VERSION_API = '2023-06-01'
 
 const PUBLIC = {
   debutant: 'un surfeur débutant, qui découvre ce type de produit',
@@ -41,29 +38,6 @@ export function construireEntree(produit, niveau) {
  * Demande le conseil à Claude et renvoie son texte.
  * Lève une erreur si l'API répond en erreur, refuse ou coupe la réponse.
  */
-export async function demanderConseilIa({ cle, entree, envoyer = fetch }) {
-  const reponse = await envoyer(URL_API, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': cle, 'anthropic-version': VERSION_API },
-    body: JSON.stringify({
-      model: MODELE,
-      max_tokens: MAX_TOKENS,
-      // Sans réflexion préalable : les 400 jetons vont tous à la réponse.
-      thinking: { type: 'disabled' },
-      system: CONSIGNE,
-      messages: [{ role: 'user', content: entree }],
-    }),
-  })
-  if (!reponse.ok) throw new Error(`API Claude : statut ${reponse.status}`)
-
-  const message = await reponse.json()
-  if (message.stop_reason !== 'end_turn') throw new Error(`API Claude : arrêt ${message.stop_reason}`)
-
-  const texte = message.content
-    .filter((bloc) => bloc.type === 'text')
-    .map((bloc) => bloc.text)
-    .join('')
-    .trim()
-  if (!texte) throw new Error('API Claude : réponse vide')
-  return texte
+export function demanderConseilIa({ cle, entree, envoyer }) {
+  return appelerClaude({ cle, systeme: CONSIGNE, entree, maxTokens: MAX_TOKENS, envoyer })
 }

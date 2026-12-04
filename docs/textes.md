@@ -538,3 +538,26 @@ L'accroche de l'écran d'ouverture reste `appli.accroche`.
 | `webcam.titre` | Webcam en direct |
 | `webcam.texte` | Emplacement réservé à la webcam du spot. Elle arrive bientôt. |
 | `details.titre` | Plus de détails (facultatif) |
+
+## Raconte ta session
+
+En haut de Ma session. Le surfeur raconte sa session en quelques mots, à la voix
+ou au clavier ; Woovy préremplit le formulaire sans l'envoyer.
+
+| Clé | Texte |
+|---|---|
+| `raconte.titre` | Raconte ta session |
+| `raconte.intro` | Le spot, la durée, ce que tu as vu : on remplit le formulaire pour toi. |
+| `raconte.libelle` | Ta session en quelques mots |
+| `raconte.exemple` | Ex. : La Gravière, 1h30, un peu de mousse sur l’eau. |
+| `raconte.astuce` | Utilise le micro de ton clavier. |
+| `raconte.bouton` | Remplir pour moi |
+| `raconte.envoi` | Remplissage… |
+| `raconte.confidentialite` | Ton texte sert seulement à remplir le formulaire : il n’est pas gardé. |
+| `raconte.remplis` | Champs remplis : {champs}. Vérifie-les, puis enregistre ta session. |
+| `raconte.sans_ia` | Remplissage simple, sans IA. |
+| `raconte.rien` | Aucun champ reconnu. Ajoute le spot ou la durée, par exemple. |
+| `raconte.erreur` | Le remplissage n’a pas marché. Remplis le formulaire à la main ou réessaie. |
+| `raconte.bateaux_peche` | Bateaux de pêche |
+| `raconte.bateaux_loisir` | Bateaux de loisir |
+| `raconte.bateaux_voile` | Bateaux à voiles |

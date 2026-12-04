@@ -1,0 +1,95 @@
+// Repli sans IA de POST /api/saisie (docs/api.md) : quelques règles simples
+// pour reconnaître le spot, la ville, la durée ou les heures dans un récit.
+// Les champs trouvés passent ensuite par validerChampsPartiels.
+import { SPOTS, normaliser } from '../../src/donnees/spots.js'
+
+const NOMBRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6 }
+const NOMBRE = String.raw`(\d{1,2}|${Object.keys(NOMBRES).join('|')})`
+const HEURE = String.raw`(\d{1,2})\s*h\s*(\d{2})?`
+
+const PLAGE = new RegExp(String.raw`\b(?:de|entre)\s+${HEURE}\s+(?:a|et)\s+${HEURE}`)
+const HEURES_LETTRES = new RegExp(String.raw`\b${NOMBRE}\s+heures?(?:\s+et\s+(demie|quart))?\b`)
+const MINUTES = /\b(\d{1,3})\s*(?:min|minutes?)\b/
+const TROIS_QUARTS = /\btrois\s+quarts?\s+d\s*heure\b/
+const DEMI_HEURE = /\bdemi\s+heure\b/
+
+const enNombre = (mot) => NOMBRES[mot] ?? Number(mot)
+const enHeure = (heures, minutes) => `${heures.padStart(2, '0')}:${(minutes ?? '00').padStart(2, '0')}`
+
+/** Mots du texte, sans accents ni ponctuation, séparés par une espace. */
+function mots(texte) {
+  return normaliser(texte)
+    .replaceAll(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+// Noms des spots et des villes normalisés une seule fois, au chargement.
+const LIEUX = SPOTS.map((lieu) => ({ ...lieu, motsSpot: ` ${mots(lieu.spot)} `, motsVille: ` ${mots(lieu.ville)} ` }))
+
+/** Heure précédée de « à », « vers » ou « dès » : un moment, pas une durée. */
+function estUnMoment(texte, index) {
+  return /\b(?:a|vers|des)\s+$/.test(texte.slice(0, index))
+}
+
+function dureeEnChiffres(texte) {
+  const heures = new RegExp(String.raw`\b${HEURE}\b`, 'g')
+  for (const trouve of texte.matchAll(heures)) {
+    if (!estUnMoment(texte, trouve.index)) return Number(trouve[1]) * 60 + Number(trouve[2] ?? 0)
+  }
+  return null
+}
+
+/**
+ * Durée en minutes lue dans le texte (« 1h30 », « 45 min », « une heure et
+ * demie », « trois quarts d'heure »), ou null.
+ * @param {string} texte texte déjà passé par mots()
+ */
+export function lireDuree(texte) {
+  const enChiffres = dureeEnChiffres(texte)
+  if (enChiffres !== null) return enChiffres
+
+  const minutes = MINUTES.exec(texte)
+  if (minutes) return Number(minutes[1])
+
+  const heures = HEURES_LETTRES.exec(texte)
+  if (heures) {
+    const enPlus = { demie: 30, quart: 15 }[heures[2]] ?? 0
+    return enNombre(heures[1]) * 60 + enPlus
+  }
+  if (TROIS_QUARTS.test(texte)) return 45
+  return DEMI_HEURE.test(texte) ? 30 : null
+}
+
+/** Ville et spot connus cités dans le texte (texte déjà passé par mots()). */
+export function lireLieu(texte) {
+  const entoure = ` ${texte} `
+  const spots = LIEUX.filter(({ motsSpot }) => entoure.includes(motsSpot))
+  const villes = LIEUX.filter(({ motsVille }) => entoure.includes(motsVille))
+  const dansLaVille = spots.find(({ ville }) => villes.some((connue) => connue.ville === ville))
+  const lieu = dansLaVille ?? (spots.length === 1 ? spots[0] : null)
+  if (lieu) return { ville: lieu.ville, spot: lieu.spot }
+
+  const lieux = {}
+  if (villes.length > 0) lieux.ville = villes[0].ville
+  if (spots.length > 0) lieux.spot = spots[0].spot
+  return lieux
+}
+
+/**
+ * Champs reconnus dans un récit, sans IA : lieu, puis heures de début et de
+ * fin (« de 8h à 9h30 ») ou durée. Les champs non reconnus sont absents.
+ */
+export function champsParRegles(recit) {
+  const texte = mots(recit)
+  const champs = lireLieu(texte)
+
+  const plage = PLAGE.exec(texte)
+  if (plage) {
+    champs.heure_debut = enHeure(plage[1], plage[2])
+    champs.heure_fin = enHeure(plage[3], plage[4])
+    return champs
+  }
+  const duree = lireDuree(texte)
+  if (duree) champs.duree_minutes = duree
+  return champs
+}
