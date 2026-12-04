@@ -8,7 +8,6 @@ export const TEXTES = {
     erreur: 'Une erreur est survenue. Réessaie dans un instant.',
     reessayer: 'Réessayer',
     aller_au_contenu: 'Aller au contenu',
-    bientot: 'Cet écran arrive bientôt.',
   },
   nav: {
     libelle: 'Navigation principale',
