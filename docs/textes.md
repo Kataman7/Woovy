@@ -191,7 +191,6 @@ les lit dans `MESSAGES` de `partage/session.js` (un test le vérifie).
 | `carnet.intro` | Tes sessions et ton temps passé dans l’eau. |
 | `carnet.voir` | Voir mon carnet |
 | `carnet.sans_pseudo` | Indique ton pseudo pour retrouver tes sessions. |
-| `carnet.vide` | Aucune session pour l’instant. Ta première vague t’attend. Démarre une session pour la noter ici. |
 | `carnet.premiere` | Démarrer ma session |
 | `carnet.bilan` | Mon bilan |
 | `carnet.periode` | Douze derniers mois |
@@ -490,3 +489,24 @@ Lien en haut à droite : **Passer**
 - **Titre** : Besoin d'aide ?
 - **Texte** : Scanne ce code pour retrouver Woovy sur ton téléphone.
 - **Astuce** : Sur iPhone, ouvre Woovy dans Safari, puis « Sur l'écran d'accueil ». Sur Android, choisis « Installer l'application ».
+
+## Brandak et responsive
+
+Écran d'ouverture, écran vide, page d'aide avec le QR code et emplacements
+ajoutés pour l'affichage sur ordinateur. Ces textes remplacent, dans l'appli,
+ceux des maquettes « Écran vide » et « Page d'aide et QR code » ci-dessus.
+L'accroche de l'écran d'ouverture reste `appli.accroche`.
+
+| Clé | Texte |
+|---|---|
+| `ouverture.passer` | Passer |
+| `vide.titre` | Aucune session pour l’instant |
+| `vide.texte` | Ta première vague t’attend. Note-la ici pour suivre tes sorties. |
+| `vide.bouton` | Note ta première session |
+| `aide.titre` | Besoin d’aide ? |
+| `aide.texte` | Scanne ce code pour retrouver Woovy sur ton téléphone. |
+| `aide.qr` | QR code qui ouvre le site woovy.vercel.app |
+| `aide.astuce` | Sur iPhone, ouvre Woovy dans Safari, puis « Sur l’écran d’accueil ». Sur Android, choisis « Installer l’application ». |
+| `webcam.titre` | Webcam en direct |
+| `webcam.texte` | Emplacement réservé à la webcam du spot. Elle arrive bientôt. |
+| `details.titre` | Plus de détails (facultatif) |

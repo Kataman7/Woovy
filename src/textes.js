@@ -134,7 +134,6 @@ export const TEXTES = {
     intro: 'Tes sessions et ton temps passé dans l’eau.',
     voir: 'Voir mon carnet',
     sans_pseudo: 'Indique ton pseudo pour retrouver tes sessions.',
-    vide: 'Aucune session pour l’instant. Ta première vague t’attend. Démarre une session pour la noter ici.',
     premiere: 'Démarrer ma session',
     bilan: 'Mon bilan',
     periode: 'Douze derniers mois',
@@ -324,6 +323,28 @@ export const TEXTES = {
     colonne_memoire: 'Mémoire Chrome',
     colonne_bundle: 'Chunk (gzip)',
     colonne_budget: 'Part des 300 Mo',
+  },
+  // Brandak et responsive
+  ouverture: {
+    passer: 'Passer',
+  },
+  vide: {
+    titre: 'Aucune session pour l’instant',
+    texte: 'Ta première vague t’attend. Note-la ici pour suivre tes sorties.',
+    bouton: 'Note ta première session',
+  },
+  aide: {
+    titre: 'Besoin d’aide ?',
+    texte: 'Scanne ce code pour retrouver Woovy sur ton téléphone.',
+    qr: 'QR code qui ouvre le site woovy.vercel.app',
+    astuce: 'Sur iPhone, ouvre Woovy dans Safari, puis « Sur l’écran d’accueil ». Sur Android, choisis « Installer l’application ».',
+  },
+  webcam: {
+    titre: 'Webcam en direct',
+    texte: 'Emplacement réservé à la webcam du spot. Elle arrive bientôt.',
+  },
+  details: {
+    titre: 'Plus de détails (facultatif)',
   },
 }
 

@@ -45,27 +45,30 @@ function Tableau({ statistiques, signalements }) {
 
   return (
     <>
-      <Chiffres statistiques={statistiques} />
-      {statistiques.total_sessions === 0 ? (
-        <p>{T.aucune_session}</p>
-      ) : (
-        <>
-          <section aria-labelledby="titre-carte">
-            <h2 id="titre-carte">{T.carte}</h2>
-            <p className="intro">{T.carte_aide}</p>
-            <Suspense fallback={<p role="status">{T.carte_chargement}</p>}>
-              <CarteSpots spots={spotsPlaces} />
-            </Suspense>
-            <TableauSpots spots={statistiques.par_spot} />
-          </section>
-          <section aria-labelledby="titre-exposition">
-            <h2 id="titre-exposition">{T.exposition}</h2>
-            <Suspense fallback={attente}>
-              <GraphiqueExposition statistiques={statistiques} />
-            </Suspense>
-          </section>
-        </>
-      )}
+      {/* Sur grand écran : chiffres, carte et graphique côte à côte. */}
+      <div className="surfrider-grille">
+        <Chiffres statistiques={statistiques} />
+        {statistiques.total_sessions === 0 ? (
+          <p>{T.aucune_session}</p>
+        ) : (
+          <>
+            <section aria-labelledby="titre-carte">
+              <h2 id="titre-carte">{T.carte}</h2>
+              <p className="intro">{T.carte_aide}</p>
+              <Suspense fallback={<p role="status">{T.carte_chargement}</p>}>
+                <CarteSpots spots={spotsPlaces} />
+              </Suspense>
+              <TableauSpots spots={statistiques.par_spot} />
+            </section>
+            <section aria-labelledby="titre-exposition">
+              <h2 id="titre-exposition">{T.exposition}</h2>
+              <Suspense fallback={attente}>
+                <GraphiqueExposition statistiques={statistiques} />
+              </Suspense>
+            </section>
+          </>
+        )}
+      </div>
       <section aria-labelledby="titre-signalements">
         <h2 id="titre-signalements">{T.signalements}</h2>
         <p className="intro">{T.signalements_aide}</p>

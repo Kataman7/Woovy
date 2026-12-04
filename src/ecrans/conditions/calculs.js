@@ -143,3 +143,11 @@ export function cartesConditions({ actuel, heures }) {
     lignesMaree(heures),
   ]
 }
+
+/** Sépare la carte de la marée des mesures : elle a sa propre colonne sur grand écran. */
+export function separerMaree(cartes) {
+  return {
+    mesures: cartes.filter(({ titre }) => titre !== T.maree),
+    maree: cartes.find(({ titre }) => titre === T.maree),
+  }
+}

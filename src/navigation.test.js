@@ -4,7 +4,7 @@ import { ECRANS, ECRAN_PAR_DEFAUT, ONGLETS, ecranDepuisHash, hashDe } from './na
 describe('navigation', () => {
   it('garde l’ordre imposé des onglets et ajoute les pages annexes', () => {
     expect(ONGLETS).toEqual(['conditions', 'session', 'carnet', 'surfrider'])
-    expect(ECRANS).toEqual([...ONGLETS, 'materiel', 'legerete'])
+    expect(ECRANS).toEqual([...ONGLETS, 'materiel', 'legerete', 'aide'])
   })
 
   it.each([
@@ -12,6 +12,7 @@ describe('navigation', () => {
     ['#carnet', 'carnet'],
     ['#/materiel', 'materiel'],
     ['#/legerete', 'legerete'],
+    ['#/aide', 'aide'],
     ['', ECRAN_PAR_DEFAUT],
     ['#/inconnu', ECRAN_PAR_DEFAUT],
     [undefined, ECRAN_PAR_DEFAUT],

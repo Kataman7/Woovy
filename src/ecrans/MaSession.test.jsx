@@ -186,6 +186,19 @@ describe('Ma session : fréquentation, produits et milieu', () => {
     ])
   })
 
+  it('range l’essentiel d’un côté et les champs facultatifs sous « Plus de détails »', () => {
+    const { container } = render(<MaSession />)
+
+    const essentiel = within(container.querySelector('.session-essentiel'))
+    expect(essentiel.getByLabelText('Pseudo')).toBeInTheDocument()
+    expect(essentiel.getByRole('group', { name: 'Activité' })).toBeInTheDocument()
+
+    const details = within(screen.getByRole('region', { name: 'Plus de détails (facultatif)' }))
+    expect(details.getByRole('group', { name: 'Fréquentation sur le spot' })).toBeInTheDocument()
+    expect(details.getByRole('group', { name: 'Produits utilisés aujourd’hui' })).toBeInTheDocument()
+    expect(details.getByText('Observations sur le milieu')).toBeInTheDocument()
+  })
+
   it('règle un compteur avec les boutons et la saisie, sans passer sous zéro', () => {
     render(<MaSession />)
     const baigneurs = screen.getByLabelText('Baigneurs')
