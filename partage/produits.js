@@ -10,7 +10,7 @@ export function trouverProduit(id) {
   return CATALOGUE.find((produit) => produit.id === id) ?? null
 }
 
-const taillesDe = (produit) => produit.variantes.flatMap((variante) => variante.tailles)
+export const taillesDe = (produit) => produit.variantes.flatMap((variante) => variante.tailles)
 
 /** Vrai si le produit se vend par lot (plusieurs pièces par article). */
 export function estVenduParLot(produit) {

@@ -251,3 +251,5 @@ Déroulé : lecture du cache par produit et par niveau ; sinon, si
 `max_tokens` 400, texte d'entrée construit côté serveur depuis le catalogue et
 limité à 1000 caractères), puis enregistrement en base. Sans clé ou en cas
 d'erreur, le moteur de règles répond ; sa réponse n'est pas enregistrée.
+Une base injoignable ne bloque pas le conseil : on saute le cache. Une réponse
+de Claude refusée ou coupée par la limite de jetons compte comme une erreur.
