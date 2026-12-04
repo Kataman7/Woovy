@@ -248,6 +248,16 @@ export const TEXTES = {
       resume_note: 'Noté {note} sur 5 par {avis} clients.',
       resume_atouts: 'Points forts : {atouts}.',
       resume_surf: 'Côté surf : {surf}',
+      resume_conseil: 'Conseil pour ton niveau : {texte}',
+    },
+    conseil: {
+      titre: 'Conseil pour ton niveau',
+      niveau: 'Ton niveau',
+      debutant: 'Débutant',
+      expert: 'Expert',
+      invitation: 'Choisis ton niveau : on t’explique ce produit avec les mots qui te parlent.',
+      source_ia: 'Conseil rédigé par l’IA',
+      source_regles: 'Conseil du moteur de règles',
     },
     seconde_vie: {
       indice: 'Indice de durabilité Woovy : {remplis} critères sur {total}',
