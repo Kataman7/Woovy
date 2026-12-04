@@ -22,6 +22,7 @@
 
 .raconte .bouton {
   width: 100%;
+  margin-block-start: 0.5rem;
 }
 
 .raconte-confidentialite {
