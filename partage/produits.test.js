@@ -46,7 +46,8 @@ describe('catalogue', () => {
       expect(article.variantes.length).toBeGreaterThan(0)
       expect(article.images.length).toBeGreaterThan(0)
       for (const variante of article.variantes) {
-        expect(variante.image).toMatch(/^https://contents.mediadecathlon.com/.+f=480x0$/)
+        expect(variante.image.startsWith('https://contents.mediadecathlon.com/')).toBe(true)
+        expect(variante.image.endsWith('f=480x0')).toBe(true)
         expect(variante.tailles.length).toBeGreaterThan(0)
       }
     }
