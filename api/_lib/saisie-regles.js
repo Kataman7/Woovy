@@ -23,7 +23,8 @@ function mots(texte) {
     .trim()
 }
 
-const contient = (texte, nom) => ` ${texte} `.includes(` ${mots(nom)} `)
+// Noms des spots et des villes normalisés une seule fois, au chargement.
+const LIEUX = SPOTS.map((lieu) => ({ ...lieu, motsSpot: ` ${mots(lieu.spot)} `, motsVille: ` ${mots(lieu.ville)} ` }))
 
 /** Heure précédée de « à », « vers » ou « dès » : un moment, pas une durée. */
 function estUnMoment(texte, index) {
@@ -61,8 +62,9 @@ export function lireDuree(texte) {
 
 /** Ville et spot connus cités dans le texte (texte déjà passé par mots()). */
 export function lireLieu(texte) {
-  const spots = SPOTS.filter(({ spot }) => contient(texte, spot))
-  const villes = SPOTS.filter(({ ville }) => contient(texte, ville))
+  const entoure = ` ${texte} `
+  const spots = LIEUX.filter(({ motsSpot }) => entoure.includes(motsSpot))
+  const villes = LIEUX.filter(({ motsVille }) => entoure.includes(motsVille))
   const dansLaVille = spots.find(({ ville }) => villes.some((connue) => connue.ville === ville))
   const lieu = dansLaVille ?? (spots.length === 1 ? spots[0] : null)
   if (lieu) return { ville: lieu.ville, spot: lieu.spot }
