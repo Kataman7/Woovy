@@ -160,6 +160,9 @@ export const TEXTES = {
     },
     sections: {
       choix: 'Mon choix',
+      guide: 'Guide des tailles',
+      accessoires: 'Accessoires pour ton spot',
+      seconde_vie: 'Seconde Vie et réparabilité',
       composants: 'Composants et géométrie',
       caracteristiques: 'Caractéristiques',
       atouts: 'Points forts',
@@ -197,6 +200,63 @@ export const TEXTES = {
     garantie: 'Garantie',
     ans: 'an(s)',
     source: 'Voir le produit sur decathlon.fr',
+    guide: {
+      question_cm: 'Ta taille (en cm)',
+      question_pointure: 'Ta pointure',
+      aide: 'D’après la fiche Decathlon : de {min} à {max}.',
+      conseil: 'Taille conseillée : {taille}',
+      entre: 'Tu es entre {petite} et {grande} : on te conseille la plus petite.',
+      hors_plage: 'Aucune taille de ce produit ne correspond. Demande conseil en magasin.',
+      magasins: 'Disponible dans {nombre} magasin(s) pour l’essayer.',
+      choisir: 'Choisir la taille {taille}',
+      deja_choisie: 'C’est la taille choisie dans « Mon choix ».',
+    },
+    accessoires: {
+      intro: 'Ce qui va bien avec ce produit pour aller à ton spot, d’après les conditions du moment.',
+      spot: 'Spot',
+      sans_conditions: 'Conditions indisponibles : voici l’essentiel, sans la météo du jour.',
+      familles: 'Des familles d’accessoires, à choisir en magasin ou sur decathlon.fr.',
+      regles: {
+        porte_planche: {
+          nom: 'Porte-planche latéral',
+          pourquoi: 'La planche sur le côté, les mains sur le cintre. Charge maximale du vélo : {charge} kg, toi et la planche compris.',
+        },
+        antivol: { nom: 'Antivol', pourquoi: 'Le vélo reste seul sur le parking pendant toute ta session.' },
+        eclairage: { nom: 'Éclairage avant et arrière', pourquoi: 'Le soleil se couche vers {heure} h : le retour du spot se fera de nuit.' },
+        eclairage_fourni: {
+          nom: 'Éclairage livré avec le vélo',
+          pourquoi: 'Le soleil se couche vers {heure} h : installe-le avant de partir, le retour du spot se fera de nuit.',
+        },
+        garde_boue: { nom: 'Garde-boue', pourquoi: 'Il pleut sur le spot : la route du retour sera mouillée.' },
+        gants: { nom: 'Gants et coupe-vent', pourquoi: 'Air à {air} °C et vent à {vent} nœuds : tu rentres mouillé, le froid se sent vite.' },
+        anti_corrosion: { nom: 'Lubrifiant anti-corrosion', pourquoi: 'La fiche d’entretien met en garde contre l’air salin, et ton spot est au bord de la mer.' },
+        chaussons: { nom: 'Chaussons en néoprène', pourquoi: 'Eau à {eau} °C : les chaussons pendant la session, les chaussettes après.' },
+        poncho: { nom: 'Poncho de bain', pourquoi: 'Air à {air} °C, eau à {eau} °C : tu te changes au chaud et à l’abri.' },
+        sac_etanche: { nom: 'Sac étanche', pourquoi: 'La combinaison mouillée d’un côté, les affaires sèches de l’autre.' },
+      },
+    },
+    seconde_vie: {
+      indice: 'Indice de durabilité Woovy : {remplis} critères sur {total}',
+      indice_aide: 'Calculé par Woovy d’après la fiche du produit. Ce n’est pas l’indice officiel de réparabilité.',
+      rempli: 'oui',
+      manquant: 'non',
+      criteres: {
+        notice: 'Notice de montage et d’entretien en ligne',
+        pieces: 'Composants décrits un par un ({nombre}) : les pièces se retrouvent facilement',
+        atelier: 'Réglage et réparation en atelier Decathlon',
+        garantie: 'Garantie d’au moins 2 ans (ici : {annees} an(s))',
+        entretien: 'Conseils d’entretien fournis',
+      },
+      carbone: 'Le garder longtemps divise son poids carbone par année d’usage :',
+      carbone_ligne: 'Gardé {annees} an(s) : {kg} kg CO₂e par an',
+      gestes: 'Pour le faire durer',
+      gestes_liste: {
+        lavage: 'Ne dépasse pas {temperature} °C au lavage, comme l’indique l’étiquette.',
+        rincage: 'Rince à l’eau douce après chaque sortie en bord de mer.',
+        restriction: '{texte}',
+        occasion: 'Plus utilisé ? Le programme Seconde Vie de Decathlon reprend et revend le matériel d’occasion.',
+      },
+    },
   },
   surfrider: {
     titre: 'Espace Surfrider',
@@ -242,3 +302,12 @@ export const TEXTES = {
     colonne_budget: 'Part des 300 Mo',
   },
 }
+
+const formaterValeur = (valeur) => {
+  if (valeur === null || valeur === undefined) return '–'
+  return typeof valeur === 'number' ? valeur.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) : String(valeur)
+}
+
+/** Remplace les {clés} d'un texte : remplir('Taille {taille}', { taille: 'M' }) → « Taille M ». */
+export const remplir = (texte, valeurs = {}) =>
+  texte.replaceAll(/\{(\w+)\}/g, (marque, cle) => (cle in valeurs ? formaterValeur(valeurs[cle]) : marque))

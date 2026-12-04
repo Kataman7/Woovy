@@ -199,6 +199,9 @@ des maquettes.
 | `materiel.gabarits.technique` | Fiche technique |
 | `materiel.gabarits.simple` | L’essentiel |
 | `materiel.sections.choix` | Mon choix |
+| `materiel.sections.guide` | Guide des tailles |
+| `materiel.sections.accessoires` | Accessoires pour ton spot |
+| `materiel.sections.seconde_vie` | Seconde Vie et réparabilité |
 | `materiel.sections.composants` | Composants et géométrie |
 | `materiel.sections.caracteristiques` | Caractéristiques |
 | `materiel.sections.atouts` | Points forts |
@@ -233,6 +236,55 @@ des maquettes.
 | `materiel.garantie` | Garantie |
 | `materiel.ans` | an(s) |
 | `materiel.source` | Voir le produit sur decathlon.fr |
+| `materiel.guide.question_cm` | Ta taille (en cm) |
+| `materiel.guide.question_pointure` | Ta pointure |
+| `materiel.guide.aide` | D’après la fiche Decathlon : de {min} à {max}. |
+| `materiel.guide.conseil` | Taille conseillée : {taille} |
+| `materiel.guide.entre` | Tu es entre {petite} et {grande} : on te conseille la plus petite. |
+| `materiel.guide.hors_plage` | Aucune taille de ce produit ne correspond. Demande conseil en magasin. |
+| `materiel.guide.magasins` | Disponible dans {nombre} magasin(s) pour l’essayer. |
+| `materiel.guide.choisir` | Choisir la taille {taille} |
+| `materiel.guide.deja_choisie` | C’est la taille choisie dans « Mon choix ». |
+| `materiel.accessoires.intro` | Ce qui va bien avec ce produit pour aller à ton spot, d’après les conditions du moment. |
+| `materiel.accessoires.spot` | Spot |
+| `materiel.accessoires.sans_conditions` | Conditions indisponibles : voici l’essentiel, sans la météo du jour. |
+| `materiel.accessoires.familles` | Des familles d’accessoires, à choisir en magasin ou sur decathlon.fr. |
+| `materiel.accessoires.regles.porte_planche.nom` | Porte-planche latéral |
+| `materiel.accessoires.regles.porte_planche.pourquoi` | La planche sur le côté, les mains sur le cintre. Charge maximale du vélo : {charge} kg, toi et la planche compris. |
+| `materiel.accessoires.regles.antivol.nom` | Antivol |
+| `materiel.accessoires.regles.antivol.pourquoi` | Le vélo reste seul sur le parking pendant toute ta session. |
+| `materiel.accessoires.regles.eclairage.nom` | Éclairage avant et arrière |
+| `materiel.accessoires.regles.eclairage.pourquoi` | Le soleil se couche vers {heure} h : le retour du spot se fera de nuit. |
+| `materiel.accessoires.regles.eclairage_fourni.nom` | Éclairage livré avec le vélo |
+| `materiel.accessoires.regles.eclairage_fourni.pourquoi` | Le soleil se couche vers {heure} h : installe-le avant de partir, le retour du spot se fera de nuit. |
+| `materiel.accessoires.regles.garde_boue.nom` | Garde-boue |
+| `materiel.accessoires.regles.garde_boue.pourquoi` | Il pleut sur le spot : la route du retour sera mouillée. |
+| `materiel.accessoires.regles.gants.nom` | Gants et coupe-vent |
+| `materiel.accessoires.regles.gants.pourquoi` | Air à {air} °C et vent à {vent} nœuds : tu rentres mouillé, le froid se sent vite. |
+| `materiel.accessoires.regles.anti_corrosion.nom` | Lubrifiant anti-corrosion |
+| `materiel.accessoires.regles.anti_corrosion.pourquoi` | La fiche d’entretien met en garde contre l’air salin, et ton spot est au bord de la mer. |
+| `materiel.accessoires.regles.chaussons.nom` | Chaussons en néoprène |
+| `materiel.accessoires.regles.chaussons.pourquoi` | Eau à {eau} °C : les chaussons pendant la session, les chaussettes après. |
+| `materiel.accessoires.regles.poncho.nom` | Poncho de bain |
+| `materiel.accessoires.regles.poncho.pourquoi` | Air à {air} °C, eau à {eau} °C : tu te changes au chaud et à l’abri. |
+| `materiel.accessoires.regles.sac_etanche.nom` | Sac étanche |
+| `materiel.accessoires.regles.sac_etanche.pourquoi` | La combinaison mouillée d’un côté, les affaires sèches de l’autre. |
+| `materiel.seconde_vie.indice` | Indice de durabilité Woovy : {remplis} critères sur {total} |
+| `materiel.seconde_vie.indice_aide` | Calculé par Woovy d’après la fiche du produit. Ce n’est pas l’indice officiel de réparabilité. |
+| `materiel.seconde_vie.rempli` | oui |
+| `materiel.seconde_vie.manquant` | non |
+| `materiel.seconde_vie.criteres.notice` | Notice de montage et d’entretien en ligne |
+| `materiel.seconde_vie.criteres.pieces` | Composants décrits un par un ({nombre}) : les pièces se retrouvent facilement |
+| `materiel.seconde_vie.criteres.atelier` | Réglage et réparation en atelier Decathlon |
+| `materiel.seconde_vie.criteres.garantie` | Garantie d’au moins 2 ans (ici : {annees} an(s)) |
+| `materiel.seconde_vie.criteres.entretien` | Conseils d’entretien fournis |
+| `materiel.seconde_vie.carbone` | Le garder longtemps divise son poids carbone par année d’usage : |
+| `materiel.seconde_vie.carbone_ligne` | Gardé {annees} an(s) : {kg} kg CO₂e par an |
+| `materiel.seconde_vie.gestes` | Pour le faire durer |
+| `materiel.seconde_vie.gestes_liste.lavage` | Ne dépasse pas {temperature} °C au lavage, comme l’indique l’étiquette. |
+| `materiel.seconde_vie.gestes_liste.rincage` | Rince à l’eau douce après chaque sortie en bord de mer. |
+| `materiel.seconde_vie.gestes_liste.restriction` | {texte} |
+| `materiel.seconde_vie.gestes_liste.occasion` | Plus utilisé ? Le programme Seconde Vie de Decathlon reprend et revend le matériel d’occasion. |
 
 ## Espace Surfrider
 
